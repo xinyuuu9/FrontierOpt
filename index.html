@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="FrontierOpt is a benchmark for AI research in optimization theory. Explore 63 research problems, their mathematical statements and public scoring criteria.">
+<title>FrontierOpt · Optimization theory benchmark</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{--paper:#FBFAF7;--ink:#14171C;--ink2:#3A3F47;--muted:#70747B;--rule:#E2DFD6;--soft:#EFEDE5;--wash:#F5F3EB;--verm:#C2410C;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--maxw:1240px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.55;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--verm);outline-offset:3px;border-radius:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;background:var(--ink);color:var(--paper);padding:10px 16px;z-index:60}
+.skip:focus{left:12px;top:12px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px}
+.site-header{position:sticky;top:0;z-index:30;background:rgba(251,250,247,.94);border-bottom:1px solid var(--rule)}
+.site-header .bar{max-width:var(--maxw);margin:0 auto;padding:0 32px;height:62px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{font-family:var(--serif);font-size:1.16rem;font-weight:600;letter-spacing:-.01em;text-decoration:none}
+.site-nav{display:flex;gap:2px;flex-wrap:wrap}
+.site-nav a{padding:7px 12px;border-radius:3px;font-size:.9rem;color:var(--ink2);text-decoration:none}
+.site-nav a:hover{color:var(--verm);background:var(--wash)}
+.site-nav a[aria-current="page"]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--verm)}
+.eyebrow{margin:0 0 14px;font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:9px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--verm);display:inline-block;flex:none}
+h1,h2,h3{margin:0}
+.masthead{position:relative;padding:42px 0 28px;border-bottom:1px solid var(--rule);overflow:hidden}
+.masthead>*:not(.contour){position:relative;z-index:1}
+.masthead h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.2rem,4.6vw,3.35rem);line-height:1.04;letter-spacing:-.025em;margin:0 0 16px}
+.lede{margin:0;max-width:54ch;font-size:clamp(1rem,1.4vw,1.08rem);line-height:1.6;color:var(--ink2)}
+.contour{position:absolute;right:0;top:3%;width:42%;height:92%;pointer-events:none}
+.masthead .lede{max-width:min(56%,54ch)}
+.masthead .stats{width:56%}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;max-width:660px;margin:24px 0 0;border-top:1px solid var(--ink);padding-top:13px}
+.stat b{display:block;font-family:var(--mono);font-weight:500;font-size:clamp(1.1rem,2.3vw,1.45rem);line-height:1.2;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat > span{display:block;margin-top:4px;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.catalog{padding:26px 0 80px}
+.searchbar{display:flex;gap:12px;flex-wrap:wrap}
+#task-search{flex:1 1 320px;min-width:0;font:inherit;font-size:.96rem;padding:12px 14px;border:1px solid var(--rule);background:#fff;border-radius:3px;color:var(--ink)}
+#task-search::placeholder{color:#9A9DA2}
+#task-search:focus{border-color:var(--verm);outline:none;box-shadow:0 0 0 3px rgba(194,65,12,.13)}
+#task-order{font:inherit;font-size:.9rem;padding:12px 32px 12px 12px;border:1px solid var(--rule);background:#fff;border-radius:3px;color:var(--ink2);appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(-45deg,transparent 50%,var(--muted) 50%);background-position:calc(100% - 17px) 55%,calc(100% - 12px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+.filterbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 0;padding-bottom:13px;border-bottom:1px solid var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;min-height:28px;max-width:100%}
+.topic-filter{font-family:var(--mono);font-size:.78rem;letter-spacing:.02em;padding:5px 11px;border:1px solid var(--rule);background:transparent;border-radius:99px;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.topic-filter:hover{border-color:var(--verm);color:var(--verm)}
+.topic-filter[aria-pressed="true"]{background:var(--verm);border-color:var(--verm);color:#fff}
+.ghost{font:inherit;font-size:.8rem;padding:5px 8px;border:0;background:transparent;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.ghost:hover{color:var(--verm)}
+.list-count{margin:0 0 0 auto;font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+.row-head,#task-rows .problem-row{display:grid;grid-template-columns:5rem minmax(0,1fr) 17rem;gap:24px;align-items:center}
+.row-head{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:10px 0;border-bottom:1px solid var(--rule)}
+#task-rows{min-height:172px}
+#task-rows:empty{min-height:0}
+.problem-row{min-height:56px;padding:12px 0;border-bottom:1px solid var(--soft);text-decoration:none;border-radius:2px}
+.problem-row:hover{background:var(--wash)}
+.q-id{font-family:var(--mono);font-size:.8rem;color:var(--verm);font-variant-numeric:tabular-nums}
+.q-title{font-family:var(--serif);font-size:1.02rem;line-height:1.32}
+.problem-row:hover .q-title{text-decoration:underline;text-underline-offset:3px}
+.q-tags{display:flex;gap:6px;flex-wrap:wrap;font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+.q-tags span{padding:2px 7px;border:1px solid var(--rule);border-radius:99px;white-space:nowrap}
+.no-matches{margin:28px 0 0;padding:26px;border:1px dashed var(--rule);border-radius:4px;text-align:center;color:var(--muted)}
+.no-matches p{margin:0 0 14px}
+.no-matches button{font:inherit;font-size:.85rem;padding:9px 16px;border:1px solid var(--ink);background:transparent;border-radius:3px;cursor:pointer}
+.reader{padding-block:28px 80px}
+.reader-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--rule)}
+.reader-top a{font-size:.86rem;text-decoration:none;color:var(--ink2)}
+.reader-top a:hover{color:var(--verm)}
+.reader-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#copy-task{font:inherit;font-size:.8rem;padding:6px 12px;border:1px solid var(--rule);background:#fff;border-radius:3px;cursor:pointer;color:var(--ink2)}
+#copy-task:hover{border-color:var(--verm);color:var(--verm)}
+.copy-note{font-family:var(--mono);font-size:.74rem;color:var(--verm)}
+.reader-grid{display:grid;grid-template-columns:170px minmax(0,1fr);gap:52px;padding-top:34px}
+#reader-toc{position:sticky;top:92px;border-left:1px solid var(--rule);padding-left:16px;font-family:var(--mono);font-size:.76rem;line-height:1.5}
+#reader-toc a{display:block;padding:5px 0;color:var(--muted);text-decoration:none}
+#reader-toc a:hover{color:var(--verm)}
+.reader-id{font-family:var(--mono);font-size:.82rem;color:var(--verm);margin:0 0 10px;letter-spacing:.04em}
+.paper-title{font-family:var(--serif);font-weight:600;font-size:clamp(1.75rem,3.4vw,2.4rem);line-height:1.14;letter-spacing:-.02em;margin:0 0 14px}
+#reader-tags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 30px;font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+#reader-tags span{padding:2px 8px;border:1px solid var(--rule);border-radius:99px}
+.paper{min-width:0;max-width:70ch}
+.paper-section{max-width:100%;overflow-x:auto;scroll-margin-top:96px}
+.paper-section h2{font-family:var(--serif);font-weight:600;font-size:1.42rem;letter-spacing:-.01em;margin:0 0 .7em;padding-top:16px;border-top:1px solid var(--ink)}
+.prose{font-family:var(--serif);font-size:1.06rem;line-height:1.7;color:var(--ink2)}
+.prose p{margin:0 0 1em}
+.prose ul,.prose ol{margin:0 0 1em;padding-left:1.15em}
+.prose li{margin:.3em 0}
+.prose table{width:100%;border-collapse:collapse;margin:1.2em 0;font-family:var(--sans);font-size:.88rem}
+.prose th,.prose td{text-align:left;padding:8px 14px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.prose th{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);border-bottom-color:var(--ink)}
+.math-scroll,.table-scroll{display:block;overflow-x:auto;max-width:100%}
+.math-scroll{padding:.5em 0;margin:1em 0}
+.paper-section:focus{outline:none}
+.math-scroll math{font-size:1.2rem}
+.pager{display:flex;justify-content:space-between;gap:20px;margin:48px 0 0;padding-top:18px;border-top:1px solid var(--rule)}
+.pager a{font-family:var(--mono);font-size:.8rem;text-decoration:none;color:var(--ink2)}
+.pager a:hover{color:var(--verm)}
+.view-head{padding:52px 0 0}
+[data-view="leaderboard"]{padding-bottom:80px}
+.view-head h1{font-family:var(--serif);font-weight:600;font-size:clamp(1.7rem,3.2vw,2.25rem);letter-spacing:-.02em;margin:0 0 14px}
+.empty-panel{margin:34px 0 0;padding:32px;border:1px solid var(--rule);background:#fff;border-radius:4px}
+.empty-panel h3{font-family:var(--serif);font-size:1.22rem;font-weight:600;margin:0 0 10px}
+.empty-panel p{margin:0 0 12px;color:var(--ink2);max-width:66ch}
+.status-line{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
+.field-list{list-style:none;margin:26px 0 0;padding:24px 0 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px 28px}
+.field-list dt{display:block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.field-list dd{margin:0;font-size:.93rem;color:var(--ink2)}
+.quiet-links{display:flex;flex-wrap:wrap;gap:12px 24px;margin:24px 0 0;font-size:.88rem;color:var(--muted)}
+.quiet-links a{color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
+.quiet-links a:hover{color:var(--verm)}
+.proto-page{padding-bottom:80px}
+.protocol-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:34px 48px;margin:36px 0 0}
+.proto h3{font-family:var(--serif);font-size:1.06rem;font-weight:600;margin:0 0 10px;padding-top:13px;border-top:1px solid var(--ink)}
+.proto p,.proto li{font-size:.92rem;line-height:1.62;color:var(--ink2)}
+.proto p{margin:0 0 .8em}
+.proto ul{margin:0;padding-left:17px}
+.proto li{margin:.28em 0}
+.proto code{font-family:var(--mono);font-size:.86em;background:var(--wash);padding:.08em .34em;border-radius:2px}
+#related-tasks{margin-top:36px}
+#related-tasks h2{font-family:var(--serif);font-size:1.2rem}
+#related-tasks a{display:block;width:fit-content;padding-top:8px;font-size:.9rem;text-underline-offset:3px}
+#reader-toc a[aria-current="location"]{color:var(--verm)}
+.ghost:disabled{visibility:hidden}
+#main:focus{outline:0}
+#missing-view{max-width:var(--maxw);padding:64px 32px;margin:auto}
+.site-foot{border-top:1px solid var(--rule);padding:26px 0 40px}
+.site-foot p{margin:0;font-family:var(--mono);font-size:.74rem;color:var(--muted);letter-spacing:.02em}
+@media (min-width:721px){
+.filterbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 14px;align-items:end}
+.chips{grid-column:1;grid-row:1 / 3}
+#clear-filters{grid-column:2;grid-row:1;justify-self:end}
+.list-count{grid-column:2;grid-row:2;white-space:nowrap}
+}
+@media (max-width:900px){
+.reader-grid{grid-template-columns:minmax(0,1fr)}
+#reader-toc{display:none}
+.paper{max-width:none}
+.row-head,#task-rows .problem-row{grid-template-columns:4.5rem minmax(0,1fr) 13rem}
+}
+@media (max-width:720px){
+.wrap,.site-header .bar{padding-inline:20px}
+.protocol-grid{grid-template-columns:minmax(0,1fr)}
+.masthead{padding:32px 0 24px}
+.masthead .lede{max-width:54ch}
+.masthead .stats{width:100%;grid-template-columns:1fr 1.4fr 1fr;gap:8px;margin-top:22px}
+.stat > span{font-size:.63rem;letter-spacing:.06em}
+.contour{display:none}
+.catalog{padding-top:20px}
+.searchbar{flex-wrap:nowrap;gap:6px}
+#task-search{flex:1 1 0;width:0;padding:10px}
+#task-order{font-size:.8rem;padding:10px 24px 10px 8px}
+.filterbar{gap:4px 8px;margin-top:12px;padding-bottom:6px}
+.chips{width:100%;flex-wrap:nowrap;overflow-x:auto;padding:2px 0 6px;scrollbar-width:thin}
+.topic-filter{flex:none}
+.list-count{margin:0 0 0 auto}
+.row-head{display:none}
+#task-rows .problem-row{grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:13px 0;align-items:start}
+.q-id{grid-column:1;grid-row:1}
+.q-title{grid-column:2;grid-row:1}
+.q-tags{grid-column:1/-1;grid-row:2;padding-left:0;margin-top:4px}
+.reader-top{position:sticky;top:62px;z-index:20;background:var(--paper);padding:10px 0;border-bottom:1px solid var(--soft)}
+.reader-grid{padding-top:22px}
+.site-nav a{padding:7px 8px;font-size:.85rem}
+}
+@media (max-width:480px){
+.site-header .bar{height:54px;gap:4px;padding-inline:12px}
+.brand{font-size:.98rem}
+.site-nav{gap:0;flex-wrap:nowrap}
+.site-nav a{padding:7px 4px;font-size:.72rem;white-space:nowrap}
+.reader-top{top:54px}
+.reader-actions{gap:8px}
+.paper-section{scroll-margin-top:130px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="#/tasks">FrontierOpt</a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#/tasks" data-nav="tasks" aria-current="page">Problems</a>
+      <a href="#/leaderboard" data-nav="leaderboard">Leaderboard</a>
+      <a href="#/protocol" data-nav="protocol">Protocol</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <noscript>Enable JavaScript to browse the 63 research problems and their scoring criteria.</noscript>
+
+  <section data-view="catalog" aria-labelledby="catalog-title">
+    <div class="wrap">
+      <div class="masthead">
+        <svg class="contour" viewBox="0 0 465 278" aria-hidden="true" focusable="false">
+          <g transform="translate(247 138) rotate(-22)" fill="none">
+            <g stroke="#d2cfc4" stroke-width=".95">
+              <ellipse rx="274" ry="109.6"/><ellipse rx="232" ry="92.8"/>
+              <ellipse rx="192" ry="76.8"/><ellipse rx="155" ry="62"/>
+              <ellipse rx="121" ry="48.4"/><ellipse rx="90" ry="36"/>
+              <ellipse rx="62" ry="24.8"/><ellipse rx="38" ry="15.2"/>
+              <ellipse rx="18" ry="7.2"/>
+            </g>
+            <polyline points="-207,52 -152.4,-33.8 -112.1,22 -82.5,-14.3 -60.7,9.3 -44.7,-6 -32.9,3.9 -24.2,-2.6 -17.8,1.7 -13.1,-1.1 -9.6,.7" stroke="#aa674f" stroke-width="1.5" stroke-linejoin="round"/>
+            <g fill="#aa674f">
+              <circle cx="-207" cy="52" r="2.7"/><circle cx="-152.4" cy="-33.8" r="2.4"/>
+              <circle cx="-112.1" cy="22" r="2.1"/><circle cx="-82.5" cy="-14.3" r="1.9"/>
+              <circle cx="-60.7" cy="9.3" r="1.7"/>
+            </g>
+            <circle r="2.8" fill="#C2410C"/>
+          </g>
+        </svg>
+        <p class="eyebrow"><span class="dot"></span>Research benchmark</p>
+        <h1 id="catalog-title">FrontierOpt</h1>
+        <p class="lede">Can AI prove new results in optimization theory? Explore problems in algorithm design, convergence analysis and complexity lower bounds.</p>
+        <div class="stats">
+          <div class="stat"><b><span data-count="tasks">63</span></b><span>Problems</span></div>
+          <div class="stat"><b>Q01–Q72</b><span>Problem ID range</span></div>
+          <div class="stat"><b><span data-count="topics">7</span></b><span>Topics</span></div>
+        </div>
+      </div>
+
+      <div class="catalog">
+        <div class="searchbar">
+          <input type="search" id="task-search" placeholder="Search problems…" aria-label="Search problems" title="Search IDs, titles, keywords or formulas" autocomplete="off">
+          <label class="sr-only" for="task-order">Order</label>
+          <select id="task-order">
+            <option value="id">Official order</option>
+            <option value="az">A–Z</option>
+          </select>
+        </div>
+        <div class="filterbar">
+          <nav id="topic-filters" class="chips" aria-label="Filter by editorial topic"></nav>
+          <button id="clear-filters" type="button" class="ghost">Clear</button>
+          <p id="list-count" class="list-count" aria-live="polite">Showing <span data-count="tasks">63</span> of <span data-count="tasks">63</span> problems</p>
+        </div>
+        <div class="row-head" aria-hidden="true"><span>ID</span><span>Title</span><span>Tags</span></div>
+        <div id="task-rows"></div>
+        <div id="no-matches" class="no-matches" hidden>
+          <p>No problem matches that query.</p>
+          <button type="button" data-clear>Clear filters</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-view="reader" class="wrap reader" hidden aria-labelledby="reader-title">
+    <div class="reader-top">
+      <a id="back-to-index" href="#/tasks">← All problems</a>
+      <div class="reader-actions">
+        <a id="jump-scoring" href="#/tasks">Jump to scoring</a>
+        <button id="copy-task" type="button">Copy link</button>
+        <span id="copy-note" class="copy-note" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="reader-grid">
+      <aside>
+        <nav id="reader-toc" aria-label="Sections"></nav>
+      </aside>
+      <article class="paper">
+        <p class="reader-id" id="reader-id">{id}</p>
+        <h1 id="reader-title" class="paper-title">{Problem title}</h1>
+        <p id="reader-tags"></p>
+        <div id="reader-body"></div>
+        <div id="related-tasks" hidden></div>
+        <nav class="pager" aria-label="Adjacent problems">
+          <a id="prev-task" href="#/tasks">← {previous}</a>
+          <a id="next-task" href="#/tasks">{next} →</a>
+        </nav>
+      </article>
+    </div>
+  </section>
+
+  <section data-view="leaderboard" class="wrap" hidden aria-labelledby="lb-title">
+    <div class="view-head">
+      <p class="eyebrow"><span class="dot"></span>Leaderboard</p>
+      <h1 id="lb-title">Awaiting the first official results</h1>
+      <p class="lede">Official scores and rankings will appear here once the evaluation is complete.</p>
+      <div class="empty-panel">
+        <p class="status-line"><span class="dot"></span>Release pending</p>
+        <h3>What the leaderboard will show</h3>
+        <p>The first official release will include per-problem decisions and coverage for each configuration, grouped by evaluation settings.</p>
+        <dl class="field-list">
+          <div><dt>Score</dt><dd>Equal weight per problem</dd></div>
+          <div><dt>Coverage</dt><dd>Scored / total problems</dd></div>
+          <div><dt>Configuration</dt><dd>Model, agent and effort</dd></div>
+          <div><dt>Comparison group</dt><dd>Frozen tasks, protocol and budget</dd></div>
+        </dl>
+      </div>
+      <p class="quiet-links"><a href="#/protocol">Read the scoring protocol</a><a href="#/tasks">Browse the problems</a></p>
+    </div>
+  </section>
+
+  <section data-view="protocol" class="wrap proto-page" hidden aria-labelledby="protocol-title">
+    <div class="view-head">
+      <p class="eyebrow"><span class="dot"></span>Protocol</p>
+      <h1 id="protocol-title">How a result is counted</h1>
+      <p class="lede">Each problem defines its own research task, scoring dimensions and maximum. The first official release will report how those scores are aggregated.</p>
+    </div>
+    <div class="protocol-grid">
+      <section class="proto">
+        <h3>What earns credit</h3>
+        <p>Reviewers check that the submission proves the mandatory claims for its chosen route. A substantive error that invalidates a required conclusion, a missing mandatory part, or pure reproduction of the designated references earns zero for the problem.</p>
+        <p>Once these checks pass, each dimension is scored under the published problem requirements.</p>
+      </section>
+      <section class="proto">
+        <h3>Reading the baseline</h3>
+        <p>The benchmark fixes the applicable baseline before release. Each comparison uses the scope, guarantee and resource measure specified for that dimension.</p>
+        <ul>
+          <li><b>Parity.</b> The result is equivalent, or a trade-off qualifies under the problem’s rule.</li>
+          <li><b>Strict net improvement.</b> The result improves at least one aspect with no offsetting loss across the specified range.</li>
+          <li><b>Proved optimality.</b> The submission attains the bound or trade-off and proves the corresponding limit for the allowed class.</li>
+        </ul>
+      </section>
+      <section class="proto">
+        <h3>Reading a decision</h3>
+        <ul>
+          <li><b>Scored.</b> The evaluator assigned a score, including a mathematical zero.</li>
+          <li><b>Pending decision.</b> The evaluator explicitly deferred judgment.</li>
+          <li><b>Awaiting result.</b> An eligible submission is waiting for a result.</li>
+          <li><b>Technical failure.</b> A technical error prevented a usable result.</li>
+          <li><b>No eligible submission.</b> The snapshot contains no eligible answer for that configuration and problem.</li>
+        </ul>
+      </section>
+      <section class="proto">
+        <h3>From problems to a score</h3>
+        <p>Under the proposed display rule, divide each raw score by that problem’s own maximum. Take the equally weighted mean and multiply by 100.</p>
+        <p>A mathematical zero counts toward coverage and enters the mean. Each remaining decision state is published without a numerical score.</p>
+      </section>
+      <section class="proto">
+        <h3>Comparable configurations</h3>
+        <p>Each ranking fixes the task and baseline versions, grading protocol, allowed tools and attempt budget. Runs from multiple batches may appear together when they meet those conditions and are included in the same published snapshot.</p>
+      </section>
+      <section class="proto">
+        <h3>Coverage and ties</h3>
+        <p>The proposed ranking requires a score on every problem. Partial coverage shows a mean over the scored problems alongside their share of the full set. With no scored problems the mean stays blank.</p>
+        <p>Ties at two published decimal places share a rank. The following rank counts all preceding configurations.</p>
+      </section>
+    </div>
+  </section>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p>FrontierOpt · Optimization theory benchmark</p>
+  </div>
+</footer>
+<script defer src="catalog.js"></script>
+<script defer src="app.js"></script>
+</body>
+</html>
