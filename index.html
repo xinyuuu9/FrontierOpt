@@ -43,7 +43,22 @@ h1,h2,h3{margin:0}
 #task-search::placeholder{color:#9A9DA2}
 #task-search:focus{border-color:var(--verm);outline:none;box-shadow:0 0 0 3px rgba(194,65,12,.13)}
 #task-order{font:inherit;font-size:.9rem;padding:12px 32px 12px 12px;border:1px solid var(--rule);background:#fff;border-radius:3px;color:var(--ink2);appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(-45deg,transparent 50%,var(--muted) 50%);background-position:calc(100% - 17px) 55%,calc(100% - 12px) 55%;background-size:5px 5px;background-repeat:no-repeat}
-.filterbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 0;padding-bottom:13px;border-bottom:1px solid var(--ink)}
+.filterbar{margin:16px 0 0;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.filter-group{border-top:1px solid var(--rule);padding:7px 0}
+.filter-group summary,.classification-guide summary{cursor:pointer;width:fit-content;font-size:.84rem;font-weight:600;color:var(--ink2)}
+.filter-group summary span{font:normal .76rem var(--sans);color:var(--verm);margin-left:.45em}
+.filter-group[open] summary span{display:none}
+.filter-group[open] .chips{margin:7px 0 3px}
+.filter-actions{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:5px}
+.classification-guide{flex:1 1 auto}
+.classification-guide[open]{flex-basis:100%}
+.classification-guide summary{font-weight:400;color:var(--muted)}
+.guide-body{max-width:82ch;font-size:.88rem;color:var(--ink2);margin:12px 0 22px}
+.guide-body h3{font-family:var(--serif);font-size:1.05rem;margin:14px 0 6px}
+.guide-body dl,.guide-body p{margin:5px 0}
+.guide-body dt{font-weight:600;margin-top:6px}
+.guide-body dd{margin:0}
+.legacy-selection{font-size:.82rem;color:var(--muted);margin:6px 0}
 .chips{display:flex;gap:6px;flex-wrap:wrap;min-height:28px;max-width:100%}
 .topic-filter{font-family:var(--mono);font-size:.78rem;letter-spacing:.02em;padding:5px 11px;border:1px solid var(--rule);background:transparent;border-radius:99px;color:var(--ink2);cursor:pointer;white-space:nowrap}
 .topic-filter:hover{border-color:var(--verm);color:var(--verm)}
@@ -51,7 +66,7 @@ h1,h2,h3{margin:0}
 .ghost{font:inherit;font-size:.8rem;padding:5px 8px;border:0;background:transparent;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .ghost:hover{color:var(--verm)}
 .list-count{margin:0 0 0 auto;font-family:var(--mono);font-size:.75rem;color:var(--muted)}
-.row-head,#task-rows .problem-row{display:grid;grid-template-columns:5rem minmax(0,1fr) 17rem;gap:24px;align-items:center}
+.row-head,#task-rows .problem-row{display:grid;grid-template-columns:3.6rem minmax(0,2fr) minmax(0,.9fr) minmax(0,1fr);gap:18px;align-items:start}
 .row-head{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:10px 0;border-bottom:1px solid var(--rule)}
 #task-rows{min-height:172px}
 #task-rows:empty{min-height:0}
@@ -60,8 +75,8 @@ h1,h2,h3{margin:0}
 .q-id{font-family:var(--mono);font-size:.8rem;color:var(--verm);font-variant-numeric:tabular-nums}
 .q-title{font-family:var(--serif);font-size:1.02rem;line-height:1.32}
 .problem-row:hover .q-title{text-decoration:underline;text-underline-offset:3px}
-.q-tags{display:flex;gap:6px;flex-wrap:wrap;font-family:var(--mono);font-size:.7rem;color:var(--muted)}
-.q-tags span{padding:2px 7px;border:1px solid var(--rule);border-radius:99px;white-space:nowrap}
+.q-area,.q-work{font-size:.78rem;line-height:1.4;color:var(--ink2)}
+.q-area small{display:block;color:var(--muted);font-size:.72rem;margin-top:2px}
 .no-matches{margin:28px 0 0;padding:26px;border:1px dashed var(--rule);border-radius:4px;text-align:center;color:var(--muted)}
 .no-matches p{margin:0 0 14px}
 .no-matches button{font:inherit;font-size:.85rem;padding:9px 16px;border:1px solid var(--ink);background:transparent;border-radius:3px;cursor:pointer}
@@ -79,8 +94,14 @@ h1,h2,h3{margin:0}
 #reader-toc a:hover{color:var(--verm)}
 .reader-id{font-family:var(--mono);font-size:.82rem;color:var(--verm);margin:0 0 10px;letter-spacing:.04em}
 .paper-title{font-family:var(--serif);font-weight:600;font-size:clamp(1.75rem,3.4vw,2.4rem);line-height:1.14;letter-spacing:-.02em;margin:0 0 14px}
-#reader-tags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 30px;font-family:var(--mono);font-size:.72rem;color:var(--muted)}
-#reader-tags span{padding:2px 8px;border:1px solid var(--rule);border-radius:99px}
+.reader-classification{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:0 0 25px;font-size:.84rem;line-height:1.5}
+.reader-classification dt{color:var(--muted)}
+.reader-classification dd{margin:0;min-width:0}
+.reader-classification a{text-underline-offset:3px;text-decoration-color:var(--rule)}
+.reader-classification a:hover{color:var(--verm)}
+#reader-areas a{display:block;width:fit-content}
+.requirement{display:flex;align-items:baseline;gap:2px 8px;flex-wrap:wrap}
+.requirement-status{font-size:.75rem;color:var(--muted)}
 .paper{min-width:0;max-width:70ch}
 .paper-section{max-width:100%;overflow-x:auto;scroll-margin-top:96px}
 .paper-section h2{font-family:var(--serif);font-weight:600;font-size:1.42rem;letter-spacing:-.01em;margin:0 0 .7em;padding-top:16px;border-top:1px solid var(--ink)}
@@ -129,17 +150,11 @@ h1,h2,h3{margin:0}
 .site-foot{border-top:1px solid var(--rule);padding:26px 0 40px}
 .site-foot p{margin:0;font-family:var(--mono);font-size:.74rem;color:var(--muted);letter-spacing:.02em}
 .site-foot p+p{margin-top:6px;max-width:80ch;font-family:var(--sans);font-size:.875rem;letter-spacing:normal}
-@media (min-width:721px){
-.filterbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 14px;align-items:end}
-.chips{grid-column:1;grid-row:1 / 3}
-#clear-filters{grid-column:2;grid-row:1;justify-self:end}
-.list-count{grid-column:2;grid-row:2;white-space:nowrap}
-}
 @media (max-width:900px){
 .reader-grid{grid-template-columns:minmax(0,1fr)}
 #reader-toc{display:none}
 .paper{max-width:none}
-.row-head,#task-rows .problem-row{grid-template-columns:4.5rem minmax(0,1fr) 13rem}
+.row-head,#task-rows .problem-row{grid-template-columns:3.25rem minmax(0,1.6fr) minmax(0,.9fr) minmax(0,1fr);gap:12px}
 }
 @media (max-width:720px){
 .wrap,.site-header .bar{padding-inline:20px}
@@ -153,15 +168,20 @@ h1,h2,h3{margin:0}
 .searchbar{flex-wrap:nowrap;gap:6px}
 #task-search{flex:1 1 0;width:0;padding:10px}
 #task-order{font-size:.8rem;padding:10px 24px 10px 8px}
-.filterbar{gap:4px 8px;margin-top:12px;padding-bottom:6px}
-.chips{width:100%;flex-wrap:nowrap;overflow-x:auto;padding:2px 0 6px;scrollbar-width:thin}
-.topic-filter{flex:none}
+.filterbar{margin-top:12px;padding-bottom:6px}
+.filter-group{padding:8px 0}
+.topic-filter{max-width:100%;white-space:normal;text-align:left}
+.filter-actions{gap:6px}
 .list-count{margin:0 0 0 auto}
 .row-head{display:none}
 #task-rows .problem-row{grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:13px 0;align-items:start}
 .q-id{grid-column:1;grid-row:1}
 .q-title{grid-column:2;grid-row:1}
-.q-tags{grid-column:1/-1;grid-row:2;padding-left:0;margin-top:4px}
+.q-area,.q-work{grid-column:2;font-size:.75rem}
+.q-area::before,.q-work::before{font-size:.68rem;color:var(--muted);margin-right:.45em}
+.q-area::before{content:"Research area"}
+.q-work::before{content:"Research task"}
+.reader-classification{gap:6px 10px;font-size:.8rem}
 .reader-top{position:sticky;top:62px;z-index:20;background:var(--paper);padding:10px 0;border-bottom:1px solid var(--soft)}
 .reader-grid{padding-top:22px}
 .site-nav a{padding:7px 8px;font-size:.85rem}
@@ -219,7 +239,7 @@ h1,h2,h3{margin:0}
         <div class="stats">
           <div class="stat"><b><span data-count="tasks">63</span></b><span>Problems</span></div>
           <div class="stat"><b>Q01–Q72</b><span>Problem ID range</span></div>
-          <div class="stat"><b><span data-count="topics">7</span></b><span>Topics</span></div>
+          <div class="stat"><b><span data-count="areas">9</span></b><span>Research areas</span></div>
         </div>
       </div>
 
@@ -232,12 +252,33 @@ h1,h2,h3{margin:0}
             <option value="az">A–Z</option>
           </select>
         </div>
-        <div class="filterbar">
-          <nav id="topic-filters" class="chips" aria-label="Filter by editorial topic"></nav>
-          <button id="clear-filters" type="button" class="ghost">Clear</button>
-          <p id="list-count" class="list-count" aria-live="polite">Showing <span data-count="tasks">63</span> of <span data-count="tasks">63</span> problems</p>
+        <div class="filterbar" id="class-filters">
+          <details class="filter-group" id="area-group" open>
+            <summary>Research area <span id="area-selection"></span></summary>
+            <div id="area-filters" class="chips" role="group" aria-label="Research area"></div>
+          </details>
+          <details class="filter-group" id="task-group" open>
+            <summary>Research task <span id="task-selection"></span></summary>
+            <div id="task-filters" class="chips" role="group" aria-label="Research task"></div>
+          </details>
+          <p id="legacy-selection" class="legacy-selection" hidden></p>
+          <div class="filter-actions">
+            <details class="classification-guide">
+              <summary>Classification guide</summary>
+              <div class="guide-body">
+                <h3>Research area</h3>
+                <p>Each problem has one primary area. Problems that require a second area appear under both.</p>
+                <dl id="area-definitions"></dl>
+                <h3>Research task</h3>
+                <p>Task filters include required results and accepted alternative routes. Problem pages also identify optional work.</p>
+                <dl id="task-definitions"></dl>
+              </div>
+            </details>
+            <button id="clear-filters" type="button" class="ghost">Clear</button>
+            <p id="list-count" class="list-count" aria-live="polite">Showing <span data-count="tasks">63</span> of <span data-count="tasks">63</span> problems</p>
+          </div>
         </div>
-        <div class="row-head" aria-hidden="true"><span>ID</span><span>Title</span><span>Tags</span></div>
+        <div class="row-head" aria-hidden="true"><span>ID</span><span>Title</span><span>Research area</span><span>Research task</span></div>
         <div id="task-rows"></div>
         <div id="no-matches" class="no-matches" hidden>
           <p>No problem matches that query.</p>
@@ -263,7 +304,10 @@ h1,h2,h3{margin:0}
       <article class="paper">
         <p class="reader-id" id="reader-id">{id}</p>
         <h1 id="reader-title" class="paper-title">{Problem title}</h1>
-        <p id="reader-tags"></p>
+        <dl class="reader-classification">
+          <dt>Research area</dt><dd id="reader-areas"></dd>
+          <dt>Research task</dt><dd id="reader-work"></dd>
+        </dl>
         <div id="reader-body"></div>
         <div id="related-tasks" hidden></div>
         <nav class="pager" aria-label="Adjacent problems">
@@ -350,6 +394,7 @@ h1,h2,h3{margin:0}
   </div>
 </footer>
 <script defer src="catalog.js"></script>
-<script defer src="app.js"></script>
+<script defer src="classification.js"></script>
+<script defer src="app.js?v=research-filters"></script>
 </body>
 </html>

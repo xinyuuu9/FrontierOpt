@@ -1,13 +1,25 @@
 (() => {
   "use strict";
-  const {tasks, topics} = window.FRONTIEROPT;
+  const {areas, researchTasks, problems} = window.FRONTIEROPT_CLASSIFICATION;
+  const tasks = window.FRONTIEROPT.tasks.map(problem => {
+    const {areas, work} = problems[problem.id];
+    const taskTypes = Object.keys(work).filter(type => work[type].status !== "optional");
+    return {...problem, areas, work, taskTypes};
+  });
   const get = id => document.getElementById(id);
   const byId = new Map(tasks.map(task => [task.id, task]));
-  const topicSizes = new Map(topics.map(tag => [tag, tasks.filter(t => t.topics.includes(tag)).length]));
+  const groups = [
+    {key: "area", options: areas, values: t => t.areas, all: "All areas"},
+    {key: "task", options: researchTasks, values: t => t.taskTypes, all: "All tasks"}
+  ];
+  const statusLabels = {
+    required: "Required", optional: "Optional", alternative: "Alternative route",
+    nonconvergence: "Required on the nonconvergence route · optional on the convergence route"
+  };
   const collator = new Intl.Collator("en", {sensitivity: "base", numeric: true});
   const searchCache = new Map();
   const storageKey = "frontieropt.index";
-  let filter = {q: "", tags: new Set(), order: "id"};
+  let filter = readFilters(new URLSearchParams());
   let currentView = "";
   let currentTask = "";
   let scrollOnReturn = 0;
@@ -22,14 +34,21 @@
   function parameters(values) {
     const params = new URLSearchParams();
     if (values.q) params.set("q", values.q);
-    for (const tag of topics) if (values.tags.has(tag)) params.append("tag", tag);
+    for (const group of groups) {
+      for (const key of Object.keys(group.options)) if (values[group.key].has(key)) params.append(group.key, key);
+    }
+    for (const tag of values.legacy) params.append("tag", tag);
     if (values.order === "az") params.set("order", "az");
     return params.toString();
   }
 
   function readFilters(params) {
-    return {q: params.get("q") || "", tags: new Set(params.getAll("tag").filter(t => topicSizes.has(t))),
-      order: params.get("order") === "az" ? "az" : "id"};
+    const values = {q: params.get("q") || "", order: params.get("order") === "az" ? "az" : "id",
+      legacy: new Set(params.getAll("tag").filter(t => window.FRONTIEROPT.topics.includes(t)))};
+    for (const group of groups) {
+      values[group.key] = new Set(params.getAll(group.key).filter(k => Object.hasOwn(group.options, k)));
+    }
+    return values;
   }
 
   function indexURL() {
@@ -46,6 +65,7 @@
       const template = document.createElement("template");
       template.innerHTML = task.sections.map(section => section.html).join(" ");
       const compact = [task.id, task.title, task.zhTitle, task.keywords, ...task.topics,
+        ...task.areas.map(id => areas[id].label), ...Object.keys(task.work).map(id => researchTasks[id].label),
         ...task.sections.map(s => s.label), template.content.textContent]
         .join(" ").toLocaleLowerCase().replace(/\s+/g, " ");
       searchCache.set(task.id, compact);
@@ -53,54 +73,85 @@
     return searchCache.get(task.id);
   }
 
-  function matchingTasks() {
+  function searchedTasks() {
     const query = filter.q.toLocaleLowerCase().trim();
     const numbered = query.match(/^(?:q\s*)?(\d{1,2})$/);
     const id = numbered && "Q" + numbered[1].padStart(2, "0");
     const words = query.split(/\s+/).filter(Boolean);
-    const result = tasks.filter(task => {
-      if (filter.tags.size && !task.topics.some(tag => filter.tags.has(tag))) return false;
+    return tasks.filter(task => {
+      // Old shared links retain their original problem selection until a new category is chosen.
+      if (filter.legacy.size && !task.topics.some(tag => filter.legacy.has(tag))) return false;
       if (id) return task.id === id;
       return words.every(word => indexedText(task).includes(word));
     });
+  }
+
+  function matchesGroup(problem, group) {
+    const selected = filter[group.key];
+    return !selected.size || group.values(problem).some(key => selected.has(key));
+  }
+
+  function matchingTasks(pool = searchedTasks()) {
+    const result = pool.filter(t => groups.every(group => matchesGroup(t, group)));
     if (filter.order === "az") result.sort((a, b) => collator.compare(a.title, b.title) || a.id.localeCompare(b.id));
     return result;
   }
 
-  function setupTopics() {
-    const nav = get("topic-filters");
-    for (const name of ["", ...topics]) {
-      const button = make("button", name || "All topics", "topic-filter");
-      button.type = "button";
-      button.dataset.topic = name;
-      const count = make("span", " " + (name ? topicSizes.get(name) : tasks.length), "topic-count");
-      button.append(count);
-      nav.append(button);
+  function setupClassification() {
+    for (const group of groups) {
+      const container = get(group.key + "-filters");
+      get(group.key + "-group").open = window.matchMedia("(min-width: 721px)").matches;
+      for (const key of ["", ...Object.keys(group.options)]) {
+        const option = group.options[key];
+        const button = make("button", option ? option.label : group.all, "topic-filter");
+        button.type = "button";
+        button.dataset.group = group.key;
+        button.dataset.value = key;
+        button.append(make("span", "", "topic-count"));
+        if (option) {
+          button.title = option.description;
+          get(group.key + "-definitions").append(make("dt", option.label), make("dd", option.description));
+        }
+        container.append(button);
+      }
     }
   }
 
   function paintRows() {
-    const matching = matchingTasks();
+    const pool = searchedTasks();
+    const matching = matchingTasks(pool);
     get("task-search").value = filter.q;
     get("task-order").value = filter.order;
-    for (const button of get("topic-filters").querySelectorAll("button")) {
-      const selected = button.dataset.topic ? filter.tags.has(button.dataset.topic) : !filter.tags.size;
-      button.setAttribute("aria-pressed", String(selected));
-      button.classList.toggle("active", selected);
+    for (const group of groups) {
+      const other = groups.find(g => g !== group);
+      const candidates = pool.filter(t => matchesGroup(t, other));
+      const selected = filter[group.key];
+      get(group.key + "-selection").textContent = [...selected].map(k => group.options[k].label).join(" · ");
+      for (const button of get(group.key + "-filters").children) {
+        const key = button.dataset.value;
+        button.setAttribute("aria-pressed", String(key ? selected.has(key) : !selected.size));
+        const count = key ? candidates.filter(t => group.values(t).includes(key)).length : candidates.length;
+        button.lastElementChild.textContent = " " + count;
+      }
     }
     const rows = document.createDocumentFragment();
     for (const task of matching) {
       const row = make("a", undefined, "problem-row");
       row.href = taskURL(task.id);
-      row.setAttribute("aria-label", task.id + " · " + task.title);
+      const areaCell = make("span", areas[task.areas[0]].label, "q-area");
+      for (const key of task.areas.slice(1)) areaCell.append(make("small", "Also in " + areas[key].label));
+      const workCell = make("span", task.taskTypes.map(k => researchTasks[k].label).join(" · "), "q-work");
       row.append(make("span", task.id, "q-id"), make("span", task.title, "q-title"),
-        make("span", task.topics.join(" · "), "q-tags"));
+        areaCell, workCell);
       rows.append(row);
     }
     get("task-rows").replaceChildren(rows);
     get("no-matches").hidden = matching.length !== 0;
     get("list-count").textContent = "Showing " + matching.length + " of " + tasks.length + " problems";
-    get("clear-filters").disabled = !filter.q && !filter.tags.size && filter.order === "id";
+    get("legacy-selection").hidden = !filter.legacy.size;
+    get("legacy-selection").textContent = filter.legacy.size
+      ? "Saved topic selection · " + [...filter.legacy].join(" · ") + ". Choose a research area or task to start a new selection." : "";
+    get("clear-filters").disabled = !filter.q && !filter.legacy.size && !filter.area.size && !filter.task.size && filter.order === "id";
     try { sessionStorage.setItem(storageKey, parameters(filter)); } catch { /* Storage is optional. */ }
   }
 
@@ -134,7 +185,20 @@
     currentTask = task.id;
     get("reader-id").textContent = task.id;
     get("reader-title").textContent = task.title;
-    get("reader-tags").replaceChildren(...task.topics.map(tag => make("span", tag)));
+    const areaLinks = task.areas.map((key, index) => {
+      const link = make("a", (index ? "Also in " : "") + areas[key].label);
+      link.href = "#/tasks?area=" + encodeURIComponent(key);
+      return link;
+    });
+    get("reader-areas").replaceChildren(...areaLinks);
+    const requirements = Object.entries(task.work).map(([key, rule]) => {
+      const item = make("div", undefined, "requirement");
+      const link = make("a", researchTasks[key].label);
+      link.href = taskURL(task.id, rule.section);
+      item.append(link, make("span", statusLabels[rule.status], "requirement-status"));
+      return item;
+    });
+    get("reader-work").replaceChildren(...requirements);
     get("back-to-index").href = indexURL();
     get("copy-note").replaceChildren();
     sectionLinks(task);
@@ -168,7 +232,10 @@
     }
     const related = get("related-tasks");
     if (related) {
-      const siblings = tasks.filter(t => t.id !== task.id && t.topics.some(tag => task.topics.includes(tag))).slice(0, 3);
+      const candidates = tasks.filter(t => t.id !== task.id);
+      const sameArea = candidates.filter(t => t.areas.some(key => task.areas.includes(key)));
+      const sameWork = candidates.filter(t => !sameArea.includes(t) && t.taskTypes.some(key => task.taskTypes.includes(key)));
+      const siblings = [...sameArea, ...sameWork].slice(0, 3);
       related.replaceChildren();
       related.hidden = !siblings.length;
       if (siblings.length) {
@@ -244,13 +311,15 @@
   });
   get("task-search").addEventListener("input", event => { filter.q = event.target.value; updateList(); });
   get("task-order").addEventListener("change", event => { filter.order = event.target.value; updateList(); });
-  get("topic-filters").addEventListener("click", event => {
-    const button = event.target.closest("button[data-topic]");
+  get("class-filters").addEventListener("click", event => {
+    const button = event.target.closest("button[data-group]");
     if (!button) return;
-    const tag = button.dataset.topic;
-    if (!tag) filter.tags.clear();
-    else if (filter.tags.has(tag)) filter.tags.delete(tag);
-    else filter.tags.add(tag);
+    filter.legacy.clear();
+    const selected = filter[button.dataset.group];
+    const value = button.dataset.value;
+    if (!value) selected.clear();
+    else if (selected.has(value)) selected.delete(value);
+    else selected.add(value);
     updateList();
   });
   get("clear-filters").addEventListener("click", clearFilters);
@@ -268,9 +337,9 @@
     }
   });
   for (const number of document.querySelectorAll("[data-count]")) {
-    number.textContent = number.dataset.count === "tasks" ? tasks.length : topics.length;
+    number.textContent = number.dataset.count === "tasks" ? tasks.length : Object.keys(areas).length;
   }
-  setupTopics();
+  setupClassification();
   try { filter = readFilters(new URLSearchParams(sessionStorage.getItem(storageKey) || "")); } catch { /* Use defaults. */ }
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   window.addEventListener("hashchange", () => route());
