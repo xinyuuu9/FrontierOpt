@@ -49,6 +49,7 @@ h1,h2,h3{margin:0}
 .filter-group summary span{font:normal .76rem var(--sans);color:var(--verm);margin-left:.45em}
 .filter-group[open] summary span{display:none}
 .filter-group[open] .chips{margin:7px 0 3px}
+.scope-control{margin-top:7px;padding:4px 6px;font:inherit;font-size:.8rem;color:var(--ink2);background:#fff;border:1px solid var(--rule);border-radius:3px}
 .filter-actions{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:5px}
 .classification-guide{flex:1 1 auto}
 .classification-guide[open]{flex-basis:100%}
@@ -99,7 +100,7 @@ h1,h2,h3{margin:0}
 .reader-classification dd{margin:0;min-width:0}
 .reader-classification a{text-underline-offset:3px;text-decoration-color:var(--rule)}
 .reader-classification a:hover{color:var(--verm)}
-#reader-areas a{display:block;width:fit-content}
+.area-links a{display:block;width:fit-content}
 .requirement{display:flex;align-items:baseline;gap:2px 8px;flex-wrap:wrap}
 .requirement-status{font-size:.75rem;color:var(--muted)}
 .paper{min-width:0;max-width:70ch}
@@ -179,8 +180,8 @@ h1,h2,h3{margin:0}
 .q-title{grid-column:2;grid-row:1}
 .q-area,.q-work{grid-column:2;font-size:.75rem}
 .q-area::before,.q-work::before{font-size:.68rem;color:var(--muted);margin-right:.45em}
-.q-area::before{content:"Research area"}
-.q-work::before{content:"Research task"}
+.q-area::before{content:"Primary area"}
+.q-work::before{content:attr(data-label)}
 .reader-classification{gap:6px 10px;font-size:.8rem}
 .reader-top{position:sticky;top:62px;z-index:20;background:var(--paper);padding:10px 0;border-bottom:1px solid var(--soft)}
 .reader-grid{padding-top:22px}
@@ -238,8 +239,8 @@ h1,h2,h3{margin:0}
         <p class="lede">Can AI prove new results in optimization theory? Explore problems in algorithm design, convergence analysis and complexity lower bounds.</p>
         <div class="stats">
           <div class="stat"><b><span data-count="tasks">63</span></b><span>Problems</span></div>
-          <div class="stat"><b>Q01–Q72</b><span>Problem ID range</span></div>
-          <div class="stat"><b><span data-count="areas">9</span></b><span>Research areas</span></div>
+          <div class="stat"><b><span data-count="areas">8</span></b><span>Primary research areas</span></div>
+          <div class="stat"><b><span data-count="types">4</span></b><span>Research task types</span></div>
         </div>
       </div>
 
@@ -255,10 +256,18 @@ h1,h2,h3{margin:0}
         <div class="filterbar" id="class-filters">
           <details class="filter-group" id="area-group" open>
             <summary>Research area <span id="area-selection"></span></summary>
+            <select id="area-scope" class="scope-control" aria-label="Research area scope">
+              <option value="primary">Primary areas only</option>
+              <option value="all">Include secondary areas</option>
+            </select>
             <div id="area-filters" class="chips" role="group" aria-label="Research area"></div>
           </details>
           <details class="filter-group" id="task-group" open>
             <summary>Research task <span id="task-selection"></span></summary>
+            <select id="task-scope" class="scope-control" aria-label="Research task scope">
+              <option value="required">Required on at least one route</option>
+              <option value="optional">Optional extensions</option>
+            </select>
             <div id="task-filters" class="chips" role="group" aria-label="Research task"></div>
           </details>
           <p id="legacy-selection" class="legacy-selection" hidden></p>
@@ -267,10 +276,10 @@ h1,h2,h3{margin:0}
               <summary>Classification guide</summary>
               <div class="guide-body">
                 <h3>Research area</h3>
-                <p>Each problem has one primary area. Problems that require a second area appear under both.</p>
+                <p>Each problem counts once under the area of its main research objective. A secondary area identifies another mathematical structure used in a requested result. Select “Include secondary areas” to find these overlaps.</p>
                 <dl id="area-definitions"></dl>
                 <h3>Research task</h3>
-                <p>Task filters include required results and accepted alternative routes. Problem pages also identify optional work.</p>
+                <p>A result counts as required when at least one accepted solution route calls for it. “Optional extensions” lists additional results offered separately. A problem can appear under several task types. Each task on its problem page links to the corresponding passage.</p>
                 <dl id="task-definitions"></dl>
               </div>
             </details>
@@ -278,7 +287,7 @@ h1,h2,h3{margin:0}
             <p id="list-count" class="list-count" aria-live="polite">Showing <span data-count="tasks">63</span> of <span data-count="tasks">63</span> problems</p>
           </div>
         </div>
-        <div class="row-head" aria-hidden="true"><span>ID</span><span>Title</span><span>Research area</span><span>Research task</span></div>
+        <div class="row-head" aria-hidden="true"><span>ID</span><span>Title</span><span>Primary area</span><span id="work-column">Required research task</span></div>
         <div id="task-rows"></div>
         <div id="no-matches" class="no-matches" hidden>
           <p>No problem matches that query.</p>
@@ -305,7 +314,8 @@ h1,h2,h3{margin:0}
         <p class="reader-id" id="reader-id">{id}</p>
         <h1 id="reader-title" class="paper-title">{Problem title}</h1>
         <dl class="reader-classification">
-          <dt>Research area</dt><dd id="reader-areas"></dd>
+          <dt>Primary area</dt><dd id="reader-primary-area" class="area-links"></dd>
+          <dt id="reader-secondary-label" hidden>Secondary area</dt><dd id="reader-secondary-areas" class="area-links" hidden></dd>
           <dt>Research task</dt><dd id="reader-work"></dd>
         </dl>
         <div id="reader-body"></div>
@@ -394,7 +404,7 @@ h1,h2,h3{margin:0}
   </div>
 </footer>
 <script defer src="catalog.js"></script>
-<script defer src="classification.js"></script>
-<script defer src="app.js?v=research-filters"></script>
+<script defer src="classification.js?v=20261206"></script>
+<script defer src="app.js?v=20261206"></script>
 </body>
 </html>

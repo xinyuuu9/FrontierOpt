@@ -4,16 +4,19 @@
   const tasks = window.FRONTIEROPT.tasks.map(problem => {
     const {areas, work} = problems[problem.id];
     const taskTypes = Object.keys(work).filter(type => work[type].status !== "optional");
-    return {...problem, areas, work, taskTypes};
+    const optionalTypes = Object.keys(work).filter(type => work[type].status === "optional");
+    return {...problem, areas, work, taskTypes, optionalTypes};
   });
   const get = id => document.getElementById(id);
   const byId = new Map(tasks.map(task => [task.id, task]));
+  const primaryAreas = new Set(tasks.map(t => t.areas[0]));
+  const areaAliases = new Map([["composite", "nonsmooth"], ["smooth-unconstrained", "smooth"], ["riemannian", "manifold"]]);
   const groups = [
-    {key: "area", options: areas, values: t => t.areas, all: "All areas"},
-    {key: "task", options: researchTasks, values: t => t.taskTypes, all: "All tasks"}
+    {key: "area", options: areas, values: t => filter.areaScope === "all" ? t.areas : [t.areas[0]], all: "All areas"},
+    {key: "task", options: researchTasks, values: t => filter.taskScope === "optional" ? t.optionalTypes : t.taskTypes, all: "All types"}
   ];
   const statusLabels = {
-    required: "Required", optional: "Optional", alternative: "Alternative route",
+    required: "Required", optional: "Optional extension", alternative: "Required on an alternative route",
     nonconvergence: "Required on the nonconvergence route · optional on the convergence route"
   };
   const collator = new Intl.Collator("en", {sensitivity: "base", numeric: true});
@@ -37,6 +40,8 @@
     for (const group of groups) {
       for (const key of Object.keys(group.options)) if (values[group.key].has(key)) params.append(group.key, key);
     }
+    if (values.area.size || values.areaScope === "all") params.set("areaScope", values.areaScope);
+    if (values.taskScope === "optional") params.set("taskScope", "optional");
     for (const tag of values.legacy) params.append("tag", tag);
     if (values.order === "az") params.set("order", "az");
     return params.toString();
@@ -44,10 +49,15 @@
 
   function readFilters(params) {
     const values = {q: params.get("q") || "", order: params.get("order") === "az" ? "az" : "id",
+      taskScope: params.get("taskScope") === "optional" ? "optional" : "required",
       legacy: new Set(params.getAll("tag").filter(t => window.FRONTIEROPT.topics.includes(t)))};
     for (const group of groups) {
-      values[group.key] = new Set(params.getAll(group.key).filter(k => Object.hasOwn(group.options, k)));
+      let keys = params.getAll(group.key);
+      if (group.key === "area") keys = keys.map(k => areaAliases.get(k) || k);
+      values[group.key] = new Set(keys.filter(k => Object.hasOwn(group.options, k)));
     }
+    // Earlier shared area links searched both primary and secondary assignments.
+    values.areaScope = params.get("areaScope") === "all" || (values.area.size && !params.has("areaScope")) ? "all" : "primary";
     return values;
   }
 
@@ -88,7 +98,8 @@
 
   function matchesGroup(problem, group) {
     const selected = filter[group.key];
-    return !selected.size || group.values(problem).some(key => selected.has(key));
+    const keys = group.values(problem);
+    return keys.length > 0 && (!selected.size || keys.some(key => selected.has(key)));
   }
 
   function matchingTasks(pool = searchedTasks()) {
@@ -100,6 +111,11 @@
   function setupClassification() {
     for (const group of groups) {
       const container = get(group.key + "-filters");
+      get(group.key + "-scope").addEventListener("change", event => {
+        filter[group.key + "Scope"] = event.target.value;
+        filter.legacy.clear();
+        updateList();
+      });
       get(group.key + "-group").open = window.matchMedia("(min-width: 721px)").matches;
       for (const key of ["", ...Object.keys(group.options)]) {
         const option = group.options[key];
@@ -122,13 +138,21 @@
     const matching = matchingTasks(pool);
     get("task-search").value = filter.q;
     get("task-order").value = filter.order;
+    get("area-scope").value = filter.areaScope;
+    get("task-scope").value = filter.taskScope;
+    const optional = filter.taskScope === "optional";
+    const workLabel = optional ? "Optional research task" : "Required research task";
+    get("work-column").textContent = workLabel;
     for (const group of groups) {
       const other = groups.find(g => g !== group);
-      const candidates = pool.filter(t => matchesGroup(t, other));
+      const candidates = pool.filter(t => matchesGroup(t, other) && group.values(t).length);
       const selected = filter[group.key];
-      get(group.key + "-selection").textContent = [...selected].map(k => group.options[k].label).join(" · ");
+      const scopeLabel = group.key === "area" && filter.areaScope === "all" ? "Including secondary" :
+        group.key === "task" && optional ? "Optional" : "";
+      get(group.key + "-selection").textContent = [scopeLabel, ...[...selected].map(k => group.options[k].label)].filter(Boolean).join(" · ");
       for (const button of get(group.key + "-filters").children) {
         const key = button.dataset.value;
+        button.hidden = group.key === "area" && filter.areaScope === "primary" && !!key && !primaryAreas.has(key) && !selected.has(key);
         button.setAttribute("aria-pressed", String(key ? selected.has(key) : !selected.size));
         const count = key ? candidates.filter(t => group.values(t).includes(key)).length : candidates.length;
         button.lastElementChild.textContent = " " + count;
@@ -139,8 +163,9 @@
       const row = make("a", undefined, "problem-row");
       row.href = taskURL(task.id);
       const areaCell = make("span", areas[task.areas[0]].label, "q-area");
-      for (const key of task.areas.slice(1)) areaCell.append(make("small", "Also in " + areas[key].label));
-      const workCell = make("span", task.taskTypes.map(k => researchTasks[k].label).join(" · "), "q-work");
+      if (task.areas.length > 1) areaCell.append(make("small", "Secondary · " + task.areas.slice(1).map(k => areas[k].label).join(" · ")));
+      const workCell = make("span", (optional ? task.optionalTypes : task.taskTypes).map(k => researchTasks[k].label).join(" · "), "q-work");
+      workCell.dataset.label = workLabel;
       row.append(make("span", task.id, "q-id"), make("span", task.title, "q-title"),
         areaCell, workCell);
       rows.append(row);
@@ -151,7 +176,7 @@
     get("legacy-selection").hidden = !filter.legacy.size;
     get("legacy-selection").textContent = filter.legacy.size
       ? "Saved topic selection · " + [...filter.legacy].join(" · ") + ". Choose a research area or task to start a new selection." : "";
-    get("clear-filters").disabled = !filter.q && !filter.legacy.size && !filter.area.size && !filter.task.size && filter.order === "id";
+    get("clear-filters").disabled = !parameters(filter);
     try { sessionStorage.setItem(storageKey, parameters(filter)); } catch { /* Storage is optional. */ }
   }
 
@@ -186,11 +211,15 @@
     get("reader-id").textContent = task.id;
     get("reader-title").textContent = task.title;
     const areaLinks = task.areas.map((key, index) => {
-      const link = make("a", (index ? "Also in " : "") + areas[key].label);
-      link.href = "#/tasks?area=" + encodeURIComponent(key);
+      const link = make("a", areas[key].label);
+      link.href = "#/tasks?area=" + encodeURIComponent(key) + "&areaScope=" + (index ? "all" : "primary");
       return link;
     });
-    get("reader-areas").replaceChildren(...areaLinks);
+    get("reader-primary-area").replaceChildren(areaLinks[0]);
+    const secondary = areaLinks.slice(1);
+    get("reader-secondary-label").textContent = secondary.length > 1 ? "Secondary areas" : "Secondary area";
+    get("reader-secondary-label").hidden = get("reader-secondary-areas").hidden = !secondary.length;
+    get("reader-secondary-areas").replaceChildren(...secondary);
     const requirements = Object.entries(task.work).map(([key, rule]) => {
       const item = make("div", undefined, "requirement");
       const link = make("a", researchTasks[key].label);
@@ -336,9 +365,8 @@
       note.replaceChildren(field); field.select();
     }
   });
-  for (const number of document.querySelectorAll("[data-count]")) {
-    number.textContent = number.dataset.count === "tasks" ? tasks.length : Object.keys(areas).length;
-  }
+  const totals = {tasks: tasks.length, areas: primaryAreas.size, types: Object.keys(researchTasks).length};
+  for (const number of document.querySelectorAll("[data-count]")) number.textContent = totals[number.dataset.count];
   setupClassification();
   try { filter = readFilters(new URLSearchParams(sessionStorage.getItem(storageKey) || "")); } catch { /* Use defaults. */ }
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
