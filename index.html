@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Can language models advance research in optimization theory? Read the FrontierOpt project abstract, explore 63 research problems, and compare results from eight model configurations.">
+<meta name="description" content="Explore 63 research problems in optimization theory, see how FrontierOpt builds and scores them, and compare results from eight model configurations.">
 <title>FrontierOpt · Research in optimization theory</title>
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -126,11 +126,19 @@ h1,h2,h3{margin:0}
 .overview{padding-block:clamp(36px,5vw,68px) 72px}
 .project-head{border-bottom:1px solid var(--ink);padding-bottom:24px}
 .project-head h1{max-width:25ch;font:600 clamp(2.1rem,4.7vw,3.9rem)/1.07 var(--serif);letter-spacing:-.035em;text-wrap:balance}
-.byline,.release-note{font-size:.88rem;color:var(--muted)}
-.byline{margin:16px 0 0}
+.byline{margin:16px 0 0;font-size:.88rem;color:var(--muted)}
 .overview-body{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);padding-top:30px}
-.abstract h2,.score-figure figcaption,.problem-scores h2{font:600 1.4rem/1.25 var(--serif);letter-spacing:-.015em}
-.abstract-copy{font:1.12rem/1.7 var(--serif);color:var(--ink2);margin:.8em 0;max-width:71ch}
+.project-summary h2,.score-figure figcaption,.problem-scores h2{font:600 1.4rem/1.25 var(--serif);letter-spacing:-.015em}
+.overview-copy{font:1.12rem/1.65 var(--serif);color:var(--ink2);margin:.8em 0;max-width:71ch}
+.overview-copy a,.figure-file{text-underline-offset:3px}
+.overview-copy a:hover,.figure-file:hover{color:var(--verm)}
+.project-figure{margin:clamp(32px,5vw,60px) 0 0;padding-top:20px;border-top:1px solid var(--rule);scroll-margin-top:76px}
+.project-figure figcaption{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;align-items:baseline;margin-bottom:16px}
+.project-figure h2{font:600 clamp(1.35rem,2.5vw,1.8rem)/1.2 var(--serif);letter-spacing:-.015em}
+.figure-number{display:block;font:500 .75rem/1.4 var(--mono);color:var(--verm);margin-bottom:5px}
+.project-figure figcaption p{grid-column:1/-1;margin:0;max-width:82ch;font-size:.92rem;color:var(--ink2)}
+.figure-file{font-size:.86rem}
+.project-figure img{display:block;width:100%;height:auto;background:white;border:1px solid var(--rule)}
 .project-links{display:flex;gap:10px 21px;flex-wrap:wrap;align-items:center;margin-top:22px;font-size:.9rem}
 .project-links a,.score-figure a,.score-table a{color:var(--ink2);text-underline-offset:3px}
 .project-links .primary-link{display:inline-block;background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:3px;text-decoration:none}
@@ -196,6 +204,8 @@ h1,h2,h3{margin:0}
 .wrap,.site-header .bar{padding-inline:20px}
 .overview-body{grid-template-columns:minmax(0,1fr)}
 .overview{padding-bottom:44px}
+.project-figure figcaption{display:flex;flex-direction:column;gap:8px}
+.figure-file{order:1;display:inline-block;padding-block:4px}
 .score-table{font-size:.85rem}
 .score-table th,.score-table td{padding:9px 5px}
 .score-table thead th{font-size:.7rem}
@@ -261,14 +271,15 @@ h1,h2,h3{margin:0}
     <header class="project-head">
       <p class="eyebrow"><span class="dot"></span>FrontierOpt</p>
       <h1 id="project-title">Benchmarking LLMs’ Ability to Advance Research in Optimization Theory</h1>
-      <p class="byline">The FrontierOpt authors</p>
+      <p class="byline">The FrontierOpt authors · Paper in preparation</p>
     </header>
     <div class="overview-body">
-      <article class="abstract">
-        <h2>Abstract</h2>
-        <p class="abstract-copy">Can a language model identify what is worth proving and establish a stronger result? FrontierOpt poses 63 expert-selected research problems across eight areas of optimization theory. Of these, 52 draw on research papers and 11 come from internal research projects. A typical task specifies a research objective and leaves the choice of algorithm and theorem to the model. The evaluator checks the proof, coverage of the required claims, and whether the submission goes beyond reproducing the designated references. It then compares assumptions, rates and computational costs with baselines fixed before evaluation. <span id="abstract-results"></span>On two bilevel problems, GPT-6.2-sol earned 70/100 overall and full credit for query complexity on each, demonstrating how a sharp bound can earn credit independently of assumptions and implementation costs.</p>
+      <article class="project-summary">
+        <h2>Project overview</h2>
+        <p class="overview-copy">Can a language model identify what is worth proving and establish a stronger result? FrontierOpt poses 63 expert-selected research problems across eight areas of optimization theory. A typical task specifies a research objective and leaves the choice of algorithm and theorem to the model.</p>
+        <p class="overview-copy">The evaluator checks the proof, coverage of the required claims, and whether the submission goes beyond reproducing the designated references. It then compares assumptions, rates and computational costs with baselines fixed before evaluation. <a href="#/overview?figure=1">Figure 1</a> illustrates this process with a decentralized optimization problem. Of the 63 problems, 52 draw on papers and 11 come from internal research projects. <a href="#/overview?figure=2">Figure 2</a> shows the areas, research tasks and sources.</p>
+        <p class="overview-copy"><span id="overview-results"></span>On two bilevel problems, GPT-6.2-sol earned 70/100 overall and full credit for query complexity on each. The rubric scores the bound separately from the assumptions and implementation costs.</p>
         <p class="project-links"><a class="primary-link" href="#/tasks">Explore the 63 problems</a><a href="#/tasks/Q34?s=s2">Stochastic bilevel task</a><a href="#/tasks/Q55?s=s2">Deterministic bilevel task</a></p>
-        <p class="release-note">The accompanying paper is in preparation.</p>
       </article>
       <figure class="score-figure">
         <figcaption>Full benchmark evaluation</figcaption>
@@ -278,6 +289,22 @@ h1,h2,h3{margin:0}
         <a href="#/leaderboard">View the leaderboard and individual scores →</a>
       </figure>
     </div>
+    <figure class="project-figure" id="figure-1" tabindex="-1" aria-labelledby="figure-1-title">
+      <figcaption>
+        <h2 id="figure-1-title"><span class="figure-number">Figure 1</span>How a problem is built and scored</h2>
+        <a class="figure-file" href="figures/workflow.pdf" type="application/pdf" aria-label="Open full-size PDF for Figure 1">Open full-size PDF</a>
+        <p>Experts select the question, two agents draft and review the task, and an expert approves it. Q02 shows how a solver’s algorithm and proof are graded. The four point values in the last panel are the grading levels for its iteration bound.</p>
+      </figcaption>
+      <img src="figures/workflow.png" width="2160" height="1565" loading="lazy" decoding="async" alt="Construction and review lead to an approved statement, rubric and references. In Q02, the solver designs a decentralized algorithm under limits on gradient queries, proximal queries and communication. The evaluator checks the proof and required claims before awarding 10 base points and up to 90 more for the theoretical results.">
+    </figure>
+    <figure class="project-figure" id="figure-2" tabindex="-1" aria-labelledby="figure-2-title">
+      <figcaption>
+        <h2 id="figure-2-title"><span class="figure-number">Figure 2</span>What the 63 problems cover</h2>
+        <a class="figure-file" href="figures/composition.pdf" type="application/pdf" aria-label="Open full-size PDF for Figure 2">Open full-size PDF</a>
+        <p>Each problem counts once by primary research area and can ask for several kinds of results. Seven problems require a complexity lower bound on at least one solution route, and 19 offer one as an optional extension.</p>
+      </figcaption>
+      <img src="figures/composition.png" width="2160" height="640" loading="lazy" decoding="async" alt="Primary areas include distributed (21), bilevel (11), matrix (11), constrained (8), stochastic (5), smooth (3), manifold (2) and nonsmooth (2) optimization. Required and optional counts, respectively, are 59 and 1 for convergence and upper bounds, 7 and 19 for complexity lower bounds, 6 and 1 for counterexamples and limitations, and 5 and 0 for structural properties. Of the 63 problems, 24 draw on earlier papers, 28 on recent papers and 11 on internal research questions.">
+    </figure>
   </section>
 
   <section data-view="catalog" aria-labelledby="catalog-title" hidden>
@@ -475,6 +502,6 @@ h1,h2,h3{margin:0}
 </footer>
 <script defer src="catalog.js?v=20261209-100"></script>
 <script defer src="classification.js?v=20261206"></script>
-<script defer src="app.js?v=20261209-100"></script>
+<script defer src="app.js?v=20261209-figures"></script>
 </body>
 </html>

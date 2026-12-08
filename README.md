@@ -2,7 +2,9 @@
 
 A research benchmark for AI in optimization theory with 63 public problems and their scoring criteria.
 
-Read the [project abstract](https://xinyuuu9.github.io/FrontierOpt/), [browse the problems](https://xinyuuu9.github.io/FrontierOpt/#/tasks), or compare eight model configurations on the [full benchmark leaderboard](https://xinyuuu9.github.io/FrontierOpt/#/leaderboard).
+Read the [project overview](https://xinyuuu9.github.io/FrontierOpt/), [browse the problems](https://xinyuuu9.github.io/FrontierOpt/#/tasks), or compare eight model configurations on the [full benchmark leaderboard](https://xinyuuu9.github.io/FrontierOpt/#/leaderboard).
+
+[Figure 1](https://xinyuuu9.github.io/FrontierOpt/#/overview?figure=1) follows a decentralized optimization problem from construction to grading. [Figure 2](https://xinyuuu9.github.io/FrontierOpt/#/overview?figure=2) breaks down the 63 problems by primary research area, research task and source. Both figures are available as full-size PDFs from the overview.
 
 ## Evaluation results
 

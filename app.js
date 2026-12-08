@@ -104,7 +104,7 @@
       get("overview-cutoff").textContent = note;
       const [first, second, third] = rankedModels;
       if (third?.mean != null) {
-        get("abstract-results").textContent = "Across the recorded results, " + first.model + " averaged " + first.mean.toFixed(2) +
+        get("overview-results").textContent = "Across the recorded results, " + first.model + " averaged " + first.mean.toFixed(2) +
           "/100 and " + second.model + " averaged " + second.mean.toFixed(2) + "/100. The next-highest mean was " +
           third.mean.toFixed(2) + "/100 for " + third.model + ". ";
       }
@@ -417,12 +417,13 @@
     }
     const titles = {overview:"Project overview", catalog:"Problems", leaderboard:"Leaderboard", protocol:"Protocol", missing:"Page not found"};
     document.title = (target === "reader" ? task.id + " · " + task.title : titles[target]) + " — FrontierOpt";
-    if (!initial && !section) get("main").focus({preventScroll:true});
+    const figure = target === "overview" && params.get("figure");
+    const anchor = section ? get(task.id + "-" + section.id) : figure ? get("figure-" + figure) : null;
+    if (!initial && !anchor) get("main").focus({preventScroll:true});
     requestAnimationFrame(() => {
-      if (section) {
-        const targetSection = get(task.id + "-" + section.id);
-        targetSection.focus({preventScroll:true});
-        targetSection.scrollIntoView({block:"start"});
+      if (anchor) {
+        anchor.focus({preventScroll:true});
+        anchor.scrollIntoView({block:"start"});
       }
       else window.scrollTo(0, target === "catalog" && previous === "reader" ? scrollOnReturn : 0);
     });
