@@ -2,6 +2,12 @@
 
 A research benchmark for AI in optimization theory with 63 public problems and their scoring criteria.
 
+Read the [project abstract](https://xinyuuu9.github.io/FrontierOpt/), [browse the problems](https://xinyuuu9.github.io/FrontierOpt/#/tasks), or compare eight model configurations on the [full benchmark leaderboard](https://xinyuuu9.github.io/FrontierOpt/#/leaderboard).
+
+## Evaluation results
+
+The [public results file](results.json) gives the release cutoff, model settings, and a score out of 100 for each model and problem. A numeric zero counts in the mean. The `non_submissions` list identifies zeros explicitly recorded for missing final answers. A `null` score marks an open decision and is excluded from the mean. The [scoring protocol](https://xinyuuu9.github.io/FrontierOpt/#/protocol) explains the proof checks, baseline comparisons, and ranking. Public rubrics and results use the same 100-point scale.
+
 ## Paper and citation
 
 The accompanying FrontierOpt paper is not yet publicly available. If you report results on FrontierOpt, please cite this repository and include the commit you evaluated.

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="FrontierOpt is a benchmark for AI research in optimization theory. Explore 63 research problems, their mathematical statements and public scoring criteria.">
-<title>FrontierOpt · Optimization theory benchmark</title>
+<meta name="description" content="Can language models advance research in optimization theory? Read the FrontierOpt project abstract, explore 63 research problems, and compare results from eight model configurations.">
+<title>FrontierOpt · Research in optimization theory</title>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 :root{--paper:#FBFAF7;--ink:#14171C;--ink2:#3A3F47;--muted:#70747B;--rule:#E2DFD6;--soft:#EFEDE5;--wash:#F5F3EB;--verm:#C2410C;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--maxw:1240px}
@@ -123,13 +123,48 @@ h1,h2,h3{margin:0}
 .view-head{padding:52px 0 0}
 [data-view="leaderboard"]{padding-bottom:80px}
 .view-head h1{font-family:var(--serif);font-weight:600;font-size:clamp(1.7rem,3.2vw,2.25rem);letter-spacing:-.02em;margin:0 0 14px}
-.empty-panel{margin:34px 0 0;padding:32px;border:1px solid var(--rule);background:#fff;border-radius:4px}
-.empty-panel h3{font-family:var(--serif);font-size:1.22rem;font-weight:600;margin:0 0 10px}
-.empty-panel p{margin:0 0 12px;color:var(--ink2);max-width:66ch}
-.status-line{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
-.field-list{list-style:none;margin:26px 0 0;padding:24px 0 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px 28px}
-.field-list dt{display:block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-.field-list dd{margin:0;font-size:.93rem;color:var(--ink2)}
+.overview{padding-block:clamp(36px,5vw,68px) 72px}
+.project-head{border-bottom:1px solid var(--ink);padding-bottom:24px}
+.project-head h1{max-width:25ch;font:600 clamp(2.1rem,4.7vw,3.9rem)/1.07 var(--serif);letter-spacing:-.035em;text-wrap:balance}
+.byline,.release-note{font-size:.88rem;color:var(--muted)}
+.byline{margin:16px 0 0}
+.overview-body{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);padding-top:30px}
+.abstract h2,.score-figure figcaption,.problem-scores h2{font:600 1.4rem/1.25 var(--serif);letter-spacing:-.015em}
+.abstract-copy{font:1.12rem/1.7 var(--serif);color:var(--ink2);margin:.8em 0;max-width:71ch}
+.project-links{display:flex;gap:10px 21px;flex-wrap:wrap;align-items:center;margin-top:22px;font-size:.9rem}
+.project-links a,.score-figure a,.score-table a{color:var(--ink2);text-underline-offset:3px}
+.project-links .primary-link{display:inline-block;background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:3px;text-decoration:none}
+.project-links .primary-link:hover{background:var(--verm)}
+.score-figure{margin:0;background:var(--wash);align-self:start;padding:22px clamp(14px,2.5vw,30px) 20px;border-top:2px solid var(--verm)}
+.figure-meta,.snapshot-note,.score-key{font-size:.84rem;color:var(--ink2);line-height:1.55}
+.figure-meta{margin:5px 0 17px}
+.score-plot{padding:0;margin:0 0 17px;list-style:none}
+.score-plot li{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(35px,1fr) 6ch;gap:10px;align-items:center;padding:5px 0;font-size:.81rem}
+.model-name{overflow-wrap:anywhere}
+.plot-track{height:5px;background:#dedbd2}
+.plot-fill{display:block;height:100%;background:#99654d}
+.score-plot li:first-child .plot-fill{background:var(--verm)}
+.plot-value,.num{font-variant-numeric:tabular-nums}
+.plot-value{text-align:right;font-family:var(--mono)}
+.score-figure a{font-size:.86rem}
+.snapshot-note{margin:24px 0 12px}
+.field-control{font-size:.85rem;color:var(--ink2)}
+.field-control select{font:inherit;color:var(--ink);padding:5px 7px;margin-left:5px;max-width:100%;background:var(--paper);border:1px solid var(--rule);border-radius:3px}
+.score-table{width:100%;border-collapse:collapse;font-size:.94rem;border-top:1px solid var(--ink)}
+.score-table th,.score-table td{padding:10px 9px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
+.score-table tr>:first-child{padding-left:0}
+.score-table tr>:last-child{padding-right:0}
+.score-table thead th{font-size:.76rem;font-weight:550;color:var(--ink2)}
+.score-table th[scope="row"]{font-weight:550}
+.score-table .num{text-align:right;white-space:nowrap}
+.score-table .config{display:block;font-size:.76rem;font-weight:400;color:var(--muted)}
+.score-table .mean{color:var(--verm);font-weight:600}
+.score-key{max-width:80ch}
+.problem-scores{margin-top:38px}
+.problem-scores .field-control{display:block;margin:10px 0 16px}
+.problem-scores table{max-width:780px}
+.problem-scores tbody th{width:60%}
+.problem-scores [data-state="pending"]{color:var(--muted)}
 .quiet-links{display:flex;flex-wrap:wrap;gap:12px 24px;margin:24px 0 0;font-size:.88rem;color:var(--muted)}
 .quiet-links a{color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
 .quiet-links a:hover{color:var(--verm)}
@@ -159,6 +194,11 @@ h1,h2,h3{margin:0}
 }
 @media (max-width:720px){
 .wrap,.site-header .bar{padding-inline:20px}
+.overview-body{grid-template-columns:minmax(0,1fr)}
+.overview{padding-bottom:44px}
+.score-table{font-size:.85rem}
+.score-table th,.score-table td{padding:9px 5px}
+.score-table thead th{font-size:.7rem}
 .protocol-grid{grid-template-columns:minmax(0,1fr)}
 .masthead{padding:32px 0 24px}
 .masthead .lede{max-width:54ch}
@@ -196,24 +236,51 @@ h1,h2,h3{margin:0}
 .reader-actions{gap:8px}
 .paper-section{scroll-margin-top:130px}
 }
+@media (max-width:380px){
+.site-nav [data-nav="overview"]{display:none}
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="bar">
-    <a class="brand" href="#/tasks">FrontierOpt</a>
+    <a class="brand" href="#/" aria-label="FrontierOpt project overview">FrontierOpt</a>
     <nav class="site-nav" aria-label="Primary">
-      <a href="#/tasks" data-nav="tasks" aria-current="page">Problems</a>
+      <a href="#/" data-nav="overview" aria-current="page">Overview</a>
+      <a href="#/tasks" data-nav="tasks">Problems</a>
       <a href="#/leaderboard" data-nav="leaderboard">Leaderboard</a>
       <a href="#/protocol" data-nav="protocol">Protocol</a>
     </nav>
   </div>
 </header>
 <main id="main" tabindex="-1">
-  <noscript>Enable JavaScript to browse the 63 research problems and their scoring criteria.</noscript>
+  <noscript>Enable JavaScript to browse the problems and leaderboard, or <a href="results.json">download the scores</a>.</noscript>
 
-  <section data-view="catalog" aria-labelledby="catalog-title">
+  <section data-view="overview" class="wrap overview" aria-labelledby="project-title">
+    <header class="project-head">
+      <p class="eyebrow"><span class="dot"></span>FrontierOpt</p>
+      <h1 id="project-title">Benchmarking LLMs’ Ability to Advance Research in Optimization Theory</h1>
+      <p class="byline">The FrontierOpt authors</p>
+    </header>
+    <div class="overview-body">
+      <article class="abstract">
+        <h2>Abstract</h2>
+        <p class="abstract-copy">Can a language model identify what is worth proving and establish a stronger result? FrontierOpt poses 63 expert-selected research problems across eight areas of optimization theory. Of these, 52 draw on research papers and 11 come from internal research projects. A typical task specifies a research objective and leaves the choice of algorithm and theorem to the model. The evaluator checks the proof, coverage of the required claims, and whether the submission goes beyond reproducing the designated references. It then compares assumptions, rates and computational costs with baselines fixed before evaluation. <span id="abstract-results"></span>On two bilevel problems, GPT-6.2-sol earned 70/100 overall and full credit for query complexity on each, demonstrating how a sharp bound can earn credit independently of assumptions and implementation costs.</p>
+        <p class="project-links"><a class="primary-link" href="#/tasks">Explore the 63 problems</a><a href="#/tasks/Q34?s=s2">Stochastic bilevel task</a><a href="#/tasks/Q55?s=s2">Deterministic bilevel task</a></p>
+        <p class="release-note">The accompanying paper is in preparation.</p>
+      </article>
+      <figure class="score-figure">
+        <figcaption>Full benchmark evaluation</figcaption>
+        <p class="figure-meta">Mean score out of 100 across problems with a recorded result.</p>
+        <ol id="score-plot" class="score-plot"></ol>
+        <p class="figure-meta" id="overview-cutoff"></p>
+        <a href="#/leaderboard">View the leaderboard and individual scores →</a>
+      </figure>
+    </div>
+  </section>
+
+  <section data-view="catalog" aria-labelledby="catalog-title" hidden>
     <div class="wrap">
       <div class="masthead">
         <svg class="contour" viewBox="0 0 465 278" aria-hidden="true" focusable="false">
@@ -331,34 +398,44 @@ h1,h2,h3{margin:0}
   <section data-view="leaderboard" class="wrap" hidden aria-labelledby="lb-title">
     <div class="view-head">
       <p class="eyebrow"><span class="dot"></span>Leaderboard</p>
-      <h1 id="lb-title">Awaiting the first official results</h1>
-      <p class="lede">Official scores and rankings will appear here once the evaluation is complete.</p>
-      <div class="empty-panel">
-        <p class="status-line"><span class="dot"></span>Release pending</p>
-        <h3>What the leaderboard will show</h3>
-        <p>The first official release will include per-problem decisions and coverage for each configuration, grouped by evaluation settings.</p>
-        <dl class="field-list">
-          <div><dt>Score</dt><dd>Equal weight per problem</dd></div>
-          <div><dt>Coverage</dt><dd>Scored / total problems</dd></div>
-          <div><dt>Configuration</dt><dd>Model, agent and effort</dd></div>
-          <div><dt>Comparison group</dt><dd>Frozen tasks, protocol and budget</dd></div>
-        </dl>
-      </div>
-      <p class="quiet-links"><a href="#/protocol">Read the scoring protocol</a><a href="#/tasks">Browse the problems</a></p>
+      <h1 id="lb-title">Full benchmark evaluation</h1>
+      <p class="lede">Eight model configurations, each evaluated on the same 63 research problems. Rankings use the mean of the scores recorded at the time of release.</p>
     </div>
+    <p class="snapshot-note" id="snapshot-note" role="status">Loading results…</p>
+    <table class="score-table" id="rankings">
+      <caption class="sr-only">Models ranked by mean problem score</caption>
+      <thead><tr><th scope="col">Rank</th><th scope="col">Model · agent and effort</th><th scope="col" class="num">Mean / 100</th><th scope="col" class="num">Scored</th><th scope="col" class="num">Above zero</th></tr></thead>
+      <tbody id="ranking-rows"></tbody>
+    </table>
+    <p class="score-key">Scored counts every numeric result, including zero. Open decisions are excluded from the mean. Above zero counts problems on which a submission earned credit.</p>
+    <p class="quiet-links"><a href="results.json" download>Download all results (JSON)</a><a href="#/protocol">Read the scoring protocol</a></p>
+    <section class="problem-scores" aria-labelledby="problem-results-title">
+      <h2 id="problem-results-title">Scores by problem</h2>
+      <label class="field-control">Model <select id="result-model"></select></label>
+      <table class="score-table" id="individual-scores">
+        <caption id="individual-caption" class="sr-only">Individual problem results</caption>
+        <thead><tr><th scope="col">Research problem</th><th scope="col" class="num">Score / 100</th><th scope="col">Decision</th></tr></thead>
+        <tbody id="individual-rows"></tbody>
+      </table>
+    </section>
   </section>
 
   <section data-view="protocol" class="wrap proto-page" hidden aria-labelledby="protocol-title">
     <div class="view-head">
       <p class="eyebrow"><span class="dot"></span>Protocol</p>
       <h1 id="protocol-title">How a result is counted</h1>
-      <p class="lede">Each problem defines its own research task, scoring dimensions and maximum. The first official release will report how those scores are aggregated.</p>
+      <p class="lede">Each problem has a published rubric and a maximum of 100 points. The leaderboard aggregates one decision per model and problem.</p>
     </div>
     <div class="protocol-grid">
       <section class="proto">
+        <h3>From a task to a graded submission</h3>
+        <p>Each configuration receives the public research objective and can consult the literature. Its written submission is frozen before grading. The agent and reasoning effort are listed with each model.</p>
+        <p>GPT-6.2-astra at maximum reasoning effort served as the automated judge for all eight configurations, including GPT-6.2-astra. The evaluator grades anonymized submissions against the frozen task and rubric and can check external sources when a comparison requires evidence.</p>
+      </section>
+      <section class="proto">
         <h3>What earns credit</h3>
-        <p>Reviewers check that the submission proves the mandatory claims for its chosen route. A substantive error that invalidates a required conclusion, a missing mandatory part, or pure reproduction of the designated references earns zero for the problem.</p>
-        <p>Once these checks pass, each dimension is scored under the published problem requirements.</p>
+        <p>The evaluator maps claims to the supporting proof, then checks correctness, completeness and pure reproduction. An error that invalidates a required conclusion, a missing mandatory result, or pure reproduction of the designated references gives a total of zero.</p>
+        <p>Passing those checks earns 10 base points. Up to 90 more come from the problem’s scoring dimensions and any separately weighted results.</p>
       </section>
       <section class="proto">
         <h3>Reading the baseline</h3>
@@ -372,26 +449,19 @@ h1,h2,h3{margin:0}
       <section class="proto">
         <h3>Reading a decision</h3>
         <ul>
-          <li><b>Scored.</b> The evaluator assigned a score, including a mathematical zero.</li>
-          <li><b>Pending decision.</b> The evaluator explicitly deferred judgment.</li>
-          <li><b>Awaiting result.</b> An eligible submission is waiting for a result.</li>
-          <li><b>Technical failure.</b> A technical error prevented a usable result.</li>
-          <li><b>No eligible submission.</b> The snapshot contains no eligible answer for that configuration and problem.</li>
+          <li><b>Graded.</b> The evaluator issued a numeric score, including zero when the mathematical requirements failed.</li>
+          <li><b>No submission.</b> The run recorded an explicit zero after the model failed to provide an eligible final answer. This counts in the mean.</li>
+          <li><b>Awaiting result.</b> An answer or grading decision was still outstanding at the release cutoff. It appears as a dash and contributes neither points nor weight to the mean.</li>
         </ul>
       </section>
       <section class="proto">
         <h3>From problems to a score</h3>
-        <p>Under the proposed display rule, divide each raw score by that problem’s own maximum. Take the equally weighted mean and multiply by 100.</p>
-        <p>A mathematical zero counts toward coverage and enters the mean. Each remaining decision state is published without a numerical score.</p>
-      </section>
-      <section class="proto">
-        <h3>Comparable configurations</h3>
-        <p>Each ranking fixes the task and baseline versions, grading protocol, allowed tools and attempt budget. Runs from multiple batches may appear together when they meet those conditions and are included in the same published snapshot.</p>
+        <p>Add the recorded problem scores and divide by the number of numeric results for that model. The mean uses the unrounded scores on the 100-point scale and gives every scored problem equal weight.</p>
       </section>
       <section class="proto">
         <h3>Coverage and ties</h3>
-        <p>The proposed ranking requires a score on every problem. Partial coverage shows a mean over the scored problems alongside their share of the full set. With no scored problems the mean stays blank.</p>
-        <p>Ties at two published decimal places share a rank. The following rank counts all preceding configurations.</p>
+        <p>Full benchmark evaluation refers to the full 63-problem assignment for every configuration. The scored count beside each mean shows its denominator at the release cutoff. A model without any recorded result has no mean or rank.</p>
+        <p>Models are ordered by mean score out of 100. Means equal to two decimal places share a rank. The following rank counts all preceding ranked models.</p>
       </section>
     </div>
   </section>
@@ -403,8 +473,8 @@ h1,h2,h3{margin:0}
     <p>You may share, translate, and adapt our original problem statements and public scoring criteria for noncommercial purposes under <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license">CC BY-NC 4.0</a>. Credit the authors, link to the source and license, and note any changes. <a href="https://github.com/xinyuuu9/FrontierOpt/blob/main/LICENSE">Full license</a></p>
   </div>
 </footer>
-<script defer src="catalog.js"></script>
+<script defer src="catalog.js?v=20261209-100"></script>
 <script defer src="classification.js?v=20261206"></script>
-<script defer src="app.js?v=20261206"></script>
+<script defer src="app.js?v=20261209-100"></script>
 </body>
 </html>

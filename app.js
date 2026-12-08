@@ -26,12 +26,107 @@
   let currentView = "";
   let currentTask = "";
   let scrollOnReturn = 0;
+  let rankedModels = [];
 
   function make(tag, text, cls) {
     const el = document.createElement(tag);
     if (text !== undefined) el.textContent = text;
     if (cls) el.className = cls;
     return el;
+  }
+
+  function tableCell(row, tag, text, cls) {
+    const cell = make(tag, text, cls);
+    if (tag === "th") cell.scope = "row";
+    row.append(cell);
+    return cell;
+  }
+
+  function showIndividualScores() {
+    const model = rankedModels.find(m => m.model === get("result-model").value);
+    if (!model) return;
+    const rows = document.createDocumentFragment();
+    for (const task of tasks) {
+      const value = model.scores[task.id];
+      const row = make("tr");
+      const link = make("a", task.id + " · " + task.title);
+      link.href = taskURL(task.id);
+      tableCell(row, "th").append(link);
+      const score = value === null ? "—" : value.toLocaleString("en", {maximumFractionDigits:2});
+      tableCell(row, "td", score, "num");
+      const decision = value === null ? "Awaiting result" : model.non_submissions.includes(task.id) ? "No submission" : "Graded";
+      tableCell(row, "td", decision);
+      if (value === null) row.dataset.state = "pending";
+      rows.append(row);
+    }
+    get("individual-caption").textContent = model.model + " · individual problem results";
+    get("individual-rows").replaceChildren(rows);
+  }
+
+  function showRankings() {
+    const rows = document.createDocumentFragment();
+    let lastMean, rank;
+    rankedModels.forEach((model, index) => {
+      const row = make("tr");
+      const displayedMean = model.mean?.toFixed(2);
+      if (displayedMean !== lastMean) rank = index + 1;
+      lastMean = displayedMean;
+      tableCell(row, "td", displayedMean === undefined ? "—" : rank);
+      const label = tableCell(row, "th", model.model, "model-name");
+      label.append(make("span", model.agent + " · " + model.effort, "config"));
+      tableCell(row, "td", displayedMean ?? "—", "num mean");
+      tableCell(row, "td", model.count + "/" + tasks.length, "num");
+      tableCell(row, "td", model.positive, "num");
+      rows.append(row);
+    });
+    get("ranking-rows").replaceChildren(rows);
+    showIndividualScores();
+  }
+
+  async function loadResults() {
+    try {
+      const response = await fetch("results.json?v=20261209-100");
+      if (!response.ok) throw new Error("Results unavailable");
+      const release = await response.json();
+      if (release.maximum_score !== 100 || release.problems_per_model !== tasks.length) throw new Error("Results and catalog differ");
+      rankedModels = release.models.map(model => {
+        const values = tasks.map(t => model.scores[t.id]);
+        if (!values.every(v => v === null || (Number.isFinite(v) && v >= 0 && v <= release.maximum_score))) throw new Error("Invalid problem score");
+        const known = values.filter(v => v !== null);
+        return {...model, count:known.length, positive:known.filter(v => v > 0).length,
+          mean:known.length ? known.reduce((sum, score) => sum + score, 0) / known.length : null};
+      }).sort((a, b) => (b.mean ?? -1) - (a.mean ?? -1));
+      const recorded = rankedModels.reduce((sum, m) => sum + m.count, 0);
+      const planned = tasks.length * rankedModels.length;
+      const date = new Intl.DateTimeFormat("en-GB", {timeZone:"Asia/Shanghai", dateStyle:"medium", timeStyle:"short"}).format(new Date(release.as_of));
+      const note = recorded + " of " + planned + " scores recorded · " + date + " UTC+8";
+      get("snapshot-note").textContent = note;
+      get("overview-cutoff").textContent = note;
+      const [first, second, third] = rankedModels;
+      if (third?.mean != null) {
+        get("abstract-results").textContent = "Across the recorded results, " + first.model + " averaged " + first.mean.toFixed(2) +
+          "/100 and " + second.model + " averaged " + second.mean.toFixed(2) + "/100. The next-highest mean was " +
+          third.mean.toFixed(2) + "/100 for " + third.model + ". ";
+      }
+      const bars = document.createDocumentFragment();
+      for (const model of rankedModels) {
+        const item = make("li");
+        const track = make("span", undefined, "plot-track");
+        track.setAttribute("aria-hidden", "true");
+        const fill = make("span", undefined, "plot-fill");
+        fill.style.width = (model.mean ?? 0) + "%";
+        track.append(fill);
+        item.append(make("span", model.model, "model-name"), track, make("span", model.mean?.toFixed(2) ?? "—", "plot-value"));
+        bars.append(item);
+        get("result-model").add(new Option(model.model, model.model));
+      }
+      get("score-plot").replaceChildren(bars);
+      showRankings();
+    } catch {
+      const message = "The scores could not be loaded. Reload this page or use the JSON download.";
+      get("snapshot-note").textContent = message;
+      get("overview-cutoff").textContent = "The scores could not be loaded.";
+    }
   }
 
   function parameters(values) {
@@ -291,20 +386,20 @@
   }
 
   function route(initial = false) {
-    const hash = (location.hash.slice(1) || "/tasks").split("?");
+    const hash = (location.hash.slice(1) || "/").split("?");
     const path = hash[0].replace(/^\/+|\/+$/g, "");
     const params = new URLSearchParams(hash.slice(1).join("?"));
     const parts = path.split("/");
     const reader = parts[0] === "tasks" && parts.length === 2;
     const task = reader && byId.get(parts[1].toUpperCase());
-    const target = !path || path === "tasks" ? "catalog" : task ? "reader" :
+    const target = !path || path === "overview" ? "overview" : path === "tasks" ? "catalog" : task ? "reader" :
       path === "leaderboard" ? "leaderboard" :
       path === "protocol" ? "protocol" : "missing";
     const previous = currentView;
     if (previous === "catalog" && target !== "catalog") scrollOnReturn = window.scrollY;
     if (target === "missing") missingView();
     for (const panel of document.querySelectorAll("[data-view]")) panel.hidden = panel.dataset.view !== target;
-    const activeNav = {catalog:"tasks", reader:"tasks", leaderboard:"leaderboard", protocol:"protocol"}[target];
+    const activeNav = {overview:"overview", catalog:"tasks", reader:"tasks", leaderboard:"leaderboard", protocol:"protocol"}[target];
     for (const link of document.querySelectorAll("[data-nav]")) {
       const active = link.dataset.nav === activeNav;
       if (active) link.setAttribute("aria-current", "page"); else link.removeAttribute("aria-current");
@@ -320,7 +415,7 @@
         else link.removeAttribute("aria-current");
       }
     }
-    const titles = {catalog:"Problems", leaderboard:"Leaderboard", protocol:"Protocol", missing:"Page not found"};
+    const titles = {overview:"Project overview", catalog:"Problems", leaderboard:"Leaderboard", protocol:"Protocol", missing:"Page not found"};
     document.title = (target === "reader" ? task.id + " · " + task.title : titles[target]) + " — FrontierOpt";
     if (!initial && !section) get("main").focus({preventScroll:true});
     requestAnimationFrame(() => {
@@ -371,5 +466,7 @@
   try { filter = readFilters(new URLSearchParams(sessionStorage.getItem(storageKey) || "")); } catch { /* Use defaults. */ }
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   window.addEventListener("hashchange", () => route());
+  get("result-model").addEventListener("change", showIndividualScores);
   route(true);
+  loadResults();
 })();
