@@ -54,7 +54,7 @@
       tableCell(row, "th").append(link);
       const score = value === null ? "—" : value.toLocaleString("en", {maximumFractionDigits:2});
       tableCell(row, "td", score, "num");
-      const decision = value === null ? "Awaiting result" : model.non_submissions.includes(task.id) ? "No submission" : "Graded";
+      const decision = value === null ? "Unresolved" : model.non_submissions.includes(task.id) ? "No submission" : "Graded";
       tableCell(row, "td", decision);
       if (value === null) row.dataset.state = "pending";
       rows.append(row);
@@ -85,7 +85,7 @@
 
   async function loadResults() {
     try {
-      const response = await fetch("results.json?v=20261209-100");
+      const response = await fetch(get("download-results").href);
       if (!response.ok) throw new Error("Results unavailable");
       const release = await response.json();
       if (release.maximum_score !== 100 || release.problems_per_model !== tasks.length) throw new Error("Results and catalog differ");
@@ -98,10 +98,13 @@
       }).sort((a, b) => (b.mean ?? -1) - (a.mean ?? -1));
       const recorded = rankedModels.reduce((sum, m) => sum + m.count, 0);
       const planned = tasks.length * rankedModels.length;
+      const nonSubmissions = rankedModels.reduce((sum, m) => sum + m.non_submissions.length, 0);
       const date = new Intl.DateTimeFormat("en-GB", {timeZone:"Asia/Shanghai", dateStyle:"medium", timeStyle:"short"}).format(new Date(release.as_of));
-      const note = recorded + " of " + planned + " scores recorded · " + date + " UTC+8";
+      const note = recorded + " of " + planned + " scores recorded · " + (planned - recorded) + " unresolved · " + date + " UTC+8";
       get("snapshot-note").textContent = note;
       get("overview-cutoff").textContent = note;
+      get("score-breakdown").textContent = "The scored column includes " + (recorded - nonSubmissions) +
+        " graded submissions and " + nonSubmissions + " zeros for non-submission. ";
       const [first, second, third] = rankedModels;
       if (third?.mean != null) {
         get("overview-results").textContent = "Across the recorded results, " + first.model + " averaged " + first.mean.toFixed(2) +
