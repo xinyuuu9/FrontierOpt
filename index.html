@@ -265,7 +265,7 @@ h1,h2,h3{margin:0}
   </div>
 </header>
 <main id="main" tabindex="-1">
-  <noscript>Enable JavaScript to browse the problems and leaderboard, or <a href="results.json?v=20261209-0531" download="results.json">download the scores</a>.</noscript>
+  <noscript>Enable JavaScript to browse the problems and leaderboard, or <a href="results.json?v=20261209-1509" download="results.json">download the scores</a>.</noscript>
 
   <section data-view="overview" class="wrap overview" aria-labelledby="project-title">
     <header class="project-head">
@@ -283,7 +283,7 @@ h1,h2,h3{margin:0}
       </article>
       <figure class="score-figure">
         <figcaption>Full benchmark evaluation</figcaption>
-        <p class="figure-meta">Mean score out of 100 across problems with a recorded result.</p>
+        <p class="figure-meta">Mean score out of 100 across all 63 problems.</p>
         <ol id="score-plot" class="score-plot"></ol>
         <p class="figure-meta" id="overview-cutoff"></p>
         <a href="#/leaderboard">View the leaderboard and individual scores →</a>
@@ -426,7 +426,7 @@ h1,h2,h3{margin:0}
     <div class="view-head">
       <p class="eyebrow"><span class="dot"></span>Leaderboard</p>
       <h1 id="lb-title">Full benchmark evaluation</h1>
-      <p class="lede">Each of the eight model configurations was assigned the same 63 research problems. Rankings use the mean of the official scores recorded for each configuration.</p>
+      <p class="lede">The leaderboard ranks eight model configurations by their mean score out of 100 across the same 63 research problems. Each problem has equal weight.</p>
     </div>
     <p class="snapshot-note" id="snapshot-note" role="status">Loading results…</p>
     <table class="score-table" id="rankings">
@@ -434,8 +434,8 @@ h1,h2,h3{margin:0}
       <thead><tr><th scope="col">Rank</th><th scope="col">Model · agent and effort</th><th scope="col" class="num">Mean / 100</th><th scope="col" class="num">Scored</th><th scope="col" class="num">Above zero</th></tr></thead>
       <tbody id="ranking-rows"></tbody>
     </table>
-    <p class="score-key"><span id="score-breakdown"></span>Unresolved decisions are excluded from the mean. Above zero counts problems on which a submission earned credit.</p>
-    <p class="quiet-links"><a id="download-results" href="results.json?v=20261209-0531" download="results.json">Download all results (JSON)</a><a href="#/protocol">Read the scoring protocol</a></p>
+    <p class="score-key"><span id="score-breakdown"></span>Above zero counts problems on which a submission earned credit.</p>
+    <p class="quiet-links"><a id="download-results" href="results.json?v=20261209-1509" download="results.json">Download all results (JSON)</a><a href="#/protocol">Read the scoring protocol</a></p>
     <section class="problem-scores" aria-labelledby="problem-results-title">
       <h2 id="problem-results-title">Scores by problem</h2>
       <label class="field-control">Model <select id="result-model"></select></label>
@@ -478,7 +478,7 @@ h1,h2,h3{margin:0}
         <ul>
           <li><b>Graded.</b> The evaluator issued a numeric score, including zero when the mathematical requirements failed.</li>
           <li><b>No submission.</b> The run recorded an explicit zero after the model failed to provide an eligible final answer. This counts in the mean.</li>
-          <li><b>Unresolved.</b> The official evaluation recorded a pending decision on the submission. A dash marks this outcome, which is excluded from the mean.</li>
+          <li><b>Unresolved.</b> Earlier snapshots used a dash for a pending decision and excluded it from the mean. The final release has a numeric score for every model and problem.</li>
         </ul>
       </section>
       <section class="proto">
@@ -487,7 +487,7 @@ h1,h2,h3{margin:0}
       </section>
       <section class="proto">
         <h3>Coverage and ties</h3>
-        <p>Full benchmark evaluation refers to the full 63-problem assignment for every configuration. The scored count beside each mean shows its denominator at the release cutoff. A model without any recorded result has no mean or rank.</p>
+        <p>Each model’s final mean covers all 63 problems. The Scored column shows the number of results used in each mean.</p>
         <p>Models are ordered by mean score out of 100. Means equal to two decimal places share a rank. The following rank counts all preceding ranked models.</p>
       </section>
     </div>
