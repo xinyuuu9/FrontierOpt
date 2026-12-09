@@ -8,7 +8,7 @@ Read the [project overview](https://xinyuuu9.github.io/FrontierOpt/), [browse th
 
 ## Evaluation results
 
-The final scorecard, released on 9 December 2026 at 15:09 (UTC+8), records all 504 official scores. The judge graded 501 submissions. DeepSeek-V4.1-Flash-1017 received zero for non-submission on Q59, and Intern-S2 received zero for non-submission on Q41 and Q60. Each model’s mean covers all 63 problems.
+The 9 December 2026 scorecard records all 504 official scores. After review at 20:31 (UTC+8), GPT-6.2-astra and GPT-6.2-sol each scored 95/100 on Q25, and GPT-6.2-astra scored 76⅔/100 on Q67. The judge graded 501 submissions. DeepSeek-V4.1-Flash-1017 received zero for non-submission on Q59, and Intern-S2 received zero for non-submission on Q41 and Q60. Each model’s mean covers all 63 problems.
 
 The [public results file](results.json) gives the release cutoff, model settings, and a score out of 100 for each model and problem. A numeric zero counts in the mean. The `non_submissions` list identifies zeros explicitly recorded for missing final answers. Earlier snapshots used `null` for unresolved decisions and excluded those entries from the mean. The [scoring protocol](https://xinyuuu9.github.io/FrontierOpt/#/protocol) explains the proof checks, baseline comparisons, and ranking. Public rubrics and results use the same 100-point scale.
 
