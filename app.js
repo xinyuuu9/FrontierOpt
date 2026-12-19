@@ -9,6 +9,7 @@
   });
   const get = id => document.getElementById(id);
   const byId = new Map(tasks.map(task => [task.id, task]));
+  const previousIds = new Map(tasks.map(task => [task.legacyId, task.id]));
   const primaryAreas = new Set(tasks.map(t => t.areas[0]));
   const areaAliases = new Map([["composite", "nonsmooth"], ["smooth-unconstrained", "smooth"], ["riemannian", "manifold"]]);
   const groups = [
@@ -21,7 +22,7 @@
   };
   const collator = new Intl.Collator("en", {sensitivity: "base", numeric: true});
   const searchCache = new Map();
-  const storageKey = "frontieropt.index";
+  const storageKey = "frontieropt.index.q63";
   let filter = readFilters(new URLSearchParams());
   let currentView = "";
   let currentTask = "";
@@ -88,7 +89,8 @@
       const response = await fetch(get("download-results").href);
       if (!response.ok) throw new Error("Results unavailable");
       const release = await response.json();
-      if (release.maximum_score !== 100 || release.problems_per_model !== tasks.length) throw new Error("Results and catalog differ");
+      if (release.task_id_scheme !== window.FRONTIEROPT.task_id_scheme ||
+          release.maximum_score !== 100 || release.problems_per_model !== tasks.length) throw new Error("Results and catalog differ");
       rankedModels = release.models.map(model => {
         const values = tasks.map(t => model.scores[t.id]);
         if (!values.every(v => v === null || (Number.isFinite(v) && v >= 0 && v <= release.maximum_score))) throw new Error("Invalid problem score");
@@ -161,11 +163,11 @@
 
   function indexURL() {
     const query = parameters(filter);
-    return "#/tasks" + (query ? "?" + query : "");
+    return "#/problems" + (query ? "?" + query : "");
   }
 
   function taskURL(id, section) {
-    return "#/tasks/" + id + (section ? "?s=" + encodeURIComponent(section) : "");
+    return "#/problems/" + id + (section ? "?s=" + encodeURIComponent(section) : "");
   }
 
   function indexedText(task) {
@@ -310,7 +312,7 @@
     get("reader-title").textContent = task.title;
     const areaLinks = task.areas.map((key, index) => {
       const link = make("a", areas[key].label);
-      link.href = "#/tasks?area=" + encodeURIComponent(key) + "&areaScope=" + (index ? "all" : "primary");
+      link.href = "#/problems?area=" + encodeURIComponent(key) + "&areaScope=" + (index ? "all" : "primary");
       return link;
     });
     get("reader-primary-area").replaceChildren(areaLinks[0]);
@@ -382,20 +384,38 @@
       box = make("section");
       box.dataset.view = "missing"; box.id = "missing-view";
       const link = make("a", "Browse registered problems");
-      link.href = "#/tasks";
+      link.href = "#/problems";
       box.append(make("h1", "Page not found"), make("p", "The catalog lists the registered problem IDs."), link);
       get("main").append(box);
     }
   }
 
+  // Older links use /tasks. Keep those IDs distinct from the paper's /problems IDs.
+  function currentPath(path, params) {
+    if (path === "tasks") {
+      const query = (params.get("q") || "").trim().match(/^(?:q\s*)?(\d{1,2})$/i);
+      const id = query && previousIds.get("Q" + query[1].padStart(2, "0"));
+      if (id) params.set("q", id);
+      return "problems";
+    }
+    const old = path.match(/^tasks\/(Q\d{2})$/i);
+    const id = old && previousIds.get(old[1].toUpperCase());
+    return id ? "problems/" + id : path;
+  }
+
   function route(initial = false) {
     const hash = (location.hash.slice(1) || "/").split("?");
-    const path = hash[0].replace(/^\/+|\/+$/g, "");
+    const requested = hash[0].replace(/^\/+|\/+$/g, "");
     const params = new URLSearchParams(hash.slice(1).join("?"));
+    const path = currentPath(requested, params);
+    if (path !== requested) {
+      const query = params.toString();
+      history.replaceState(null, "", "#/" + path + (query ? "?" + query : ""));
+    }
     const parts = path.split("/");
-    const reader = parts[0] === "tasks" && parts.length === 2;
+    const reader = parts[0] === "problems" && parts.length === 2;
     const task = reader && byId.get(parts[1].toUpperCase());
-    const target = !path || path === "overview" ? "overview" : path === "tasks" ? "catalog" : task ? "reader" :
+    const target = !path || path === "overview" ? "overview" : path === "problems" ? "catalog" : task ? "reader" :
       path === "leaderboard" ? "leaderboard" :
       path === "protocol" ? "protocol" : "missing";
     const previous = currentView;

@@ -258,14 +258,14 @@ h1,h2,h3{margin:0}
     <a class="brand" href="#/" aria-label="FrontierOpt project overview">FrontierOpt</a>
     <nav class="site-nav" aria-label="Primary">
       <a href="#/" data-nav="overview" aria-current="page">Overview</a>
-      <a href="#/tasks" data-nav="tasks">Problems</a>
+      <a href="#/problems" data-nav="tasks">Problems</a>
       <a href="#/leaderboard" data-nav="leaderboard">Leaderboard</a>
       <a href="#/protocol" data-nav="protocol">Protocol</a>
     </nav>
   </div>
 </header>
 <main id="main" tabindex="-1">
-  <noscript>Enable JavaScript to browse the problems and leaderboard, or <a href="results.json?v=20261209-2031" download="results.json">download the scores</a>.</noscript>
+  <noscript>Enable JavaScript to browse the problems and leaderboard, or <a href="results.json?v=q63-v1" download="results.json">download the scores</a>.</noscript>
 
   <section data-view="overview" class="wrap overview" aria-labelledby="project-title">
     <header class="project-head">
@@ -279,7 +279,7 @@ h1,h2,h3{margin:0}
         <p class="overview-copy">Can a language model identify what is worth proving and establish a stronger result? FrontierOpt poses 63 expert-selected research problems across eight areas of optimization theory. A typical task specifies a research objective and leaves the choice of algorithm and theorem to the model.</p>
         <p class="overview-copy">The evaluator checks the proof, coverage of the required claims, and whether the submission goes beyond reproducing the designated references. It then compares assumptions, rates and computational costs with baselines fixed before evaluation. <a href="#/overview?figure=1">Figure 1</a> illustrates this process with a decentralized optimization problem. Of the 63 problems, 52 draw on papers and 11 come from internal research projects. <a href="#/overview?figure=2">Figure 2</a> shows the areas, research tasks and sources.</p>
         <p class="overview-copy"><span id="overview-results"></span>On two bilevel problems, GPT-6.2-sol earned 70/100 overall and full credit for query complexity on each. The rubric scores the bound separately from the assumptions and implementation costs.</p>
-        <p class="project-links"><a class="primary-link" href="#/tasks">Explore the 63 problems</a><a href="#/tasks/Q34?s=s2">Stochastic bilevel task</a><a href="#/tasks/Q55?s=s2">Deterministic bilevel task</a></p>
+        <p class="project-links"><a class="primary-link" href="#/problems">Explore the 63 problems</a><a href="#/problems/Q30?s=s2">Stochastic bilevel task</a><a href="#/problems/Q48?s=s2">Deterministic bilevel task</a></p>
       </article>
       <figure class="score-figure">
         <figcaption>Full benchmark evaluation</figcaption>
@@ -383,6 +383,7 @@ h1,h2,h3{margin:0}
         </div>
         <div class="row-head" aria-hidden="true"><span>ID</span><span>Title</span><span>Primary area</span><span id="work-column">Required research task</span></div>
         <div id="task-rows"></div>
+        <p class="quiet-links"><a href="task-ids.csv" download>Previous and current problem IDs (CSV)</a></p>
         <div id="no-matches" class="no-matches" hidden>
           <p>No problem matches that query.</p>
           <button type="button" data-clear>Clear filters</button>
@@ -393,9 +394,9 @@ h1,h2,h3{margin:0}
 
   <section data-view="reader" class="wrap reader" hidden aria-labelledby="reader-title">
     <div class="reader-top">
-      <a id="back-to-index" href="#/tasks">← All problems</a>
+      <a id="back-to-index" href="#/problems">← All problems</a>
       <div class="reader-actions">
-        <a id="jump-scoring" href="#/tasks">Jump to scoring</a>
+        <a id="jump-scoring" href="#/problems">Jump to scoring</a>
         <button id="copy-task" type="button">Copy link</button>
         <span id="copy-note" class="copy-note" aria-live="polite"></span>
       </div>
@@ -415,8 +416,8 @@ h1,h2,h3{margin:0}
         <div id="reader-body"></div>
         <div id="related-tasks" hidden></div>
         <nav class="pager" aria-label="Adjacent problems">
-          <a id="prev-task" href="#/tasks">← {previous}</a>
-          <a id="next-task" href="#/tasks">{next} →</a>
+          <a id="prev-task" href="#/problems">← {previous}</a>
+          <a id="next-task" href="#/problems">{next} →</a>
         </nav>
       </article>
     </div>
@@ -435,7 +436,7 @@ h1,h2,h3{margin:0}
       <tbody id="ranking-rows"></tbody>
     </table>
     <p class="score-key"><span id="score-breakdown"></span>Above zero counts problems on which a submission earned credit.</p>
-    <p class="quiet-links"><a id="download-results" href="results.json?v=20261209-2031" download="results.json">Download all results (JSON)</a><a href="#/protocol">Read the scoring protocol</a></p>
+    <p class="quiet-links"><a id="download-results" href="results.json?v=q63-v1" download="results.json">Download all results (JSON)</a><a href="task-ids.csv" download>Previous and current problem IDs (CSV)</a><a href="#/protocol">Read the scoring protocol</a></p>
     <section class="problem-scores" aria-labelledby="problem-results-title">
       <h2 id="problem-results-title">Scores by problem</h2>
       <label class="field-control">Model <select id="result-model"></select></label>
@@ -500,8 +501,8 @@ h1,h2,h3{margin:0}
     <p>You may share, translate, and adapt our original problem statements and public scoring criteria for noncommercial purposes under <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license">CC BY-NC 4.0</a>. Credit the authors, link to the source and license, and note any changes. <a href="https://github.com/xinyuuu9/FrontierOpt/blob/main/LICENSE">Full license</a></p>
   </div>
 </footer>
-<script defer src="catalog.js?v=20261209-100"></script>
-<script defer src="classification.js?v=20261206"></script>
-<script defer src="app.js?v=20261209-0531"></script>
+<script defer src="catalog.js?v=q63-v1"></script>
+<script defer src="classification.js?v=q63-v1"></script>
+<script defer src="app.js?v=q63-v1"></script>
 </body>
 </html>
