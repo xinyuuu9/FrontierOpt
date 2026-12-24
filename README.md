@@ -1,6 +1,6 @@
 # FrontierOpt
 
-FrontierOpt publishes **63 research problems in optimization theory**. Each statement includes public scoring criteria on a 100-point scale. **45 problems** also include judge materials based entirely on public papers. The other 18 publish the statement alone. See [what is available for each problem](benchmark/README.md#problems).
+FrontierOpt publishes **63 research problems in optimization theory**. Each statement includes public scoring criteria on a 100-point scale. All **52 problems drawn from papers** include grading rubrics, evaluation specifications, scoring policies and reference lists. For the 11 problems from internal research projects, only the statements and their public criteria are available. See [what is available for each problem](benchmark/README.md#problems).
 
 [Problem index](benchmark/README.md) · [Scoring policy](evaluator/docs/Policy.md) · [Evaluator](evaluator/README.md) · [Historical results](results/README.md) · [简体中文](README.zh-CN.md)
 
@@ -8,7 +8,7 @@ FrontierOpt publishes **63 research problems in optimization theory**. Each stat
 
 | Edition | Correctness rule | Results |
 | --- | --- | --- |
-| Current · `whole-submission/v1` | One independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives zero. | [45 published specifications](benchmark/current.toml). No leaderboard has been computed for this edition. |
+| Current · `whole-submission/v1` | One independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives zero. | [52 published specifications](benchmark/current.toml). No leaderboard has been computed for this edition. |
 | R1 · 9 December 2026 | The historical judge applied the required-conclusion rule. | [504 published scores](results.json) across eight configurations, including three non-submissions. [Version bindings](results/r1-versions.csv) |
 
 Both editions use **Q01–Q63** and display scores out of **100**. The [ID map](task-ids.csv) translates previous IDs. For instance, previous Q25 is now Q22. The historical scores are unchanged.
@@ -40,9 +40,9 @@ To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` 
 
 Give the solver **only** the corresponding `problem.md` in an isolated workspace. Published judge files can reveal baselines and proof details. Keep them out of the solver's context, tools and retrieval index.
 
-[Prepare a private task pack](benchmark/README.md#prepare-a-private-task-pack) using the [reference downloader](scripts/references/README.md). The 45 specifications contain 73 registrations for 49 distinct texts. The downloader uses versioned TeX when this matches the evaluated text. It checks both the source and final text hashes. No third-party papers are included.
+[Prepare a private task pack](benchmark/README.md#prepare-a-private-task-pack) using the [reference downloader](scripts/references/README.md). The 52 specifications contain 86 registrations for 59 distinct texts. The downloader uses versioned TeX when this matches the evaluated text. It checks both the source and final text hashes. No third-party papers are included.
 
-The public downloads reproduced 48 texts covering 44 complete tasks during release testing. Q27 includes public evaluation rules and a link to the paper. Its public reading copy differs from the registered input. Running Q27 requires an authorized matching file. The [live evaluation guide](evaluator/README.md#evaluate-a-submission-with-a-live-judge) explains the data sent to the judge and possible fees.
+In release testing, public downloads reproduced 57 texts covering **50 complete tasks**. Running all 52 requires [two additional files for Q20 and Q27](scripts/references/README.md#q20-and-q27). Supply authorized copies of the registered journal PDFs or the matching extracted texts. The [live evaluation guide](evaluator/README.md#evaluate-a-submission-with-a-live-judge) explains the data sent to the judge and possible fees.
 
 ## Reporting and reuse
 

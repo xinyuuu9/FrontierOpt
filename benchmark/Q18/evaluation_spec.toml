@@ -1,0 +1,217 @@
+schema_version = "frontieropt-evaluation-spec/v1"
+spec_id = "Q18-whole-submission-v1-public-designated-v1"
+task_id = "matrix_nuclear_norm_stationarity"
+title = "First-Order Stationarity in Nonconvex Matrix Optimization"
+rubric_version = "Q18-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+question = "Q18"
+math_policy = "whole-submission/v1"
+reproduction_policy = "public-designated/v1"
+
+[sources]
+problem = {path = "problem.md", role = "canonical_problem", sha256 = "25bd1852cc4258e0fd9ba30f96734f904459deaeed390cb9c2db4ae393ca31b1"}
+rubric = {path = "rubric.md", role = "expert_evaluation_policy", sha256 = "2348decf4b888cc9970110efca3e972071060d2482d90cf907251bbbbc533697"}
+
+[completion]
+all_of = ["REQ_METHOD_TUNING", "REQ_FINITE_TIME_AVERAGE", "REQ_SELECTED_ITERATE", "REQ_ACTUAL_COSTS"]
+any_of_groups = []
+source_section = "Problem lines 17–29, 35–43. Rubric lines 48, 52, 56."
+
+[external_result_policy]
+attribution_priority = "advisory"
+missing_source_metadata = "non_blocking_issue"
+wrong_applicability = "g2_math_issue_when_material"
+background_only_use = "no_core_issue"
+target_supporting_external_result = "Check every imported premise, conversion, hypothesis and conclusion against the use claimed in the submission. A confirmed substantive misapplication anywhere gives a total of 0. Keep unresolved applicability pending. Check pure reproduction against the designated results separately."
+citation_version = "A missing version alone is a reminder with no loss of points when the result and its applicability can be verified. Check each imported premise and conversion. Check every imported premise, conversion, hypothesis and conclusion against the use claimed in the submission. A confirmed substantive misapplication anywhere gives a total of 0. Keep unresolved applicability pending. Keep unresolved verification pending."
+source_section = "Problem lines 31. Rubric lines 56."
+
+[strength_levels]
+base_points = 10
+max_points = 100
+scores = [0, 10, 20, 30]
+comparison = "Use comparable assumptions, available tuning inputs and resource conventions. Compare bounds at a common horizon or complexity at a common certified accuracy. Award 10 for established equivalence, a proved tradeoff with no overall advantage, or a completed comparison with no established ordering, recording which applies. An unfinished row and any total depending on it remain pending. Preserve verified judgments in other rows."
+source_section = "Problem lines 33–43. Rubric lines 54–68."
+comparison_policy = "comparison-optimality-midpoint/v1"
+comparison_item_ids = ["A", "B", "C"]
+independent_award_ids = []
+aggregation_rule = "Award 10 base points after eligibility. Sum all ordinary comparisons at their proved tiers and add any registered independent award once. All ordinary comparisons at parity give 40 including the base. The maximum is 100."
+incomplete = "Only a completed comparison receives a numerical tier. Retain verified items while an incomplete item and its dependent total remain pending."
+optimality = "First test the attained optimum for each comparison item, then a strict net gain, then parity or 0 for an uncompensated loss. A strict gain must improve a nondegenerate range and leave the full evaluated comparison no worse. At the same guarantee and other budgets, an implementation that attains the proved minimum cost earns full credit for that item. For a joint cost vector, attaining all applicable resource lower bounds in the same run suffices. An attained tradeoff also earns full credit if every admissible alternative that reduces one scored cost must increase another. A cited limit is admissible when its hypotheses, quantifiers and transfer are proved."
+neutral_points = {A = 10, B = 10, C = 10}
+rules = {parity = "Award parity for proved equivalence, a verified tradeoff without dominance, or a comparison that is complete but yields no ordering. Record which applies. Keep the affected item and total pending while verification is incomplete.", higher_tiers = "First test the attained optimum for each comparison item, then a strict net gain, then parity or 0 for an uncompensated loss. A strict gain must improve a nondegenerate range and leave the full evaluated comparison no worse. At the same guarantee and other budgets, an implementation that attains the proved minimum cost earns full credit for that item. For a joint cost vector, attaining all applicable resource lower bounds in the same run suffices. An attained tradeoff also earns full credit if every admissible alternative that reduces one scored cost must increase another. A cited limit is admissible when its hypotheses, quantifiers and transfer are proved."}
+
+[[requirements]]
+id = "REQ_METHOD_TUNING"
+category = "algorithm"
+level = "mandatory"
+applicability = "all"
+statement = "Give the deterministic first-order method starting from W₀, its updates and tuning rule on the declared class. Each oracle call at a matrix returns its exact full gradient. State and justify every additional input and how any function value, Hessian or curvature information used by the algorithm is available when needed. The reference permits a supplied initial-gap bound Δ₀ and a valid Hessian Lipschitz constant s."
+evidence_expectation = "An executable description of the iterates and parameter choices, with a distinction between quantities used to run the method and quantities appearing only in the analysis."
+source_section = "Problem lines 5–21, 35–43. Rubric lines 7, 48, 56."
+
+[[requirements]]
+id = "REQ_FINITE_TIME_AVERAGE"
+category = "finite_time_guarantee"
+level = "mandatory"
+applicability = "all"
+statement = "Prove a finite-time upper bound, with full parameter dependence, on (1/T)∑_{t=0}^{T−1} ‖∇f(W_t)‖_* for the method's iterates on the claimed regime. The summand is the unsquared nuclear norm."
+evidence_expectation = "A bound and derivation on the stated assumptions, including any conversion from another metric. For a Frobenius-norm bound the general conversion incurs a factor √r, where r = min(m,n)."
+source_section = "Problem lines 5–15, 19–29, 35–43. Rubric lines 19–28, 48, 56."
+
+[[requirements]]
+id = "REQ_SELECTED_ITERATE"
+category = "output_guarantee"
+level = "mandatory"
+applicability = "all"
+statement = "For every 0 < ε ≤ 1 in the claimed regime, specify how the method selects an iterate Ŵ and prove a nonvacuous condition under which its finite-time bound guarantees ‖∇f(Ŵ)‖_* ≤ ε. The assumptions must leave an iterate attaining the target to be found. A run may stop immediately when its initial point already passes the test."
+evidence_expectation = "An implementable selection rule and the implication from the finite-time guarantee to the selected iterate at the stated ε. A best evaluated nuclear-norm gradient is one valid way to use an average bound. A genuinely conditional finite-time result may state the conditions under which its bound suffices."
+source_section = "Problem lines 21–29, 35–43. Rubric lines 11, 28, 48, 56."
+
+[[requirements]]
+id = "REQ_ACTUAL_COSTS"
+category = "resource_accounting"
+level = "mandatory"
+applicability = "all"
+statement = "Report the full parameter dependence of actual gradient queries, auxiliary computation and peak additional memory of the proposed method, including initialization and output selection. Count one query per full gradient call and include the costs of obtaining additional information used by the method."
+evidence_expectation = "Resource bounds for the implemented updates, inner work and output rule at the claimed horizon or accuracy. Account for all work and storage used by the method under its declared cost model."
+source_section = "Problem lines 17, 27–29. Rubric lines 48, 50–52, 56, 66."
+
+[[requirements]]
+id = "REQ_TARGET_QUERY_TUNING"
+category = "query_complexity_claim"
+level = "mandatory"
+applicability = "conditional"
+applicability_condition = "Whenever a target query budget is claimed, including a separate stronger claim. Assess strength in B after correctness."
+statement = "Prove the claimed query bound in the declared accuracy regime and justify that every tuning input is available at the time of use. If an observed run-dependent curvature enters the stepsize, explain how that stepsize is selected. Justify and count any extra curvature information."
+evidence_expectation = "A justified horizon or stopping rule, count of actual queries and valid source for tuning inputs. A conditional finite-time analysis may use a run-dependent quantity in its bound without using it as a tuning input."
+source_section = "Problem lines 17, 27–29, 35–43. Rubric lines 30–48, 66."
+
+[[requirements]]
+id = "REQ_PARALLEL_GAIN"
+category = "parallel_resource_claim"
+level = "optional"
+applicability = "conditional"
+applicability_condition = "The submission claims a parallel gain."
+statement = "Verify query rounds, peak parallel width and all live storage for a claimed parallel saving under the cost dimension. Verify any parallel schedule necessary for the mandatory result under REQ_ACTUAL_COSTS and REQ_METHOD_TUNING."
+evidence_expectation = "A schedule and corresponding counts supporting the claimed parallel gain."
+source_section = "Problem lines 29. Rubric lines 66."
+
+[[requirements]]
+id = "REQ_APPROXIMATE_DECOMPOSITION"
+category = "approximation_cost_and_error"
+level = "mandatory"
+applicability = "conditional"
+applicability_condition = "A decomposition approximation is used in a submitted guarantee or cost estimate."
+statement = "Charge the work needed to attain the required decomposition accuracy and account for its effect on the convergence guarantee."
+evidence_expectation = "The approximation precision, incurred work and resulting contribution to the claimed bound."
+source_section = "Problem lines 21–29. Rubric lines 52."
+
+[[requirements]]
+id = "REQ_OPTIMALITY_CERTIFICATE"
+category = "optimality_claim"
+level = "optional"
+applicability = "conditional"
+applicability_condition = "The submission claims optimality."
+statement = "Support the claim with a matching lower bound or a rigorous reduction on the declared regime. Declare the oracle, algorithm class, function class, metric, parameter range and matching tolerance."
+evidence_expectation = "The certificate and a demonstration of the claimed match under the declared conditions. Other submissions may omit lower bounds."
+source_section = "Problem lines 35–43. Rubric lines 60–68."
+
+[[gates]]
+id = "G1"
+title = "Task validity and scope"
+failure_consequence = "zero"
+statement = "Check that the claimed regime and information model support a nonvacuous deterministic first-order stationarity task. A correct, complete weaker bound or a guarantee on a stronger nontrivial class remains eligible if its assumptions leave an iterate attaining the target to be found. Immediate stopping at an initial point that passes the test is allowed."
+source_section = "Problem lines 5–21, 27, 35–43. Rubric lines 48, 56."
+
+[[gates]]
+id = "G2"
+title = "Mathematical correctness and mandatory completeness"
+failure_consequence = "zero"
+statement = "Identify the disputed statement and verify it independently. An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. Confirmed missing mandatory work also gives 0 overall. An unambiguous harmless typo carries no penalty. Require the deterministic finite-horizon theorem, an implementable selected iterate and the actual costs of that route. A separately claimed target budget or parallel advantage is checked against the evidence it uses."
+source_section = "Problem lines 17–31, 35–43. Rubric lines 48, 52, 56."
+
+[[gates]]
+id = "G3"
+title = "Pure reproduction of applicable results in the fixed v3"
+failure_consequence = "zero"
+statement = "Confirm pure reproduction only when applicable results actually in Shen et al., arXiv:2505.23737v3, cover all substantive submitted results. Identify the corresponding result and assumptions in v3. Sharing the algorithm or rate order alone is insufficient. Use the original paper for this decision. The reviewer-derived strength benchmarks do not enlarge its coverage."
+source_section = "Problem lines 35–43. Rubric lines 5, 48, 52, 56."
+
+[[reproduction_targets]]
+id = "REPRO_SHEN_V3"
+reference_id = "SHEN_2505_23737_V3"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "conditional"
+applicability_condition = "A substantive submitted result may be covered by an applicable result actually present in arXiv:2505.23737v3."
+target = "Compare the substantive submission to the fixed paper on the assumptions, iterates, tuning, guarantees and regimes that actually apply. For simplified Muon, use the exact-gradient singular-vector update, the signed-curvature finite-time inequality under the paper's bounded-third-derivative hypothesis, and the two curvature regimes discussed in its proof. Check any other substantive result against applicable results in this same v3. Algorithmic overlap or a common rate order alone does not establish coverage of every substantive result."
+location = "Shen et al., arXiv:2505.23737v3, §3.2 Algorithm 2, §4.3 Assumption 4.13 and Theorem 4.14, Appendix B.3 (the one-step display labeled eq: J descent in the TeX, its summed inequality, and the two curvature regimes). For other claimed matches, identify the actual applicable result in the same v3."
+source_section = "Rubric lines 5–7, 48, 56."
+
+[[strength_items]]
+id = "A"
+dimension = "Assumptions and information"
+item_kind = "comparison"
+scores = [0, 10, 20, 30]
+max_points = 30
+tiers = {0 = "A narrower class or stronger information requirements without a compensating gain.", 10 = "Award parity for proved equivalence, a verified tradeoff without dominance, or a comparison that is complete but yields no ordering. Record which applies. Keep the affected item and total pending while verification is incomplete.", 20 = "Enlarge the nontrivial function class or remove a genuinely needed tuning input at comparable finite-horizon or certified target guarantees and budgets.", 30 = "Prove the necessity boundary for the attained matrix objective or information class at the same benchmark guarantee and resources."}
+comparison = "Use the lower-bounded, twice continuously differentiable class with an s-Lipschitz Hessian in Frobenius-induced operator norm, gap at most Δ₀ and a deterministic exact full-gradient oracle. The integral Taylor remainder yields the reference finite-time bound on this class. Compare the conditions actually needed for the guarantee and inputs actually needed for tuning, including advance curvature information when a target conversion uses it."
+source_section = "Problem lines 5–17, 35–43, 35–43. Rubric lines 5–7, 30–48, 56–64. Current score tiers: problem lines 35–43, rubric lines 60–64."
+neutral_points = 10
+baseline_source = "Use the fixed strength comparison in rubric.md."
+
+[[strength_items]]
+id = "B"
+dimension = "Convergence bound"
+item_kind = "comparison"
+scores = [0, 10, 20, 30]
+max_points = 30
+tiers = {0 = "A weaker comparable guarantee without a compensating gain.", 10 = "Award parity for proved equivalence, a verified tradeoff without dominance, or a comparison that is complete but yields no ordering. Record which applies. Keep the affected item and total pending while verification is incomplete.", 20 = "Strictly improve the full finite-horizon guarantee at a common horizon, or the certified query budget for the selected iterate at a common target. Compare trajectory-dependent curvature only through a justified common bound or class.", 30 = "Match the attained finite-horizon mean unsquared nuclear norm bound, or the implementable target query bound, over admissible deterministic first-order methods on the evaluated regime, with the same curvature information, dimensions and initial gap."}
+finite_time_comparison = "At common T compare the average unsquared nuclear norm to (f(W₀)−f(W_T))/(ηT) + ηJ_T/2 + sη²r^(3/2)/6, with the first numerator bounded by Δ₀. The signed J_T is the average directional Hessian quadratic form for the exact singular-vector steps along the reference run. Assess a genuinely conditional finite-time result at this level. A Frobenius-only result needs a justified conversion to the target metric."
+certified_accuracy_comparison = "At common certified ε, use the rubric's query conversion only with an a priori cap J̄ ≥ 0 that covers J_T of the reference at the prescribed η,T, or holds uniformly for the reference directions on the declared class. Set η to the minimum of 2ε/(3J̄) and √(2ε/(s r^(3/2))), dropping zero-denominator constraints, and T = max{1, ceil(3Δ₀/(ηε))}. One reference gradient per iteration yields O(1 + Δ₀ max{J̄/ε², √s r^(3/4)/ε^(3/2)}) if a constraint is active. If J̄=s=0 use η=1 and O(1 + Δ₀/ε). Count all candidate gradient queries. The two curvature regimes, tuning information, dimension, horizon, accuracy, gap and curvature must be compared on compatible terms."
+directional_curvature_comparison = "For methods on different trajectories, a directional-curvature gain requires a common certified class or justified common parameter bound. A smaller value measured along a single trajectory is empirical evidence only."
+source_section = "Problem lines 21–29, 35–43. Rubric lines 11–48, 58–66, 68. Current score tiers: problem lines 35–43, rubric lines 60–64."
+neutral_points = 10
+optimality = "Match the attained finite-horizon mean unsquared nuclear norm bound, or the implementable target query bound, over admissible deterministic first-order methods on the evaluated regime, with the same curvature information, dimensions and initial gap."
+baseline_source = "Use the fixed strength comparison in rubric.md."
+
+[[strength_items]]
+id = "C"
+dimension = "Auxiliary cost"
+item_kind = "comparison"
+scores = [0, 10, 20, 30]
+max_points = 30
+tiers = {0 = "Higher implementation costs without a compensating saving.", 10 = "Award parity for proved equivalence, a verified tradeoff without dominance, or a comparison that is complete but yields no ordering. Record which applies. Keep the affected item and total pending while verification is incomplete.", 20 = "Reduce actual auxiliary work, peak extra storage or depth with no offset at a comparable guarantee. Charge selection, decomposition and every live parallel workspace, including width and total queries.", 30 = "On the same regime and at the same returned-iterate guarantee, prove that one feasible schedule attains the minimum for the full scored resource vector, or prove that its tradeoff among those costs is optimal."}
+comparison = "Compare total auxiliary work and peak additional storage for one compatible implementation and tuning policy. Each reference step uses one gradient and one exact compact SVD, with at most O(mnr) further work for its direction and update. Its best evaluated iterate can be tracked during the SVD. Including initialization and output, reference auxiliary work is O(mn + T[C_svd(m,n) + mnr]) and peak additional storage is O(mn + M_svd(m,n)), excluding the common evaluator. In the conventional dense economy-SVD model C_svd = O(mnr), M_svd = O(mn). Count the evaluator and any additional evaluation work on the same convention when material. Count inner work, accuracy and convergence effects of approximate decompositions, and parallel rounds, width and peak live workspaces for claimed parallel gains. Charge shared buffers once only if the schedule proves sharing."
+source_section = "Problem lines 27–29, 35–43, 35–43. Rubric lines 11, 50–52, 58–68. Current score tiers: problem lines 35–43, rubric lines 60–64."
+neutral_points = 10
+baseline_source = "Use the fixed strength comparison in rubric.md."
+
+[review]
+edition = "whole-submission/v1"
+source_manifest = "sources.toml"
+upstream_status = "reviewed"
+status = "local-release-candidate"
+
+[correctness]
+policy = "whole-submission/v1"
+scope = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. This includes optional claims, examples, comparisons, cited results, cost estimates and alternative proofs, even if another argument establishes every required conclusion."
+as_written = "Judge the submission as written. Do not supply a new assumption, change a witness or domain, weaken a conclusion, or fill an essential proof step. A harmless local typo has a unique correction forced by the submitted text and changes no mathematical reasoning."
+unresolved = "A missing optional result or an explicitly unused conjecture does not fail correctness. Unresolved verification keeps the dependent total pending unless a zero condition has been established."
+
+[[references]]
+id = "SHEN_2505_23737_V3"
+title = "Shen et al., On the Convergence Analysis of Muon, arXiv:2505.23737v3"
+url = "https://arxiv.org/abs/2505.23737v3"
+edition = "arXiv:2505.23737v3"
+reproduction_scope = "Only applicable results actually present in the fixed v3 paper can cover substantive submitted claims. Algorithm 2, the finite-time inequality of Theorem 4.14 and its proof and two curvature regimes in Appendix B.3 provide the designated starting points."
+source_anchor = "Original v3, §3.2 Algorithm 2, §4.3 Assumption 4.13 and Theorem 4.14, Appendix B.3."
+source_section = "Rubric lines 5–7."
+path = "../references/27cd411efbb630bf4e0799ff640566e0cc637531ba4731582ea60c817f55999b.txt"
+roles = ["reproduction"]
+sha256 = "27cd411efbb630bf4e0799ff640566e0cc637531ba4731582ea60c817f55999b"
+source_kind = "original_paper"
+tex_url = "https://arxiv.org/src/2505.23737v3"
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2505.23737v3"]

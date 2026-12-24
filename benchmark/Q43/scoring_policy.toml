@@ -1,0 +1,20 @@
+schema_version = "frontieropt-scoring-policy/v1"
+task_id = "local_quadratic_adaptive_stepsizes"
+rubric_sha256 = "d00de0f2c2b098b07c4384c30651950ed8b8824836894e29ede8ef9d6c254ed2"
+base_points = 10
+max_points = 100
+item_ids = ["A", "B", "C"]
+reproduction_gate_id = "G3"
+source = "rubric.md"
+source_anchor = "Score table and task-specific eligibility rules in rubric.md"
+comparison_policy = "comparison-optimality-midpoint/v1"
+comparison_item_ids = ["A", "B", "C"]
+independent_award_ids = []
+math_policy = "whole-submission/v1"
+question = "Q43"
+reproduction_policy = "public-designated/v1"
+
+[neutral_points]
+A = 10
+B = 10
+C = 10

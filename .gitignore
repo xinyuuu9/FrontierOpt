@@ -62,24 +62,10 @@ private/
 # Keep statement-only directories free of judge files.
 /benchmark/Q01/*
 !/benchmark/Q01/problem.md
-/benchmark/Q02/*
-!/benchmark/Q02/problem.md
 /benchmark/Q03/*
 !/benchmark/Q03/problem.md
-/benchmark/Q05/*
-!/benchmark/Q05/problem.md
 /benchmark/Q10/*
 !/benchmark/Q10/problem.md
-/benchmark/Q11/*
-!/benchmark/Q11/problem.md
-/benchmark/Q17/*
-!/benchmark/Q17/problem.md
-/benchmark/Q18/*
-!/benchmark/Q18/problem.md
-/benchmark/Q20/*
-!/benchmark/Q20/problem.md
-/benchmark/Q43/*
-!/benchmark/Q43/problem.md
 /benchmark/Q56/*
 !/benchmark/Q56/problem.md
 /benchmark/Q57/*

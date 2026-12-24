@@ -1,0 +1,32 @@
+task_id = "matrix_nuclear_norm_stationarity"
+spec_id = "Q18-whole-submission-v1-public-designated-v1"
+title = "First-Order Stationarity in Nonconvex Matrix Optimization"
+question = "Q18"
+rubric_version = "Q18-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "25bd1852cc4258e0fd9ba30f96734f904459deaeed390cb9c2db4ae393ca31b1"
+rubric_path = "rubric.md"
+rubric_sha256 = "2348decf4b888cc9970110efca3e972071060d2482d90cf907251bbbbc533697"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "f6683e7764c414059c713b6483d4ecd8f48b1d94b88e94f78d3fceda989666ae"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "735805c5b3b9f06bf59f6ec1bbc5e0e3b263ce05556d884ac5c38d0a854b033a"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "SHEN_2505_23737_V3"
+title = "Shen et al., On the Convergence Analysis of Muon, arXiv:2505.23737v3"
+url = "https://arxiv.org/abs/2505.23737v3"
+edition = "arXiv:2505.23737v3"
+reproduction_scope = "Only applicable results actually present in the fixed v3 paper can cover substantive submitted claims. Algorithm 2, the finite-time inequality of Theorem 4.14 and its proof and two curvature regimes in Appendix B.3 provide the designated starting points."
+source_anchor = "Original v3, §3.2 Algorithm 2, §4.3 Assumption 4.13 and Theorem 4.14, Appendix B.3."
+source_section = "Rubric lines 5–7."
+path = "../references/27cd411efbb630bf4e0799ff640566e0cc637531ba4731582ea60c817f55999b.txt"
+roles = ["reproduction"]
+sha256 = "27cd411efbb630bf4e0799ff640566e0cc637531ba4731582ea60c817f55999b"
+source_kind = "original_paper"
+tex_url = "https://arxiv.org/src/2505.23737v3"
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2505.23737v3"]

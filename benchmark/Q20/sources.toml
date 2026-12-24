@@ -1,0 +1,68 @@
+task_id = "inexact_first_order_oracle_complexity"
+spec_id = "Q20-whole-submission-v1-public-designated-v1"
+title = "Accuracy and Query Complexity for Convex Optimization with an Inexact First-Order Oracle"
+question = "Q20"
+rubric_version = "Q20-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "a1bd6147f389f1c13d18049d739827231c034b4953b4efa46ec6ab768100a358"
+rubric_path = "rubric.md"
+rubric_sha256 = "8a4e609149d270397f3ae9d082d370a9186697f9c42e286c29ee03e663860a00"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "a0b5940a6288edb560a0891237de4d85b7cc7f19fbf951ba8cec42d9ec16d5b3"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "5e651b8b81fbbe5d1d78d1a608e0ec06960db5ddcea614be13770543c7361ae2"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "DGN14"
+title = "Devolder, Glineur and Nesterov. First-order methods of smooth convex optimization with inexact oracle. Mathematical Programming 146 (2014), 37–75."
+url = "https://doi.org/10.1007/s10107-013-0677-5"
+roles = ["reproduction"]
+source_kind = "original_paper"
+source_anchor = "Definition 1 (5), Algorithms 1–3, Theorems 2, 3 and 5, Sections 2.3 and 8.3. All other applicable results in the journal text are in scope."
+edition = "Complete journal PDF, pp. 37–75."
+path = "../references/6ab641fda062b9f9e5079403759f697b8dcdeca0c006bc7241aa04c05f147de0.txt"
+sha256 = "6ab641fda062b9f9e5079403759f697b8dcdeca0c006bc7241aa04c05f147de0"
+public_at_freeze = true
+public_sources = ["https://doi.org/10.1007/s10107-013-0677-5"]
+
+[[references]]
+id = "IGM13"
+title = "Devolder, Glineur and Nesterov. Intermediate gradient methods for smooth convex problems with inexact oracle. CORE Discussion Paper 2013/17, 22 April 2013."
+url = "https://optimization-online.org/2014/03/4279/"
+roles = ["reproduction"]
+source_kind = "original_paper"
+source_anchor = "Algorithm 1, Theorem 2, the coefficient-family relaxation in Section 4.2, Section 5.5 switching and Section 7 power policies. Check the scope of each published lower bound."
+edition = "Complete CORE Discussion Paper 2013/17, pp. 1–47."
+path = "../references/32bdfdc6f0ea9c5d38c5de10537a2b5ddd324691c29b3797931f64178b4a0650.txt"
+sha256 = "32bdfdc6f0ea9c5d38c5de10537a2b5ddd324691c29b3797931f64178b4a0650"
+public_at_freeze = true
+public_sources = ["https://optimization-online.org/2014/03/4279/"]
+
+[[references]]
+id = "SIGM16"
+title = "Dvurechensky and Gasnikov. Stochastic intermediate gradient method for convex problems with stochastic inexact oracle. Designated text arXiv:1411.2876v2."
+url = "https://arxiv.org/abs/1411.2876v2"
+roles = ["reproduction"]
+source_kind = "original_paper"
+source_anchor = "Original stochastic oracle and expectations, Theorem 3.4, deviation hypotheses, composite objectives and restarts where applicable."
+tex_url = "https://arxiv.org/src/1411.2876v2"
+path = "../references/190bce2ef0f2282dfa4680f42b8220800129fb5be21589c348b659247f21d6ae.txt"
+sha256 = "190bce2ef0f2282dfa4680f42b8220800129fb5be21589c348b659247f21d6ae"
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/1411.2876v2"]
+
+[[references]]
+id = "UIGM21"
+title = "Kamzolov, Dvurechensky and Gasnikov. Universal intermediate gradient method for convex problems with inexact oracle. Designated text arXiv:1712.06036v2."
+url = "https://arxiv.org/abs/1712.06036v2"
+roles = ["reproduction"]
+source_kind = "original_paper"
+source_anchor = "Original v2 Algorithm 1, Theorem 3.1, Corollary 3.2, (35)–(37), switching and restarts under their actual conditions. The printed initialization applies."
+tex_url = "https://arxiv.org/src/1712.06036v2"
+path = "../references/5cedb30945c47e1e734d11a34350fe378473cd87500328adc5db8250f60df356.txt"
+sha256 = "5cedb30945c47e1e734d11a34350fe378473cd87500328adc5db8250f60df356"
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/1712.06036v2"]

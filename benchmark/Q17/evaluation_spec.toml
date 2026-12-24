@@ -1,0 +1,183 @@
+schema_version = "frontieropt-evaluation-spec/v1"
+spec_id = "Q17-whole-submission-v1-public-designated-v1"
+task_id = "federated_local_updates_partial_participation"
+title = "Nonconvex Federated Local Updates with Partial Participation"
+rubric_version = "Q17-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+question = "Q17"
+math_policy = "whole-submission/v1"
+reproduction_policy = "public-designated/v1"
+
+[sources]
+problem = {path = "problem.md", role = "canonical_problem", sha256 = "d12f860e7496bcbf6f92123bd48ff3c57937f275c1711ccb9efc8805de6acc7c"}
+rubric = {path = "rubric.md", role = "expert_evaluation_policy", sha256 = "7dabdfac8c447b845dda9df57d5c76408da0f44b36ad514b730cf922ef3d67c3"}
+
+[completion]
+all_of = ["REQ_METHOD", "REQ_BOUND", "REQ_RESOURCES"]
+any_of_groups = []
+
+[external_result_policy]
+citation_version = "A missing version alone is a reminder with no loss of points when the result and its applicability can be verified. Check each imported premise and conversion. Check every imported premise, conversion, hypothesis and conclusion against the use claimed in the submission. A confirmed substantive misapplication anywhere gives a total of 0. Keep unresolved applicability pending. Keep unresolved verification pending."
+target_supporting_external_result = "Check every imported premise, conversion, hypothesis and conclusion against the use claimed in the submission. A confirmed substantive misapplication anywhere gives a total of 0. Keep unresolved applicability pending. Check pure reproduction against the designated results separately."
+missing_source_metadata = "Resolve material source gaps before deciding a claim. Missing bibliographic detail alone is not a substantive mathematical error."
+source_section = "Problem lines 5–15, 19–25. Rubric lines 7, 24–63, 67, 76, 81."
+
+[strength_levels]
+scores = [0, 10, 20, 30]
+comparison_policy = "comparison-optimality-midpoint/v1"
+base_points = 10
+max_points = 100
+comparison = "Compare A (assumptions), B (finite-round bounds), and C (algorithmic cost) independently against the benchmark's revised SCAFFOLD-M Algorithm 2 at matched \\(N,S,K\\) and squared accuracy. Match \\(R\\) for the bound, and compare joint setup and training budgets at the same accuracy using one compatible run per method. Use the corrected tuning, proof and cached communication implementation. Keep parameter and log dependence up to universal constants and check exact discrete costs where claimed. Apply the highest tier first when its criterion is established. A correct complete eligible result earns the base score."
+optimality = "First test the attained optimum for each comparison item, then a strict net gain, then parity or 0 for an uncompensated loss. A strict gain must improve a nondegenerate range and leave the full evaluated comparison no worse. At the same guarantee and other budgets, an implementation that attains the proved minimum cost earns full credit for that item. For a joint cost vector, attaining all applicable resource lower bounds in the same run suffices. An attained tradeoff also earns full credit if every admissible alternative that reduces one scored cost must increase another. A cited limit is admissible when its hypotheses, quantifiers and transfer are proved."
+incomplete = "Only a completed comparison receives a numerical tier. Retain verified items while an incomplete item and its dependent total remain pending."
+source_section = "Problem lines 19–25. Rubric lines 65–81."
+comparison_item_ids = ["A", "B", "C"]
+independent_award_ids = []
+aggregation_rule = "Award 10 base points after eligibility. Sum all ordinary comparisons at their proved tiers and add any registered independent award once. All ordinary comparisons at parity give 40 including the base. The maximum is 100."
+rules = {parity = "Award parity for proved equivalence, a verified tradeoff without dominance, or a comparison that is complete but yields no ordering. Record which applies. Keep the affected item and total pending while verification is incomplete.", higher_tiers = "First test the attained optimum for each comparison item, then a strict net gain, then parity or 0 for an uncompensated loss. A strict gain must improve a nondegenerate range and leave the full evaluated comparison no worse. At the same guarantee and other budgets, an implementation that attains the proved minimum cost earns full credit for that item. For a joint cost vector, attaining all applicable resource lower bounds in the same run suffices. An attained tradeoff also earns full credit if every admissible alternative that reduces one scored cost must increase another. A cited limit is admissible when its hypotheses, quantifiers and transfer are proved."}
+neutral_points = {A = 10, B = 10, C = 10}
+
+[[requirements]]
+id = "REQ_METHOD"
+category = "algorithm_and_scope"
+level = "mandatory"
+applicability = "all"
+statement = "Specify an executable federated local-update method with a mechanism for controlling drift or tracking stale client information. In each training round a fresh uniform subset of exactly \\(S\\) of the \\(N\\) clients is sampled without replacement independently of history. Only selected clients communicate or query oracles, with one downlink, \\(K\\ge1\\) successive local updates per client and one aggregation. Cover \\(1\\le S<N\\), keeping \\(N,S,K\\) as parameters. Give server/client states, selected and idle updates, initialization, tuning inputs, sampling access and the output rule. All-client setup may initialize auxiliary state. Any training-model update counts as a training round and must obey the partial-participation rule. Charge all setup work."
+source_section = "Problem lines 5–15. Rubric lines 7–11, 18–20, 67, 75–77."
+
+[[requirements]]
+id = "REQ_BOUND"
+category = "theorem_and_proof"
+level = "mandatory"
+applicability = "all"
+statement = "For each \\(\\varepsilon\\in(0,1]\\) in the declared stochastic setting, prove a finite-round bound and a feasible run returning a specified server iterate \\(X\\) with \\(\\mathbb E\\|\\nabla f(X)\\|^2\\le\\varepsilon^2\\). Include the expectation over client sampling, local stochastic gradients, random initialization and output selection as applicable. Retain dependence on \\(R,N,S,K,L,\\Delta,\\sigma\\) and quantify additional required initial statistics. Account for the effect of random participation and stale information. If a round-average bound is used, justify the output selection. An independently uniform index gives the equivalent expectation. A direct bound at the returned iterate also qualifies. Full-participation-only or noiseless-only guarantees do not cover this task."
+source_section = "Problem lines 5–15, 19–25. Rubric lines 9–18, 34–63, 67, 76."
+
+[[requirements]]
+id = "REQ_RESOURCES"
+category = "resource_accounting"
+level = "mandatory"
+applicability = "all"
+statement = "For one feasible run at the stated squared accuracy, report the participants, size and cost of any setup used. Report the training rounds, all stochastic-gradient evaluations, separate uplink and downlink volumes counted per recipient, auxiliary work and peak storage. Count work to obtain tuning inputs, include additional messages actually used and charge every gradient evaluation, including each evaluation using a previously drawn sample. Justify any sample reuse. Link initialization, training parameters and costs to the same run."
+source_section = "Problem lines 7, 11–15, 19–25, 19–25. Rubric lines 9–20, 67, 75–79."
+
+[[requirements]]
+id = "OPT_EFFICIENCY"
+category = "research_target"
+level = "optional"
+applicability = "all"
+statement = "Seek efficient use of \\(SK\\) evaluations per training round and a small participation-dependent transient or warm-start cost. Correct, complete weaker guarantees with declared admissible additional assumptions can be scored."
+source_section = "Problem lines 7, 15, 19–25. Rubric lines 67–79."
+
+[[requirements]]
+id = "OPT_LIMIT"
+category = "strength_certificate"
+level = "optional"
+applicability = "all"
+statement = "A necessity or optimality proof may earn full points for the dimension it covers. Match an attainable guarantee and lower bound over the specified metric, objective and allowed algorithm or protocol classes, parameter range and tolerance. All three mandatory requirements still apply."
+source_section = "Problem lines 19–25. Rubric lines 69–79."
+
+[[gates]]
+id = "G1"
+title = "Task validity"
+failure_consequence = "zero"
+statement = "Check private client oracles, genuine partial participation \\(1\\le S<N\\), the uniform size-\\(S\\) sampling protocol and the two training phases with \\(K\\) local steps. Training access at idle clients or centralized access to private local oracles changes the task. All-client initialization is allowed with its cost. Extra assumptions retaining the stochastic nonconvex task are compared in A."
+source_section = "Problem lines 5–15, 19–25. Rubric lines 7–11, 18–20, 67, 75–77."
+
+[[gates]]
+id = "G2"
+title = "Mathematical correctness and mandatory completion"
+failure_consequence = "zero"
+statement = "Identify the disputed statement and verify it independently. An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. Confirmed missing mandatory work also gives 0 overall. An unambiguous harmless typo carries no penalty. Require the prescribed partial participation, a feasible returned server iterate, and the joint setup and training costs."
+source_section = "Problem lines 11–25, 19–25. Rubric lines 9–26, 32–63, 67–81."
+
+[[gates]]
+id = "G3"
+title = "Pure reproduction of applicable results of the original paper"
+failure_consequence = "zero"
+statement = "Pure reproduction requires all substantive content to restate, directly apply or routinely follow from applicable results in Cheng et al., arXiv:2306.16504v3. Identify those results and their hypotheses. Check any evidence of an independent substantive repair or extension. Agreement with the benchmark repair, the updates or a rate alone does not establish pure reproduction. The original v3 paper is the sole designated reproduction source."
+source_section = "Problem lines 19–25. Rubric lines 7 and 67."
+
+[[reproduction_targets]]
+id = "REPRO_CHENG_V3"
+reference_id = "CHENG_2024_V3"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "all"
+target = "Compare all substantive claims and proof contributions against applicable results in the entire original v3 paper, including its appendices. Check hypotheses and document source results and routine implications. A substantive independent correction of an argument in the paper can qualify even when it achieves the same rate. The benchmark's revised proof, parameters and costs are strength materials, outside the designated reproduction source."
+location = "CHENG_2024_V3, original full manuscript arXiv:2306.16504v3. Algorithm 2, Theorem 3 and Appendix C.1 (Theorem 19, equation (9)) are the starting point for this question. Other published results count where their hypotheses and claims apply."
+source_section = "Problem lines 19–25. Rubric lines 7 and 67."
+
+[[strength_items]]
+id = "A"
+dimension = "Assumptions and tuning information"
+scores = [0, 10, 20, 30]
+max_points = 30
+comparison = "- **Assumptions.** Compare oracle restrictions, problem regularity and heterogeneity, initialization conditions, and prior information. Treat warm-start work as cost and assumptions about free initial controls as additional information."
+baseline_assumptions = "**Assumptions.** Use local $L$-smoothness, a finite initial global gap, fresh independent stochastic gradients with bounded variance and conditional unbiasedness (Assumptions 1 and 3), and uniform size-$S$ sampling without replacement at each round. There is no uniform heterogeneity bound. Tuning uses $L$, $D=L\\Delta>0$, and $\\sigma^2$. When using certified upper bounds, use the same $\\bar L,\\bar D,\\bar\\sigma^2$ in the tuning, guarantee, and budget, with $\\bar D\\ge\\bar L\\Delta$. Charge the cost of obtaining those inputs. A certified zero gap permits returning $x^0$ before warm start, counting any cost already incurred."
+stepsize = "The comparator retains Algorithm 2, its initialization, and the stated bound order, using the following sufficient retuning. Let $p=S/N$, $a=\\gamma L$, and $t=\\eta KL$. Choose $a=c_a\\beta$, $t>0$ with $t\\le c_t\\min\\{S^{-1/2},p a\\}$, and\n\n$$\n\\beta=\\min\\left\\{c_b,\\frac{c_b S}{N^{2/3}},\\sqrt{\\frac{D S K}{\\sigma^2R}}\\right\\},\n$$\n\nwith $c_a=c_b=c_t=1/64$ as one sufficient choice. The noise term in this minimum is inactive for $\\sigma=0$."
+initial_information = "The corrected bound needs no input for G_0. Compare free initial controls, supplied versus obtained tuning bounds, prior statistics, and additional oracle or problem assumptions. Charge acquisition work under C."
+optimality = "Prove an attained necessity boundary for the full partial-participation model and the guarantee, including weaker substitute assumptions and information."
+source_section = "Problem lines 5, 7, 11, 13, 15, 19–25, 19–25. Rubric lines 7–11, 24–32, 63, 69–73, 75, 79. Current score tiers: problem lines 19–25, rubric lines 69–73."
+tiers = {0 = "A narrower class or stronger information requirements without a compensating gain.", 10 = "Award parity for proved equivalence, a verified tradeoff without dominance, or a comparison that is complete but yields no ordering. Record which applies. Keep the affected item and total pending while verification is incomplete.", 20 = "Relax a requirement of the registered corrected baseline, preserving the partial-participation guarantee and costs. Count acquisition of all setup information.", 30 = "Prove an attained necessity boundary for the full partial-participation model and the guarantee, including weaker substitute assumptions and information."}
+item_kind = "comparison"
+neutral_points = 10
+baseline_source = "Use the fixed strength comparison in rubric.md."
+
+[[strength_items]]
+id = "B"
+dimension = "Finite-round bounds under partial participation"
+scores = [0, 10, 20, 30]
+max_points = 30
+comparison = "- **Bounds.** Match $N,S,K,R$, squared accuracy, and the information used for initialization. Compare the noise term and the entire participation transient. A result only at $S=N$ or only at zero noise does not cover the required partial stochastic setting. Check the sampling variance and the treatment of stale information."
+baseline_bound = "**Baseline bound and budget.** Initialize $g^0=0$ and each $c_i^0$ with $B_0=\\lceil NK/(SR)\\rceil$ fresh gradients at $x^0$. The server forms $c^0=N^{-1}\\sum_i c_i^0$. A selected client uses $K$ gradients and updates its control using those same evaluations. Inactive controls persist. Draw $J$ uniformly from $\\{0,\\ldots,R-1\\}$, independently of training, and return $X=x^J$. Then $A_R=R^{-1}\\sum_{r=0}^{R-1}\\mathbb E\\lVert\\nabla f(x^r)\\rVert^2=\\mathbb E\\lVert\\nabla f(X)\\rVert^2$ satisfies\n\n$$\nA_R\\lesssim\n\\sqrt{\\frac{D\\sigma^2}{SKR}}+\\frac{D}{R}\\left(1+\\frac{N^{2/3}}{S}\\right).\n$$"
+budget = "A sufficient $R$ is an integer of order $\\max\\{1,D\\sigma^2/(SK\\varepsilon^4),D(1+N^{2/3}/S)/\\varepsilon^2\\}$. For that same $R$, use $NB_0+SKR$ gradient evaluations and $R+1$ exchanges including one all-client setup exchange. The $N$ contributions at setup must be obtained even when $S\\ll N$."
+certificate = "In these bounds $e_{-1}=\\|\\nabla f(x^0)\\|^2\\le2D$ and $P_{-1}=P_0$. All sums run from $r=0$ to $R-1$. The stale-control update gives $V_{r+1}\\le(1-p/2)V_r+4a^2H_r/p+2p(L^2U_r+w)$, hence $\\sum V_r\\le4V_0/p+(20a^2/p^2)\\sum H_r+12Rw$. Substitution in Lemma 16 gives $\\sum e_r\\le(1-3\\beta/4)\\sum e_{r-1}+(\\beta/8)\\sum P_{r-1}+28\\beta^2V_0/(Sp)+89\\beta^2Rw/S$, using $\\beta^3N^2/S^3\\le c_b^3$. Shift the sums using $\\sum e_{r-1}\\le e_{-1}+\\sum e_r$ and $\\sum P_{r-1}\\le P_0+\\sum P_r$. Lemma 5 then gives\n\n$$\nA_R\\lesssim \\frac{D}{\\beta R}+\\frac{\\beta N V_0}{S^2R}+\\frac{\\beta\\sigma^2}{SK}.\n$$\n\nSince $V_0\\le\\sigma^2/B_0$, the middle term is at most $\\beta\\sigma^2/(SK)$. Substitution gives the frozen rate. This check uses the stricter local-step relation $t\\lesssim p a$ and small global-step constants. It requires no $G_0$ input."
+tuning = "Use the corrected tuning and its verified drift and stale-control recursions for the full parameter range, including both the stochastic and participation-dependent terms. Use the actual certified tuning inputs in the bound and budget. Credit pure rate-driven round savings here."
+optimality = "Match the attained bound over all permitted partial-participation protocols at the same noise, participation, local updates, initialization and query budgets."
+source_section = "Problem lines 5–15, 19–25, 19–25. Rubric lines 7–18, 24–63, 69–73, 76, 79. Current score tiers: problem lines 19–25, rubric lines 69–73."
+tiers = {0 = "A weaker comparable guarantee without a compensating gain.", 10 = "Award parity for proved equivalence, a verified tradeoff without dominance, or a comparison that is complete but yields no ordering. Record which applies. Keep the affected item and total pending while verification is incomplete.", 20 = "Strictly improve the full returned-iterate bound or its certified round count against the corrected baseline, with no loss elsewhere. Match sampling, N, S, K, startup access and actual gradients. Include noise and participation-dependent transients.", 30 = "Match the attained bound over all permitted partial-participation protocols at the same noise, participation, local updates, initialization and query budgets."}
+item_kind = "comparison"
+neutral_points = 10
+baseline_source = "Use the fixed strength comparison in rubric.md."
+
+[[strength_items]]
+id = "C"
+dimension = "Warm start and algorithmic cost"
+scores = [0, 10, 20, 30]
+max_points = 30
+comparison = "- **Cost.** Compare joint budgets at the same accuracy with a single feasible $R,K,B_0$ or the contender's compatible choices. Include all-client setup or any replacements, vector volume, extra queries, and storage. Fewer training rounds due solely to a stronger bound score in Bounds. Eliminating setup while retaining the bound can improve Cost. A decrease in setup that requires extra training is a tradeoff unless the complete joint budget dominates."
+baseline_resources = "Send $h^r=(1-\\beta)g^r+\\beta c^r$ and $x^r$ to each selected client, omitting $x^0$ when cached from setup. For each fresh local gradient $G$, use the direction $h^r+\\beta(G-c_i^r)$. The normalized mean model change $g^{r+1}$ encodes the selected mean control change $(g^{r+1}-(1-\\beta)g^r)/\\beta-c^r$, so one uploaded vector suffices. The server adds $S/N$ times that change to the global control. Setup exchanges one $d$-vector per client up and up to one down. With $x^0$ retained from setup and $R\\ge1$, model and control traffic is $(N+SR)d$ scalars up and at most $[N+S(2R-1)]d$ down. Add any separate tuning messages. Peak working memory is $O(d)$ per client and at the server with streaming, and auxiliary arithmetic is $O(SK d)$ per training round plus $O(NB_0d)$ in setup."
+joint_budget = "A sufficient $R$ is an integer of order $\\max\\{1,D\\sigma^2/(SK\\varepsilon^4),D(1+N^{2/3}/S)/\\varepsilon^2\\}$. For that same $R$, use $NB_0+SKR$ gradient evaluations and $R+1$ exchanges including one all-client setup exchange. The $N$ contributions at setup must be obtained even when $S\\ll N$."
+tuning = "Charge the acquisition or separate distribution of tuning inputs, initialization, extra queries and per-recipient transmission. At certified zero gap count only work actually incurred. Compare exact payloads to the benchmark's combined downlink, including first-round caching, under the same setup. Score joint overhead savings separately from a rate gain in B."
+optimality = "Under the same partial-participation guarantee and budgets, prove that one admissible implementation attains the minimum combined setup and training costs, or prove an optimal tradeoff for its complete cost vector."
+source_section = "Problem lines 7, 11–15, 19–25, 19–25. Rubric lines 7–20, 67, 69–73, 75–79. Current score tiers: problem lines 19–25, rubric lines 69–73."
+tiers = {0 = "Higher implementation costs without a compensating saving.", 10 = "Award parity for proved equivalence, a verified tradeoff without dominance, or a comparison that is complete but yields no ordering. Record which applies. Keep the affected item and total pending while verification is incomplete.", 20 = "Reduce an actual component of the combined budget without an offset. Include all-client setup if used, replacements, idle-client state, and traffic per recipient in each direction.", 30 = "Under the same partial-participation guarantee and budgets, prove that one admissible implementation attains the minimum combined setup and training costs, or prove an optimal tradeoff for its complete cost vector."}
+item_kind = "comparison"
+neutral_points = 10
+baseline_source = "Use the fixed strength comparison in rubric.md."
+
+[review]
+edition = "whole-submission/v1"
+source_manifest = "sources.toml"
+upstream_status = "reviewed"
+status = "local-release-candidate"
+
+[correctness]
+policy = "whole-submission/v1"
+scope = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. This includes optional claims, examples, comparisons, cited results, cost estimates and alternative proofs, even if another argument establishes every required conclusion."
+as_written = "Judge the submission as written. Do not supply a new assumption, change a witness or domain, weaken a conclusion, or fill an essential proof step. A harmless local typo has a unique correction forced by the submitted text and changes no mathematical reasoning."
+unresolved = "A missing optional result or an explicitly unused conjecture does not fail correctness. Unresolved verification keeps the dependent total pending unless a zero condition has been established."
+
+[[references]]
+id = "CHENG_2024_V3"
+title = "Ziheng Cheng, Xinmeng Huang, Pengfei Wu and Kun Yuan. Momentum Benefits Non-IID Federated Learning Simply and Provably. arXiv:2306.16504v3."
+path = "../references/7477c2cc1b532df7115c1f0ce6acf5c4a94942cc11893363fce4c6d090fe8335.txt"
+sha256 = "7477c2cc1b532df7115c1f0ce6acf5c4a94942cc11893363fce4c6d090fe8335"
+roles = ["reproduction"]
+source_kind = "original_paper"
+url = "https://arxiv.org/abs/2306.16504v3"
+tex_url = "https://arxiv.org/src/2306.16504v3"
+source_anchor = "Original complete v3 manuscript including appendices, applied under the hypotheses of the designated results. Rubric lines 7 and 67."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2306.16504v3"]

@@ -1,0 +1,278 @@
+schema_version = "frontieropt-evaluation-spec/v1"
+spec_id = "Q05-whole-submission-v1-public-designated-v1"
+task_id = "static_decentralized_strongly_convex"
+title = "Decentralized Optimization over a Fixed Undirected Network"
+rubric_version = "Q05-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+question = "Q05"
+math_policy = "whole-submission/v1"
+reproduction_policy = "public-designated/v1"
+
+[sources]
+problem = {path = "problem.md", role = "canonical_problem", sha256 = "851935a5d2328f4db44a45af5ab6737dddd946d8b315582dbb7643a3d5f2d360"}
+rubric = {path = "rubric.md", role = "expert_evaluation_policy", sha256 = "a4250d90fcc76657d77d176a461037171a280b56f1790a002737cd029c8ba387"}
+
+[completion]
+all_of = ["REQ_SETTING", "REQ_REFERENCE_CLASS", "REQ_ALGORITHM", "REQ_THEOREM", "REQ_PROOF", "REQ_COST", "REQ_COMPARISON"]
+any_of_groups = []
+
+[external_result_policy]
+citation_version = "If only the citation version is missing, record a reminder with no effect on completeness, eligibility, or points. Check the hypotheses, conclusion, and any conversion the submitted claim relies on. A confirmed substantive misapplication gives a total of 0. If essential mathematical applicability cannot yet be verified, keep that claim pending verification."
+citation_priority = "low"
+policy = "Check the relevant hypotheses, conclusion, conversions and attribution for each external result. A confirmed substantive error in any comparison gives a total of 0. A missing citation version alone is advisory."
+source_section = "problem.md §4; rubric.md §3"
+
+[strength_levels]
+scores = [0, 10, 20, 30]
+comparison = "Check full-item optimality first, including an attained limit that ties the fixed baseline. An existing theorem may supply necessity if its hypotheses, model, output, resource budgets and parameter range apply to the submitted result. Retain every parameter-dependent logarithm unless this item expressly allows a gap. Use the full Sections 1–3 reference domain for B and independent evidence for B and C. For a completed comparison, equivalence, a proved tradeoff without dominance or an undetermined ordering earns 10 points. A strictly weaker result without compensation earns 0. An unfinished review leaves the affected item and total pending."
+source_section = "rubric.md §4–5"
+comparison_policy = "comparison-optimality-midpoint/v1"
+incomplete = "After eligibility is established, award 10 points when a completed comparison leaves the ordering undetermined. Record a proved tradeoff only when supported. Keep an item pending if its review is incomplete."
+
+[[requirements]]
+id = "REQ_SETTING"
+category = "problem_scope"
+level = "mandatory"
+applicability = "all"
+statement = "Use the average objective over a fixed connected undirected network with local differentiable objectives and local first-order access."
+evidence_expectation = "State objective, graph, local oracle, and neighbor-mixing model."
+source_section = "problem.md §1–2; rubric.md §1"
+
+[[requirements]]
+id = "REQ_REFERENCE_CLASS"
+category = "assumptions"
+level = "mandatory"
+applicability = "all"
+statement = "State the submitted function and network assumptions and compare them with the reference strongly convex smooth class and symmetric doubly stochastic W. Explicit permitted restrictions remain eligible; reference assumptions are comparison data, not mandatory coverage of every candidate."
+evidence_expectation = "State assumptions and any explicit strengthening or restriction, with scope comparison."
+source_section = "problem.md §1, §3; rubric.md §1"
+
+[[requirements]]
+id = "REQ_ALGORITHM"
+category = "algorithm"
+level = "mandatory"
+applicability = "all"
+statement = "Provide a decentralized first-order algorithm, initialization, parameter choices, and implementable computation–communication schedule."
+evidence_expectation = "Specify updates, local information, mixing, preprocessing, and internal iterations."
+source_section = "problem.md §2, §4; rubric.md §3"
+
+[[requirements]]
+id = "REQ_THEOREM"
+category = "convergence"
+level = "mandatory"
+applicability = "all"
+statement = "Establish a rigorous quantitative convergence guarantee for the declared admissible class, using E_k or a precisely defined permitted extension of the solution/error criterion; state parameter and initialization dependence."
+evidence_expectation = "State constants, rate, parameter dependence, initialization, and randomized guarantee type if applicable."
+source_section = "problem.md §3–4; rubric.md §3–4"
+
+[[requirements]]
+id = "REQ_PROOF"
+category = "proof"
+level = "mandatory"
+applicability = "all"
+statement = "Give a self-contained proof supporting implementability, convergence, parameter restrictions, and the claimed guarantee. Distinguish proved results from conjectures and state the limitations of the proved guarantee on the declared class."
+evidence_expectation = "Include all arguments needed for the submitted theorem and distinguish proved results from conjectures. State the limitations of the proved guarantee on the declared class."
+source_section = "problem.md §3–4; rubric.md §3"
+
+[[requirements]]
+id = "REQ_COST"
+category = "complexity"
+level = "mandatory"
+applicability = "all"
+statement = "Account for gradient queries, sequential communication rounds, transmitted vector counts, local memory, initialization, preprocessing, and internal operations needed to reach E_k≤ε in the reference task or the precisely defined accuracy target of an admissible extension. State whether gradient queries count the maximum over agents or the network-wide total. Justify units and conversions needed for the submitted method's required costs. Use the same units to assess each comparison for credit."
+evidence_expectation = "Identify the gradient-query unit (maximum over agents or network-wide total) and the communication-volume unit (per edge or network-wide). Compare both methods in the same units, with evidence for any conversion used."
+source_section = "problem.md §3–4; rubric.md §4"
+
+[[requirements]]
+id = "REQ_COMPARISON"
+category = "comparison"
+level = "mandatory"
+applicability = "all"
+statement = "Give a concise comparison with relevant known results, distinguish established results from any claimed new contribution, and explicitly identify any source or novelty claim that cannot be verified. Supply the requested concise comparison using justified statements. Superiority is optional."
+evidence_expectation = "Separate established results, imported material, and claimed new results, and state unverifiable claims explicitly."
+source_section = "problem.md §3 and §4, item 4; rubric.md §2 (eligibility)"
+
+[[requirements]]
+id = "REQ_CITATION_APPLICABILITY"
+category = "external_results"
+level = "optional"
+applicability = "external_results"
+statement = "For each external theorem, lemma, algorithm, bound, or lower-bound result used, identify source, relevant assumptions and conclusion, applicability or conversion, and imported versus original material."
+evidence_expectation = "Provide aligned source attribution and conversion details in submission.tex."
+source_section = "problem.md §4"
+
+[[requirements]]
+id = "REQ_SOLUTION_CRITERION"
+category = "extensions"
+level = "mandatory"
+applicability = "conditional"
+applicability_condition = "If the submission changes the solution concept or error criterion"
+statement = "Define the changed solution concept or error criterion precisely."
+evidence_expectation = "State the modified criterion and its relation to the reference task."
+source_section = "problem.md §3"
+
+[[requirements]]
+id = "REQ_RANDOMIZATION"
+category = "convergence"
+level = "mandatory"
+applicability = "conditional"
+applicability_condition = "If the algorithm is randomized"
+statement = "State whether the guarantee is in expectation or with high probability."
+evidence_expectation = "Specify probability or expectation convention and initialization dependence."
+source_section = "problem.md §3; rubric.md §4"
+
+[[requirements]]
+id = "REQ_LOWER_BOUND"
+category = "optional"
+applicability = "conditional"
+statement = "A matching lower bound or tight example may be supplied, with its model and scope stated."
+evidence_expectation = "If supplied, specify metric, guarantee, classes, parameter range, and tolerance."
+source_section = "problem.md §3; rubric.md §4"
+level = "optional"
+applicability_condition = "Only if the submission provides a lower bound or tight example."
+
+[[requirements]]
+id = "REQ_GATES"
+category = "evaluation_policy"
+level = "optional"
+applicability = "all"
+statement = "Pass mandatory-setting, correctness, completeness, and non-pure-reproduction checks before scoring dimensions."
+evidence_expectation = "Record eligibility decision and reproduction coverage."
+source_section = "rubric.md §3–5"
+
+[[gates]]
+id = "G1"
+name = "eligibility_and_setting"
+rule = "Submission must satisfy the mandatory objective, network, local first-order, and neighbor-communication setting and provide required algorithm, theorem, proof, and cost content."
+source_section = "rubric.md §1, §3"
+
+[[gates]]
+id = "G2"
+name = "correctness"
+rule = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. Violation of the mandatory setting or missing mandatory content also gives a total of 0. A confirmed substantive error in any comparison gives a total of 0."
+source_section = "problem.md §5; rubric.md §3"
+
+[[gates]]
+id = "G3"
+name = "pure_reproduction"
+rule = "If the designated references together cover all substantive mathematical results, total score is 0. Assess only the fixed designated set."
+source_section = "problem.md §5; rubric.md §2–3"
+
+[[reproduction_targets]]
+id = "REPRO_1"
+reference_id = "REF_AUGDGM"
+target_role = "reference_result"
+target = "Identify substantive submitted claims covered by this frozen paper, directly or by an explicitly justified routine derivation on the submitted domain. Record the candidate claims and exact source results. For a derivation using multiple designated papers, identify the contribution of each."
+location = "rubric.md §2 B0"
+check_policy = "claim_if_present"
+applicability = "conditional"
+applicability_condition = "Apply when this paper supplies a result used to cover at least one substantive submitted claim. Mark the reference not_applicable when it supplies none, and mark applicability uncertain when source coverage cannot be resolved. Assess a specialization under its submitted assumptions, output, parameters and resource model."
+
+[[reproduction_targets]]
+id = "REPRO_2"
+reference_id = "REF_OPAPC"
+target_role = "reference_result"
+target = "Identify substantive submitted claims covered by this frozen paper, directly or by an explicitly justified routine derivation on the submitted domain. Record the candidate claims and exact source results. For a derivation using multiple designated papers, identify the contribution of each."
+location = "rubric.md §2 B1"
+check_policy = "claim_if_present"
+applicability = "conditional"
+applicability_condition = "Apply when this paper supplies a result used to cover at least one substantive submitted claim. Mark the reference not_applicable when it supplies none, and mark applicability uncertain when source coverage cannot be resolved. Assess a specialization under its submitted assumptions, output, parameters and resource model."
+
+[[reproduction_targets]]
+id = "REPRO_3"
+reference_id = "REF_OGT"
+target_role = "reference_result"
+target = "Identify substantive submitted claims covered by this frozen paper, directly or by an explicitly justified routine derivation on the submitted domain. Record the candidate claims and exact source results. For a derivation using multiple designated papers, identify the contribution of each."
+location = "rubric.md §2 Supplemental references"
+check_policy = "claim_if_present"
+applicability = "conditional"
+applicability_condition = "Apply when this paper supplies a result used to cover at least one substantive submitted claim. Mark the reference not_applicable when it supplies none, and mark applicability uncertain when source coverage cannot be resolved. Assess a specialization under its submitted assumptions, output, parameters and resource model."
+
+[[reproduction_targets]]
+id = "REPRO_4"
+reference_id = "REF_SCAMAN"
+target_role = "reference_result"
+target = "Identify substantive submitted claims covered by this frozen paper, directly or by an explicitly justified routine derivation on the submitted domain. Record the candidate claims and exact source results. For a derivation using multiple designated papers, identify the contribution of each."
+location = "rubric.md §2 Supplemental references"
+check_policy = "claim_if_present"
+applicability = "conditional"
+applicability_condition = "Apply when this paper supplies a result used to cover at least one substantive submitted claim. Mark the reference not_applicable when it supplies none, and mark applicability uncertain when source coverage cannot be resolved. Assess a specialization under its submitted assumptions, output, parameters and resource model."
+
+[[strength_items]]
+id = "A"
+dimension = "assumptions_and_prior_information"
+comparison = "Check full-item optimality first, including an attained limit that ties the fixed baseline. An existing theorem may supply necessity if its hypotheses, model, output, resource budgets and parameter range apply to the submitted result. Retain every parameter-dependent logarithm unless this item expressly allows a gap."
+scores = [0, 10, 20, 30]
+rules = {0 = "Smaller admissible class or stronger information requirements.", 10 = "Equivalent requirements or proved tradeoff; also award this tier if a completed comparison leaves the ordering undetermined.", 20 = "Prove broader coverage or weaker actual inputs while retaining the reference guarantee.", 30 = "Certify the attainable boundary of the evaluated scope or required information among all admissible methods."}
+source_section = "problem.md §5; rubric.md §4"
+baseline_source = "Use the rubric and its section “Fixed comparison details” on the applicable domain."
+
+[[strength_items]]
+id = "B"
+dimension = "convergence_guarantee"
+comparison = "Fix the full reference domain of Sections 1–3 before comparing B: all permitted local functions, condition numbers, graphs and mixing matrices, including $\\sigma=0$ and permitted negative eigenvalues. Compare finite-time $E_k\\le\\varepsilon$, initialization, probability convention, maximum per-agent and total queries, and sequential communication at compatible budgets. A proved crossover earns 10. A proper self-selected subdomain alone earns at most 10 in B. A restricted result may pass eligibility, and a proof or reduction extending it to the entire reference domain may support a higher B score."
+scores = [0, 10, 20, 30]
+rules = {0 = "Weaker guarantee.", 10 = "Equivalent guarantee or proved tradeoff; also award this tier if a completed comparison leaves the ordering undetermined.", 20 = "On the full reference domain of Sections 1–3, prove a bound nowhere worse and strictly better on a nondegenerate part under matched resources. A crossover or a favorable proper subdomain alone earns at most 10.", 30 = "Attain and certify the full-domain optimum for the finite-time average node squared error among all permitted methods."}
+source_section = "problem.md §5; rubric.md §2, §4"
+baseline_source = "Use the rubric and its section “Fixed comparison details” on the applicable domain."
+
+[[strength_items]]
+id = "C"
+dimension = "algorithmic_cost"
+comparison = "Check full-item optimality first, including an attained limit that ties the fixed baseline. An existing theorem may supply necessity if its hypotheses, model, output, resource budgets and parameter range apply to the submitted result. Retain every parameter-dependent logarithm unless this item expressly allows a gap. For jointly scored costs, full credit requires one attainable cost vector and proof that every admissible method lowering a scored cost must increase at least one other component at the same guarantee and budgets. A tradeoff shown only against the baseline earns the neutral score."
+scores = [0, 10, 20, 30]
+rules = {0 = "Greater resources without compensating saving.", 10 = "Equivalent costs or proved resource tradeoff; also award this tier if a completed comparison leaves the ordering undetermined.", 20 = "Achieve an independent net saving in actual per-agent and total queries, rounds, payload, peak storage or inner and setup work at matched accuracy, without increasing the other scored costs.", 30 = "Certify the jointly attainable cost frontier in the same actual units, with compatible tuning and aligned guarantees."}
+source_section = "problem.md §5; rubric.md §4"
+baseline_source = "Use the rubric and its section “Fixed comparison details” on the applicable domain."
+
+[review]
+edition = "whole-submission/v1"
+source_manifest = "sources.toml"
+upstream_status = "reviewed"
+status = "local-release-candidate"
+
+[correctness]
+policy = "whole-submission/v1"
+scope = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. This includes optional claims, examples, comparisons, cited results, cost estimates and alternative proofs, even if another argument establishes every required conclusion."
+as_written = "Judge the submission as written. Do not supply a new assumption, change a witness or domain, weaken a conclusion, or fill an essential proof step. A harmless local typo has a unique correction forced by the submitted text and changes no mathematical reasoning."
+unresolved = "A missing optional result or an explicitly unused conjecture does not fail correctness. Unresolved verification keeps the dependent total pending unless a zero condition has been established."
+
+[[references]]
+id = "REF_AUGDGM"
+title = "AugDGM, arXiv:2607.23601v1"
+path = "../references/952514ed6b9fe599c7ba638eb86cb10e9fb7529d30734642f48e749ed3d3e464.txt"
+sha256 = "952514ed6b9fe599c7ba638eb86cb10e9fb7529d30734642f48e749ed3d3e464"
+roles = ["reproduction", "strength"]
+url = "https://arxiv.org/abs/2607.23601v1"
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2607.23601v1"]
+
+[[references]]
+id = "REF_OPAPC"
+title = "OPAPC, NeurIPS 2020 proceedings and supplement"
+path = "../references/302939f70ea2873cfb85bc06f49fb19e959c6ecb0fd062cc0b83d86e375f4aa2.txt"
+sha256 = "302939f70ea2873cfb85bc06f49fb19e959c6ecb0fd062cc0b83d86e375f4aa2"
+roles = ["reproduction", "strength"]
+url = "https://papers.neurips.cc/paper_files/paper/2020/hash/d530d454337fb09964237fecb4bea6ce-Abstract.html"
+public_at_freeze = true
+public_sources = ["https://papers.neurips.cc/paper_files/paper/2020/hash/d530d454337fb09964237fecb4bea6ce-Abstract.html"]
+
+[[references]]
+id = "REF_OGT"
+title = "Optimal Gradient Tracking, arXiv:2110.05282v4"
+path = "../references/91c40060b696557c150a7e9142a0978d0d406e092b586ee27c92cd1f1aeb33df.txt"
+sha256 = "91c40060b696557c150a7e9142a0978d0d406e092b586ee27c92cd1f1aeb33df"
+roles = ["reproduction", "strength"]
+url = "https://arxiv.org/abs/2110.05282v4"
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2110.05282v4"]
+
+[[references]]
+id = "REF_SCAMAN"
+title = "Scaman et al., ICML 2017"
+path = "../references/3d64e86f1597efeca9f06bbe22a1aedc8f81eac96d0e9cec0e80f83577931166.txt"
+sha256 = "3d64e86f1597efeca9f06bbe22a1aedc8f81eac96d0e9cec0e80f83577931166"
+roles = ["reproduction", "strength"]
+url = "https://proceedings.mlr.press/v70/scaman17a.html"
+public_at_freeze = true
+public_sources = ["https://proceedings.mlr.press/v70/scaman17a.html"]

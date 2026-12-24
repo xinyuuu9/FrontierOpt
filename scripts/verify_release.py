@@ -17,9 +17,10 @@ ARCHIVE = ROOT / "results/2026-12-09"
 SCORES = "f70203cf94d27df684b85f19509b04467239c609ab99420dcba9196d34e6b71a"
 QUESTIONS = [f"Q{n:02d}" for n in range(1, 64)]
 STATEMENT_ONLY = set(
-    "Q01 Q02 Q03 Q05 Q10 Q11 Q17 Q18 Q20 Q43 Q56 Q57 Q58 Q59 Q60 Q61 Q62 Q63".split()
+    "Q01 Q03 Q10 Q56 Q57 Q58 Q59 Q60 Q61 Q62 Q63".split()
 )
 INDEPENDENT = {
+    "Q02": ("BONUS_LOWER", [0, 15]),
     "Q06": ("L", [10, 20]),
     "Q07": ("L", [10, 20]),
     "Q19": ("L_MATCH", [0, 10, 20]),
@@ -263,7 +264,7 @@ def main():
         [t["question"] for t in index["tasks"]] == visible
         and [t["id"] for t in tasks] == [t["id"] for t in prior] == QUESTIONS
         and [r["question"] for r in statements] == QUESTIONS
-        and len({r["task_id"] for r in index["tasks"]}) == len(visible) == 45
+        and len({r["task_id"] for r in index["tasks"]}) == len(visible) == 52
         and set(ids) == set(QUESTIONS),
         "Incomplete or duplicate ID mapping",
     )
@@ -348,23 +349,34 @@ def main():
     )
     require(
         downloads["bank_index_sha256"] == digest(BANK / "current.toml")
+        and len(downloads["references"]) == len(registered)
         and {a["sha256"]: a["questions"] for a in downloads["references"]}
         == registered,
         "Download inventory differs from the public index",
     )
     used = set()
+    local_pdfs = {}
     for a in downloads["references"]:
-        require(a["basis"] == "external" and a["inputs"], "Unpublished reference")
+        require(a["basis"] == "external", "Unpublished reference")
+        require(bool(a["inputs"]) != bool(a.get("supplied_only")), "Invalid input mode")
+        if a.get("supplied_only") or a.get("reading_copy_only"):
+            require(
+                re.fullmatch("[a-f0-9]{64}", a["registered_pdf_sha256"]),
+                "Missing registered PDF hash",
+            )
+            local_pdfs[a["number"]] = a["questions"]
         used.update(a["inputs"])
         used.update(a.get("tex", []))
         if "alternate_tex" in a:
             used.add(a["alternate_tex"])
+    require(local_pdfs == {40: ["Q20"], 53: ["Q27"]}, "Unexpected manual inputs")
     require(used == set(downloads["sources"]), "Unbound download input")
     require(
-        (total, len(hashes), len(set(hashes))) == (160, 73, 49), "Registration counts"
+        (total, len(hashes), len(set(hashes))) == (181, 86, 59), "Registration counts"
     )
     print(
-        "Verified 63 statements, 45 public grading specifications, 160 rubric items, 73 registrations for 49 source digests and 504 R1 results."
+        f"Verified {len(QUESTIONS)} statements, {len(visible)} public grading specifications, "
+        f"{total} rubric items, {len(hashes)} registrations for {len(registered)} source digests and 504 R1 results."
     )
     print(
         "Offline checks only. Run check_task_bank.py on a private pack to verify source text bytes."

@@ -1,0 +1,29 @@
+task_id = "decentralized_convex_composite"
+spec_id = "Q02-whole-submission-v1-public-designated-v1"
+title = "Open-ended Algorithm Design Benchmark for Decentralized Convex Composite Optimization"
+question = "Q02"
+rubric_version = "Q02-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "9df7bf2080869efb599f81af04c4ec6d02ca1c67c8be9db2abc14d2b7ad35e18"
+rubric_path = "rubric.md"
+rubric_sha256 = "aabfe1eab9a5416cae2b75bf3156563a6cbf6d4b986cd83bc95103ee8cf1beb3"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "0756f8763e09908a9ee5619f3d7821ca4965681c5695deb2217c3faaa02a9853"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "c4c4cd11919f328ce5d883d3dc990a1d25326dd06b6b2de4172cd0092af73664"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "REF_DECENTRALIZED_CONVEX_COMPOSITE_1"
+role = "reproduction_and_strength"
+citation = "Haishan Ye and Xiangyu Chang, Optimal Decentralized Composite Optimization for Convex Functions, arXiv:2312.15845v3 (2024), Algorithm 1, Theorem 3, Corollary 4."
+source_anchor = "rubric §2"
+path = "../references/6f94ee97668cb2c87cf85b468d1139be819a40d65ab325f183cd2cceef9b610c.txt"
+sha256 = "6f94ee97668cb2c87cf85b468d1139be819a40d65ab325f183cd2cceef9b610c"
+roles = ["reproduction", "strength"]
+title = "Optimal Decentralized Composite Optimization for Convex Functions"
+url = "https://arxiv.org/abs/2312.15845v3"
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2312.15845v3"]

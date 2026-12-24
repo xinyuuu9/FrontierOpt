@@ -1,0 +1,20 @@
+schema_version = "frontieropt-scoring-policy/v1"
+task_id = "federated_local_updates_partial_participation"
+rubric_sha256 = "7dabdfac8c447b845dda9df57d5c76408da0f44b36ad514b730cf922ef3d67c3"
+base_points = 10
+max_points = 100
+item_ids = ["A", "B", "C"]
+reproduction_gate_id = "G3"
+comparison_policy = "comparison-optimality-midpoint/v1"
+source = "rubric.md"
+source_anchor = "Score table and task-specific eligibility rules in rubric.md"
+comparison_item_ids = ["A", "B", "C"]
+independent_award_ids = []
+math_policy = "whole-submission/v1"
+question = "Q17"
+reproduction_policy = "public-designated/v1"
+
+[neutral_points]
+A = 10
+B = 10
+C = 10

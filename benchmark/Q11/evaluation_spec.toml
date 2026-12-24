@@ -1,0 +1,164 @@
+schema_version = "frontieropt-evaluation-spec/v1"
+spec_id = "Q11-whole-submission-v1-public-designated-v1"
+task_id = "decentralized_bilevel_momentum"
+title = "Momentum Mechanisms for Decentralized Stochastic Bilevel Optimization"
+rubric_version = "Q11-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+question = "Q11"
+math_policy = "whole-submission/v1"
+reproduction_policy = "public-designated/v1"
+
+[sources]
+problem = {path = "problem.md", role = "canonical_problem", sha256 = "81aa70d216e8b8b677ee8cf392b26d0c40d3b38f10036fe4c53a2d2129e89cdc"}
+rubric = {path = "rubric.md", role = "expert_evaluation_policy", sha256 = "b838826cf934bc5729a8f6e3d2e24786f6c05086145d1795151c0062315cedd7"}
+
+[completion]
+all_of = ["REQ_MODEL", "REQ_MECHANISM", "REQ_FINITE_TIME", "REQ_COSTS"]
+any_of_groups = []
+
+[external_result_policy]
+citation_version = "Verify identification, source, relevant assumptions, conclusion and applicability of imported results, and separate independent work. If the result and version are identifiable and verifiable, a missing version label alone is a reminder. An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0."
+target_supporting_external_result = "Check every imported premise, conversion, hypothesis and conclusion against the use claimed in the submission. A confirmed substantive misapplication anywhere gives a total of 0. Keep unresolved applicability pending. Check pure reproduction against the designated results separately."
+
+[strength_levels]
+base_points = 10
+max_points = 100
+comparison = "Adopt the expert v5 leading term O(kappa^5 sigma/sqrt(nK)) and transient max(n^2 delta_x, n^3 delta_y, n^3 delta_z, n hat_delta_x, n hat_delta_y, n hat_delta_z) for Q11 directly. At common W in the applicable ED/EXTRA configuration the transient order is n^3/(1-rho)^2. Apply the registered layer-specific coefficients, same output, guarantee and budgets. The submitted method must establish its own guarantee."
+comparison_policy = "comparison-optimality-midpoint/v1"
+comparison_item_ids = ["B", "C"]
+independent_award_ids = []
+incomplete = "Record proved equivalence, a proved tradeoff, or a completed comparison with indeterminate ordering at the neutral tier. An unfinished verification of the submission leaves the affected item and total pending and preserves independently verified items."
+optimality = "First test attainable class-wide optimality, then strict net gain, then parity and an uncompensated loss. A cited limit is admissible with demonstrated transfer. At matched resources and guarantee an attained optimum may equal the reference."
+source_section = "Problem lines 205–218. Rubric lines 25–28, 32–41, 45–65."
+aggregation_rule = "After eligibility add 10+B+C. The two proved parity scores give 40; the two strict improvements give 70; two attained optima give 100."
+neutral_points = {B = 20, C = 10}
+rules = {parity = "Record proved equivalence, a proved tradeoff, or a completed comparison with indeterminate ordering at the neutral tier. An unfinished verification of the submission leaves the affected item and total pending and preserves independently verified items.", higher_tiers = "First test attainable class-wide optimality, then strict net gain, then parity and an uncompensated loss. A cited limit is admissible with demonstrated transfer. At matched resources and guarantee an attained optimum may equal the reference."}
+
+[[requirements]]
+id = "REQ_MODEL"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Work in the stipulated nonconvex–strongly-convex network, assumptions and oracle model. Use independent upper/lower draws and the stated dependence within a lower draw. Identify supported layer configurations. A homogeneous-only restriction is graded under B."
+source_section = "Problem lines 5–37, 69–109, 117–193, 197–207. Rubric lines 19–27."
+
+[[requirements]]
+id = "REQ_MECHANISM"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Specify or substantively analyze a momentum mechanism in the given three-layer single-loop template. Specify its recursion, initial states, coefficient and step-size choices, local information and a fixed-round implementation using only permitted vector messages. Analyze the actual update, including any changed estimator and its costs."
+source_section = "Problem lines 39–109, 136–182, 197–203. Rubric lines 19, 25–27, 54–61."
+
+[[requirements]]
+id = "REQ_FINITE_TIME"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Prove an actual finite-time guarantee for the expected average squared outer-gradient norm S_K on the claimed configurations. State achieved rates and their stochastic/deterministic ranges, parameter and initialization dependence, transient terms and the onset of the target regime when attained. A complete weaker correct result is eligible. The two Goal A target rates and a unified heterogeneous transient improvement are strength criteria."
+source_section = "Problem lines 109–115, 184–203, 215–216. Rubric lines 19–27, 32–41."
+
+[[requirements]]
+id = "REQ_COSTS"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Account for initialization and internal work, per-agent and total gradient and second-order calls, rounds, vector-message volume and memory; give total costs for claimed accuracy and per-step and peak order. Credit verifiable counts in the specified implementation. Higher costs within the permitted model affect C."
+source_section = "Problem lines 19, 89–109, 197–207, 218. Rubric lines 25–27, 45–61."
+
+[[requirements]]
+id = "REQ_IMPORTED"
+category = "task_obligation"
+level = "mandatory"
+applicability = "conditional"
+statement = "Identify any external result supporting the mandatory guarantee and verify its hypotheses, output, parameter ranges, quantifiers and transfer. Imports used solely to claim higher item credit are subject to the same mathematical correctness check."
+source_section = "Problem line 203. Rubric lines 19–28, 36–41."
+applicability_condition = "Any submitted assertion relies on an external theorem or bound."
+
+[[gates]]
+id = "G1"
+title = "Model and permitted operations"
+statement = "The required guarantee and its implementation must satisfy the stated assumption limit, sampling and vector-only fixed-round communication. An essential full-Hessian transmission is outside the model. A legal asymptotic resource overrun is scored under C. Homogeneous scope can receive ordinary B credit."
+failure_consequence = "zero"
+source_section = "Problem lines 19, 155–182, 197–218. Rubric lines 25–27, 38, 52–54."
+
+[[gates]]
+id = "G2"
+title = "Correctness and mandatory completion"
+statement = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. Confirmed missing mandatory content also gives a total of 0. Identify the affected obligation. Harmless slips do not affect the score."
+failure_consequence = "zero"
+source_section = "Problem lines 197–209. Rubric lines 25–28, 41, 54."
+
+[[gates]]
+id = "G3"
+title = "Pure reproduction"
+statement = "Give zero overall only when all substantive results reproduce the designated SPARKLE v3 source directly or routinely. Check the actual update, assumptions, proofs and scope of its conclusions. Coincident algorithms or orders alone do not establish reproduction."
+failure_consequence = "zero"
+source_section = "Problem line 207. Rubric lines 7, 19, 27–28."
+
+[[reproduction_targets]]
+id = "REPRO_SPARKLE_V3"
+reference_id = "SPARKLE_V3"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "conditional"
+applicability_condition = "The submission contains substantive results that may follow directly or routinely from the designated paper."
+target = "The published single-loop SPARKLE mechanism, finite-time convergence and transient results for Algorithm 1, including its communication specializations. Check the paper for each substantive submitted result and any independent contribution."
+location = "SPARKLE v3, Algorithm 1, Theorem 1, Corollaries 1–3 and their proofs; use the full fixed paper for any further asserted match."
+source_section = "Rubric lines 7–21, 27–28."
+
+[[strength_items]]
+id = "B"
+dimension = "Stationarity bound and transient order"
+scores = [0, 20, 35, 50]
+max_points = 50
+item_kind = "comparison"
+tiers = {0 = "A complete, valid bound is slower than Goal A, or its complete dependence is worse than the baseline without a compensating gain.", 20 = "Goal A is attained and the verified comparison gives parity, a proved parameter tradeoff on a common domain, or an ordering still undetermined after verification on comparable terms. Ordinary homogeneous-only results, mere reparameterizations of the reference momentum, and gains only in constants or logarithms earn at most 20. Check the evidence for this tier even when a cap applies.", 35 = "Goal A is attained. At matched budgets, a unified proof for heterogeneous configurations establishes a strict T1, T2 or T3 transient gain attributable to momentum, with no offset over the comparison domain. Check the per-layer constants and a separation or ablation establishing attribution. A class-wide lower bound is optional for this tier.", 50 = "Goal A and a unified heterogeneous guarantee with justified per-layer constants are established. The submitted method attains a transient order and the proof shows that the entire allowed class of momentum mechanisms at the same budgets cannot improve that order. Check the match over the registered parameters, including parameter-dependent logarithms. An applicable existing lower bound may establish necessity. An attained optimum can match the reference."}
+source_section = "Problem lines 109–115, 195–216. Rubric lines 7–21, 32–41."
+baseline_source = "Use the rubric and its section “Fixed comparison details” on the applicable domain."
+neutral_points = 20
+comparison = "Compare the complete finite-time bound at the same metric, layer configurations, parameter domain and budgets. Use a single compatible implementation and tuning. Record effects on $n$, all relevant gaps, $\\sigma,\\kappa$, dimension and initialization. Goal A allows any polynomial in $\\kappa$ in the stochastic leading term and targets $O(1/K)$ in the deterministic regime. At $\\sigma>0$, compare the threshold at which the transient terms reach or fall below the order of the leading term. Evaluate the tiers from strongest to weakest. A qualifying full-class optimality proof takes priority over the ordinary caps. A valid hard subclass may establish a worst-case lower bound for the full class if the matching upper bound has the required scope. Tightness for a fixed recursion, a class label or a network stability condition alone does not prove a transient limit. Compare any apparent gain obtained with more resources at a common budget before awarding a B improvement. A missing metric conversion or an unverified transfer of heterogeneous constants leaves the affected comparison pending while verification is open."
+optimality = "Goal A and a unified heterogeneous guarantee with justified per-layer constants are established. The submitted method attains a transient order and the proof shows that the entire allowed class of momentum mechanisms at the same budgets cannot improve that order. Check the match over the registered parameters, including parameter-dependent logarithms. An applicable existing lower bound may establish necessity. An attained optimum can match the reference."
+baseline_detail = "Adopt the expert v5 leading term O(kappa^5 sigma/sqrt(nK)) and transient max(n^2 delta_x, n^3 delta_y, n^3 delta_z, n hat_delta_x, n hat_delta_y, n hat_delta_z) for Q11 directly. At common W in the applicable ED/EXTRA configuration the transient order is n^3/(1-rho)^2. Apply the registered layer-specific coefficients, same output, guarantee and budgets. The submitted method must establish its own guarantee."
+
+[[strength_items]]
+id = "C"
+dimension = "Implementation cost"
+scores = [0, 10, 25, 40]
+max_points = 40
+item_kind = "comparison"
+tiers = {0 = "The resource vector has an uncompensated loss against the reference. The implementation remains eligible if it meets the task's model and mandatory requirements.", 10 = "The verified resource orders match, there is a proved tradeoff without dominance, or the ordering remains undetermined after comparison on a common domain. Reducing a fixed two calls per node per iteration to one keeps this component at $\\Theta(1)$. If everything else matches and no whole-vector optimality proof is given, award 10.", 25 = "At least one scored component strictly improves in growth order and every other component is no worse on the comparison domain.", 40 = "The submitted implementation attains the proved minimum of the whole resource vector, for example by attaining each applicable lower bound, or proves an optimal cost tradeoff. For a tradeoff, prove that reducing any scored component would require increasing another over all admissible implementations at the same guarantee. The vector can have the same orders as the reference."}
+source_section = "Problem lines 19, 197–218. Rubric lines 45–61, 65."
+baseline_source = "Use the rubric and its section “Fixed comparison details” on the applicable domain."
+neutral_points = 10
+comparison = "Use a single executable implementation at the same guarantee, on the same configurations and parameter domain. Compare the growth orders of per-agent communication rounds and vector-message volume per iteration, local calls per iteration to each oracle type, and peak memory. Check the reported initialization, internal work, per-agent and network totals at the claimed accuracy. Fewer iterations at the same per-step costs may improve B and reduce total work. Such a reduction alone does not improve C. Count each evaluation at each queried state, including evaluations using the same sample. Products $H_i^kz_i^k$ and $J_i^kz_i^k$ are local. Communication counts depend on the rounds, dimensions and actual recipients of the vector messages. A minimum for just one component can support a strict net saving or parity when the other components warrant it. Use the whole-vector evidence to assign the score. Charge actual constant-factor changes. A method that communicates a complete Hessian as part of its required protocol violates the vector-only rule and is ineligible."
+optimality = "The submitted implementation attains the proved minimum of the whole resource vector, for example by attaining each applicable lower bound, or proves an optimal cost tradeoff. For a tradeoff, prove that reducing any scored component would require increasing another over all admissible implementations at the same guarantee. The vector can have the same orders as the reference."
+baseline_detail = "**Executable accounting for the five listed configurations.** At a layer, write $s^k$ for its stacked primal state, $d_s^k$ for its dual state, $q_s^k$ for its input, and $\\eta_{s,k}$ for its step size. The reference inputs for $y,z,x$ are respectively $v^k,p^k,r^{k+1}$. Storing $t_s^k=B_sd_s^k$ gives the equivalent updates\n$$\ns^{k+1}=C_ss^k-\\eta_{s,k}A_sq_s^k-t_s^k,\\qquad\nt_s^{k+1}=t_s^k+B_s^2s^{k+1},\\qquad t_s^0=0.\n$$\nEach of $A_s,C_s$ is $I,W_s$ or $W_s^2$. The operator $B_s^2$ is $I-W_s$ or $(I-W_s)^2$. Computing the three products separately takes at most six $W_s$–vector products per layer and iteration and permits different row choices across layers. With the permitted vector-product oracle, direct evaluation of the reference directions in a round uses three first-order quantities $l,b,v$ and two second-order products $Jz,Hz$ per agent from two sample draws. For rows (i)–(v), computing the products separately uses $m_s=3,2,6,5,4$ neighbor multiplications, respectively. A sequential schedule takes $\\sum_s m_s$ rounds. If $d_z=d_y$ and $\\deg_{s,i}$ counts the non-self neighbors with nonzero weights, agent $i$ sends $\\sum_s m_s\\deg_{s,i}d_s$ scalar entries per iteration. Sum over agents for the network volume. Streamed neighbor sums use $O(d_x+d_y)$ live vector storage per agent, plus $O(\\sum_s\\deg_{s,i})$ for stored row weights when charged. Include setup and multiply the recurring counts by the horizon for the claimed accuracy. For other tuples satisfying Assumption 3, verify the concrete implementation and the costs it incurs. These calculations give achievable upper bounds. For B and C, match the submitted implementation and its proved guarantee to this registered reference at the same accuracy and budgets. [Source implementation details, including the shared $y,z$ strategy in the published example](sources.toml)"
+
+[review]
+edition = "whole-submission/v1"
+source_manifest = "sources.toml"
+upstream_status = "reviewed"
+status = "local-release-candidate"
+
+[correctness]
+policy = "whole-submission/v1"
+scope = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. This includes optional claims, examples, comparisons, cited results, cost estimates and alternative proofs, even if another argument establishes every required conclusion."
+as_written = "Judge the submission as written. Do not supply a new assumption, change a witness or domain, weaken a conclusion, or fill an essential proof step. A harmless local typo has a unique correction forced by the submitted text and changes no mathematical reasoning."
+unresolved = "A missing optional result or an explicitly unused conjecture does not fail correctness. Unresolved verification keeps the dependent total pending unless a zero condition has been established."
+
+[[references]]
+id = "SPARKLE_V3"
+title = "Shuchen Zhu et al., SPARKLE, arXiv:2411.14166v3"
+roles = ["reproduction"]
+source_anchor = "Algorithm 1, Theorem 1, Corollaries 1–3 and accompanying proofs. TeX lines 455, 542–588, 1518, 1561, 2950–3044, 3099–3106."
+source_section = "Rubric lines 7–21, 27–28."
+path = "../references/0f011d505bf4801b2b77208749e21035340a438b238c8b4af41fbb5c666a591b.txt"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2411.14166v3"
+url = "https://arxiv.org/abs/2411.14166v3"
+tex_url = "https://arxiv.org/src/2411.14166v3"
+reproduction_scope = "Substantive results of the fixed paper for the update it analyzes. The scoring calibration and its evidence thresholds are outside the reproduction set."
+sha256 = "0f011d505bf4801b2b77208749e21035340a438b238c8b4af41fbb5c666a591b"
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2411.14166v3"]

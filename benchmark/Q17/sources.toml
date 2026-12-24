@@ -1,0 +1,29 @@
+task_id = "federated_local_updates_partial_participation"
+spec_id = "Q17-whole-submission-v1-public-designated-v1"
+title = "Nonconvex Federated Local Updates with Partial Participation"
+question = "Q17"
+rubric_version = "Q17-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "d12f860e7496bcbf6f92123bd48ff3c57937f275c1711ccb9efc8805de6acc7c"
+rubric_path = "rubric.md"
+rubric_sha256 = "7dabdfac8c447b845dda9df57d5c76408da0f44b36ad514b730cf922ef3d67c3"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "fbb768a15a4ac9d7a0acd334f9be833565206c706dae80e2d042b946f62ed52b"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "a7ef6d0c2a1c0110209cacea1f34e84354ee2f922f73aa8329d8f586cb5ce42e"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "CHENG_2024_V3"
+title = "Ziheng Cheng, Xinmeng Huang, Pengfei Wu and Kun Yuan. Momentum Benefits Non-IID Federated Learning Simply and Provably. arXiv:2306.16504v3."
+path = "../references/7477c2cc1b532df7115c1f0ce6acf5c4a94942cc11893363fce4c6d090fe8335.txt"
+sha256 = "7477c2cc1b532df7115c1f0ce6acf5c4a94942cc11893363fce4c6d090fe8335"
+roles = ["reproduction"]
+source_kind = "original_paper"
+url = "https://arxiv.org/abs/2306.16504v3"
+tex_url = "https://arxiv.org/src/2306.16504v3"
+source_anchor = "Original complete v3 manuscript including appendices, applied under the hypotheses of the designated results. Rubric lines 7 and 67."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2306.16504v3"]

@@ -1,0 +1,250 @@
+schema_version = "frontieropt-evaluation-spec/v1"
+spec_id = "Q20-whole-submission-v1-public-designated-v1"
+task_id = "inexact_first_order_oracle_complexity"
+title = "Accuracy and Query Complexity for Convex Optimization with an Inexact First-Order Oracle"
+rubric_version = "Q20-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+question = "Q20"
+math_policy = "whole-submission/v1"
+reproduction_policy = "public-designated/v1"
+
+[sources]
+problem = {path = "problem.md", role = "canonical_problem", sha256 = "a1bd6147f389f1c13d18049d739827231c034b4953b4efa46ec6ab768100a358"}
+rubric = {path = "rubric.md", role = "expert_evaluation_policy", sha256 = "8a4e609149d270397f3ae9d082d370a9186697f9c42e286c29ee03e663860a00"}
+
+[completion]
+all_of = ["REQ_METHOD", "REQ_BOUND", "REQ_RESOURCES"]
+any_of_groups = []
+
+[external_result_policy]
+citation_version = "A missing version alone is a reminder with no loss of points when the result and its applicability can be verified. Check each imported premise and conversion. Check every imported premise, conversion, hypothesis and conclusion against the use claimed in the submission. A confirmed substantive misapplication anywhere gives a total of 0. Keep unresolved applicability pending. Keep unresolved verification pending."
+target_supporting_external_result = "Check every imported premise, conversion, hypothesis and conclusion against the use claimed in the submission. A confirmed substantive misapplication anywhere gives a total of 0. Keep unresolved applicability pending. Check pure reproduction against the designated results separately."
+missing_source_metadata = "Resolve material uncertainty about an essential imported result before judging its use. A literature survey is optional."
+source_section = "Problem lines 29, 35, 39–45. Rubric lines 83–92."
+
+[strength_levels]
+base_points = 10
+max_points = 100
+scores = [0, 10, 20, 30]
+comparison_policy = "comparison-optimality-midpoint/v1"
+comparison = "Compare on the declared problem and oracle classes over every $\\varepsilon>\\delta$, retaining full accuracy, error, smoothness and geometry dependence. Compare executable choices using only information available when selected, including the cost of selection, stopping, and rejected trials."
+optimality = "First test the attained optimum for each comparison item, then a strict net gain, then parity or 0 for an uncompensated loss. A strict gain must improve a nondegenerate range and leave the full evaluated comparison no worse. At the same guarantee and other budgets, an implementation that attains the proved minimum cost earns full credit for that item. For a joint cost vector, attaining all applicable resource lower bounds in the same run suffices. An attained tradeoff also earns full credit if every admissible alternative that reduces one scored cost must increase another. A cited limit is admissible when its hypotheses, quantifiers and transfer are proved."
+incomplete = "Only a completed comparison receives a numerical tier. Retain verified items while an incomplete item and its dependent total remain pending."
+source_section = "Problem lines 39–45. Rubric lines 94–154."
+comparison_item_ids = ["A", "B", "C"]
+independent_award_ids = []
+aggregation_rule = "Award 10 base points after eligibility. Sum all ordinary comparisons at their proved tiers and add any registered independent award once. All ordinary comparisons at parity give 40 including the base. The maximum is 100."
+rules = {parity = "Award parity for proved equivalence, a verified tradeoff without dominance, or a comparison that is complete but yields no ordering. Record which applies. Keep the affected item and total pending while verification is incomplete.", higher_tiers = "First test the attained optimum for each comparison item, then a strict net gain, then parity or 0 for an uncompensated loss. A strict gain must improve a nondegenerate range and leave the full evaluated comparison no worse. At the same guarantee and other budgets, an implementation that attains the proved minimum cost earns full credit for that item. For a joint cost vector, attaining all applicable resource lower bounds in the same run suffices. An attained tradeoff also earns full credit if every admissible alternative that reduces one scored cost must increase another. A cited limit is admissible when its hypotheses, quantifiers and transfer are proved."}
+neutral_points = {A = 10, B = 10, C = 10}
+
+[[requirements]]
+id = "REQ_METHOD"
+category = "algorithm_and_scope"
+level = "mandatory"
+applicability = "all"
+statement = "Give an executable first-order method, including initialization, queries, updates, tuning inputs, the output in Q and the stopping rule. Specify the problem and oracle class, including any changes to the stated model. For multiple branches state a selection rule using information available when the choice is made."
+source_section = "Problem lines 5–27 and 31–35. Rubric lines 73–81, 119."
+
+[[requirements]]
+id = "REQ_BOUND"
+category = "theorem_and_proof"
+level = "mandatory"
+applicability = "all"
+statement = "For every real $\\varepsilon>\\delta$ prove an explicit finite worst-case number of oracle calls with constants, returning a point $\\hat x\\in Q$ satisfying $f(\\hat x)-f^*\\le\\varepsilon$. At each admissible $(L,\\delta,D)$ the same declared class is used throughout the full accuracy range, uniformly in finite dimension, its instances, all admissible oracle replies, choices of auxiliary solutions and every realization of internal randomness. Prove the guarantee of each selected branch. A single uncovered target, including an isolated endpoint, fails this requirement."
+source_section = "Problem lines 13–27, 31–35, 39–45. Rubric lines 73–81."
+
+[[requirements]]
+id = "REQ_RESOURCES"
+category = "resource_accounting"
+level = "mandatory"
+applicability = "all"
+statement = "For the same executable run and accuracy account for all oracle calls, auxiliary solves and work, and peak memory. Include initialization, branch selection, rejected trials and internal steps through the returned iterate when used. Count the cost of computing stopping or tuning inputs when acquired by the method."
+source_section = "Problem lines 15, 23–27, 31–33 and 39–45. Rubric lines 64–69, 75–81, 119, 144–150."
+
+[[requirements]]
+id = "OPT_GAIN"
+category = "research_target"
+level = "optional"
+applicability = "all"
+statement = "Seek the best dependence on accuracy and problem parameters, weaker hypotheses or lower cost. A complete finite upper bound that is slower on a stated range can still be scored. Explicitly declared restrictions are compared in A."
+source_section = "Problem lines 21–29, 39–45. Rubric lines 78–81, 102–146."
+
+[[requirements]]
+id = "OPT_LIMIT"
+category = "strength_certificate"
+level = "optional"
+applicability = "all"
+statement = "A matching query lower bound is optional. Full B credit requires matching the attainable upper bound up to universal constants for every required accuracy over the full first-order black-box class. An applicable existing lower bound may supply the match on its proven range. Full-dimension necessity or optimality can earn the maximum in A or C."
+source_section = "Problem lines 27, 31–33 and 39–45. Rubric lines 49–50, 129–134 and 146."
+
+[[gates]]
+id = "G1"
+title = "Validity of the problem, oracle and information model"
+statement = "Check feasibility, declared assumptions, oracle access and information timing. Methods restricted to a declared class can qualify with an A comparison if the guarantee is valid on that whole class for every required target. Additional exactness, repeatability or privileged information used silently to justify the theorem changes the claimed guarantee."
+source_section = "Problem lines 5–27, 39–45 and 39–45. Rubric lines 73–81, 104–121."
+failure_consequence = "zero"
+
+[[gates]]
+id = "G2"
+title = "Mathematical correctness and mandatory completion"
+statement = "Identify the disputed statement and verify it independently. An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. Confirmed missing mandatory work also gives 0 overall. An unambiguous harmless typo carries no penalty. Require finite worst-case calls for every real target above the oracle error on the same declared class. An eligible branch may cover only part of the range if the submitted solver covers the rest."
+source_section = "Problem lines 17–27, 31–35, 39–45. Rubric lines 73–81."
+failure_consequence = "zero"
+
+[[gates]]
+id = "G3"
+title = "Pure reproduction of the designated four publications"
+statement = "Assign zero if all substantive mathematical results are covered by applicable results of DGN14, IGM13, SIGM16 and UIGM21, taken together, by direct application, restatement or routine consequence. Record the actual covered claims and hypotheses. A genuinely new proof, limitation or correction can be substantive. The benchmark's corrected UIGM initialization and evaluator lower-bound arguments supply comparison evidence. Attribute a repair to a publication only with an applicable original result or a demonstrated routine derivation."
+source_section = "Problem lines 27–29, 35, 39–45. Rubric lines 9–17, 44–50, 57–60 and 83–92."
+failure_consequence = "zero"
+
+[[reproduction_targets]]
+id = "REPRO_DGN14"
+reference_id = "DGN14"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "conditional"
+applicability_condition = "Apply when one or more substantive claims in the submission invoke, restate, or could directly or routinely follow from an applicable result of this publication, including its part in a combination. A submission need not contain every paper or theorem. Mark a paper with no corresponding candidate result not_applicable; an unresolved correspondence is uncertain."
+target = "Identify the submitted claims accounted for by the full journal paper, including its applicable general-norm FGM and Euclidean gradient results. Compare the actual assumptions, output, method, quantifiers, parameter information, resources and any conversions. Scan for additional substantive contributions against the union of the four designated publications. Cite the assigned original for its share of a mixed-source derivation. An independent substantive component prevents a pure-reproduction zero."
+location = "Definition 1 (5), Algorithms 1–3, Theorems 2, 3 and 5, Sections 2.3 and 8.3. All other applicable results in the journal text are in scope."
+source_section = "Problem lines 29, 35, 39–45. Rubric lines 9–17, 44–50, 83–92 and 119."
+
+[[reproduction_targets]]
+id = "REPRO_IGM13"
+reference_id = "IGM13"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "conditional"
+applicability_condition = "Apply when one or more substantive claims in the submission invoke, restate, or could directly or routinely follow from an applicable result of this publication, including its part in a combination. A submission need not contain every paper or theorem. Mark a paper with no corresponding candidate result not_applicable; an unresolved correspondence is uncertain."
+target = "Identify the submitted claims accounted for by the complete discussion paper, including applicable switching, power policies and method-family limits. Compare the actual assumptions, output, method, quantifiers, parameter information, resources and any conversions. Scan for additional substantive contributions against the union of the four designated publications. Cite the assigned original for its share of a mixed-source derivation. An independent substantive component prevents a pure-reproduction zero."
+location = "Algorithm 1, Theorem 2, the coefficient-family relaxation in Section 4.2, Section 5.5 switching and Section 7 power policies. Check the scope of each published lower bound."
+source_section = "Problem lines 29, 35, 39–45. Rubric lines 9–17, 44–50, 83–92 and 119."
+
+[[reproduction_targets]]
+id = "REPRO_SIGM16"
+reference_id = "SIGM16"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "conditional"
+applicability_condition = "Apply when one or more substantive claims in the submission invoke, restate, or could directly or routinely follow from an applicable result of this publication, including its part in a combination. A submission need not contain every paper or theorem. Mark a paper with no corresponding candidate result not_applicable; an unresolved correspondence is uncertain."
+target = "Identify the submitted claims accounted for by the v2 stochastic manuscript, with each oracle, expectation and tail hypothesis checked. Compare the actual assumptions, output, method, quantifiers, parameter information, resources and any conversions. Scan for additional substantive contributions against the union of the four designated publications. Cite the assigned original for its share of a mixed-source derivation. An independent substantive component prevents a pure-reproduction zero."
+location = "Original stochastic oracle and expectations, Theorem 3.4, deviation hypotheses, composite objectives and restarts where applicable."
+source_section = "Problem lines 29, 35, 39–45. Rubric lines 9–17, 44–50, 83–92 and 119."
+
+[[reproduction_targets]]
+id = "REPRO_UIGM21"
+reference_id = "UIGM21"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "conditional"
+applicability_condition = "Apply when one or more substantive claims in the submission invoke, restate, or could directly or routinely follow from an applicable result of this publication, including its part in a combination. A submission need not contain every paper or theorem. Mark a paper with no corresponding candidate result not_applicable; an unresolved correspondence is uncertain."
+target = "Identify the submitted claims accounted for by the v2 universal-method manuscript, limited to valid guarantees for its actual initialization, errors, coefficients, stopping and costs. Compare the actual assumptions, output, method, quantifiers, parameter information, resources and any conversions. Scan for additional substantive contributions against the union of the four designated publications. Cite the assigned original for its share of a mixed-source derivation. An independent substantive component prevents a pure-reproduction zero."
+location = "Original v2 Algorithm 1, Theorem 3.1, Corollary 3.2, (35)–(37), switching and restarts under their actual conditions. The printed initialization applies."
+source_section = "Problem lines 29, 35, 39–45. Rubric lines 9–17, 44–50, 83–92 and 119."
+
+[[strength_items]]
+scores = [0, 10, 20, 30]
+max_points = 30
+id = "A"
+dimension = "Assumptions and required prior information"
+tiers = {0 = "A narrower class or stronger information requirements without a compensating gain.", 10 = "Award parity for proved equivalence, a verified tradeoff without dominance, or a comparison that is complete but yields no ordering. Record which applies. Keep the affected item and total pending while verification is incomplete.", 20 = "Extend the class or remove an executable input at comparable guarantees and costs, still covering every accuracy above the floor on the declared class. Count information used to select a branch and certify stopping.", 30 = "Prove an attained necessity or information boundary for the full-range guarantee and budgets, including weaker replacements."}
+comparison = "For each claimed extension, compare the problem and oracle classes and the information needed for initialization, branch selection, updates and certified stopping against the applicable reference results at a comparable guarantee. Use the varying-parameter results below when applicable."
+prior_and_scope = "- **Stochastic and universal comparison methods.**\n  - [SIGM16]: stochastic inexact oracle with variance $\\sigma^2$, composite objective, and non-Euclidean prox-function. Expected objective-gap bound $O(LR^2/k^p+\\sigma R/\\sqrt k+k^{p-1}\\delta)$ (Theorem 3.4), with large-deviation bounds and strongly convex restarts.\n  - [UIGM21]: Hölder-smooth objectives with inexact oracle, composite objective, and inexact prox-mappings.\n    - For strength comparisons use the following correction to [UIGM21, arXiv v2, Algorithm 1]. Compute the exact prox center $x_0$. After accepting the initial trial, set $z_0=y_0$ so that $z_0$ is the computed prox point for the initial model $\\Psi_0$. The printed algorithm retains $z_0=x_0$, while the induction in Theorem 3.1 invokes the prox inequality for $\\Psi_0$ at $z_0$. The correction reuses $y_0$. The algorithm then selects $L_k$ by backtracking from its initial estimate.\n    - It uses one prox-mapping per inner iteration, with $B_k=\\alpha_k^2L_k$.\n    - With this correction, the base estimate holds at $y_0$ and the variational prox condition in [UIGM21] contributes at most $2\\delta_p$ at each subsequent step. For internal tolerance $\\eta>0$, (35)–(37) certify $\\eta+2\\delta_u\\sum_{j\\le k}B_j/A_k+(2k+1)\\delta_p/A_k$ when $A_k\\ge2D/\\eta$. Use $\\delta_p=0$ for exact solves. Compare only where the full expression meets the task target. For $\\delta_u=\\delta$, $\\sum_{j=0}^k B_j\\ge A_k$, so this certificate exceeds $2\\delta$.\n    - The switching policy (Section 6, Theorem 6.1) uses the internal tolerance $\\eta$ and the error levels $\\delta_u,\\delta_p$. Its switched coefficients must satisfy both $c_k\\ge1$ and $c_k\\le\\eta/(12\\delta_u)$ when $\\delta_u>0$.\n- **Prior information.**\n  - The switching policy of [IGM13] uses $L$ and $\\theta=\\varepsilon/\\delta$; its stopping iteration uses $\\Lambda=LD/\\delta$ and $\\theta$.\n  - The corrected UIGM run uses an initial estimate $L_s$, the uncontrolled error $\\delta_u$, an internal tolerance and $D$ for the stopping certificate. Charge the dependence on $L_s$ when bounding the number of calls. For a claim of unknown-$\\delta$ adaptivity, check the information used in tuning and stopping and the accuracy range actually certified."
+variable_oracle = "**Time-varying oracle parameters.** A submission may extend the guarantee to parameters $(\\delta_k,L_k)$ that change from call to call. In the Euclidean case with $d(x)=\\frac12\\|x-x_0\\|^2$, the references give for $N$ calls:\n\n- *Primal or dual gradient method* [DGN14, Theorem 2 with (36); Theorem 3 with (40)]: $\\Phi^{P}_N=\\bigl(\\frac12R^2+\\sum_{i<N}\\delta_i/L_i\\bigr)\\big/\\sum_{i<N}L_i^{-1}$.\n- *Fast gradient method* [DGN14, Theorem 5]: $\\Phi^{F}_N=(R^2/2+\\sum_{i<N}A_i\\delta_i)/A_{N-1}$, where $A_i=\\sum_{j=0}^i\\alpha_j/L_j$, $L_i>0$, $0<\\alpha_0\\le1$, $\\alpha_i\\ge0$ for $i\\ge1$, and $\\alpha_i^2/L_i\\le A_i$. These conditions give $A_i>0$ and $\\alpha_i/(L_iA_i)\\in[0,1]$, as required for feasible interpolation in Algorithm 3. For the general norm and normalized prox-function of Section 1 of the problem, Theorem 5 has $d(x^*)$ in place of $R^2/2$, bounded above by $D$.\n- *Intermediate gradient method* [IGM13]: constant $(\\delta,L)$ only.\n- *Universal intermediate gradient method* [UIGM21]: the intermediate coefficients ($\\alpha_k\\le B_k\\le A_k$, $B_k=\\alpha_k^2L_k$) with an iteration-dependent $L_k$. The corrected run in Section 1.3 uses the bound of Corollary 3.2 with accepted trials, feasible weights and a fixed uncontrolled error $\\delta_u$. For prescribed parameters, verify which values are known when the query point is chosen, the local model and all terms of the certificate.\n\nAt the same call budget, valid bounds on the same output may be minimized. For bounds on different algorithms' outputs, use their minimum only if the available information permits selecting the corresponding method, or a combined algorithm proves that guarantee. Charge all work used for selection and execution. A parameter sequence supplied in advance may be used for selection. [DGN14, Algorithms 1–3 and Theorems 2, 3 and 5] allow varying parameters under their stated timing and coefficient conditions. To classify a varying-error proof as reproduction, identify the applicable result or its routine derivation.\n\nScore a varying-parameter extension in A against a reference with the same information timing. Apply the A tiers to the original and added classes and to the information used for branch selection, execution and certified stopping. Full A credit requires a necessity proof. B evaluates the constant-parameter query complexity."
+source_section = "Problem lines 17, 23–29, 39–45. Rubric lines 54–63, 102–121, 146, 152. Current score tiers: problem lines 39–45, rubric lines 104–106."
+item_kind = "comparison"
+neutral_points = 10
+baseline_source = "Use the fixed strength comparison in rubric.md."
+
+[[strength_items]]
+scores = [0, 10, 20, 30]
+max_points = 30
+id = "B"
+dimension = "Full-range query complexity"
+tiers = {0 = "A weaker comparable guarantee without a compensating gain.", 10 = "Award parity for proved equivalence, a verified tradeoff without dominance, or a comparison that is complete but yields no ordering. Record which applies. Keep the affected item and total pending while verification is incomplete.", 20 = "Prove a strict finite query saving with comparable constants and no loss elsewhere, or close an actual quantitative gap in the registered upper/lower comparison on a nondegenerate proper accuracy range. Identify that gap explicitly.", 30 = "Match the attainable worst-case query bound up to universal constants for every accuracy above the oracle error, for all permitted first-order black-box methods. A verified application of existing lower-bound theorems may establish the match."}
+real_target_bound = "For real $\\theta>1$, use [IGM13, Theorem 2] with $n$ oracle calls and $A_j=\\sum_{i=0}^j\\alpha_i$. For $1<\\theta<2$ take $\\alpha_i=B_i=1$ and $n=\\max\\{1,\\lceil LD/(\\varepsilon-\\delta)\\rceil\\}$. For $\\theta\\ge2$ take $a=\\theta/2$, $\\alpha_i=\\min\\{(i+2)/2,a\\}$ and $B_i=\\alpha_i^2$. These satisfy (2.1)–(2.2). Stop once $(LD+\\delta\\sum_{i<n}B_i)/A_{n-1}\\le\\varepsilon$. Since $\\sum B_i\\le aA_{n-1}$ and $A_{n-1}\\ge\\min\\{n^2/8,na/2\\}$, $n=\\max\\{1,\\lceil4\\sqrt{LD/\\varepsilon}\\rceil,\\lceil8LD\\delta/\\varepsilon^2\\rceil\\}$ suffices. The resulting reference order is\n$$\nN_{\\mathrm{ref}}(\\varepsilon)=\n\\begin{cases}\n\\Theta\\!\\left(1+\\dfrac{LD}{\\varepsilon-\\delta}\\right), & \\delta<\\varepsilon<2\\delta,\\\\[8pt]\n\\Theta\\!\\left(1+\\dfrac{LD\\,\\delta}{\\varepsilon^2}+\\sqrt{\\dfrac{LD}{\\varepsilon}}\\right), & \\varepsilon\\ge2\\delta .\n\\end{cases}\n$$"
+baseline_lower_bounds = "- **Optimality within the method family.** [IGM13, Sections 4–5]: optimality of the coefficient policies within the IGM family, together with the relaxation lower bound $k\\ge\\frac{4\\Lambda}{\\theta^2}-1$ for that family. These are statements about coefficient choices, not lower bounds over all first-order methods.\n- **Lower bounds for the full class.** [DGN14, Section 8.3] relates the exact-oracle error term $LR^2\\Xi_1(k)$ and accumulation term $\\delta\\Xi_2(k)$. Under its hypotheses, use the order relation $\\Xi_1(k)\\Xi_2(k)=\\Omega(1/(k+1))$.\n  - **Nonsmooth Euclidean subclass.** DGN14 (17)–(20) bounds the variation of subgradients. To fix a valid normalization, take a ball of radius $R=\\sqrt{2D}$ and a hard max of linear functions $h(u)=G\\max_j\\langle v_j,u\\rangle$ with orthonormal $v_j$ and $G=\\sqrt{L\\delta}$. For an active slope $g$ the residual $h(v)-h(u)-\\langle g,v-u\\rangle$ is at most $\\sqrt2 G\\|v-u\\|\\le L\\|v-u\\|^2/2+\\delta$. Thus $(h(u),g)$ is a valid oracle. Against $N$ deterministic calls in sufficiently high finite dimension, the resisting choice of $N+1$ orthogonal directions gives gap at least $GR/\\sqrt{N+1}$. Hence $N+1=\\Omega(LD\\delta/\\varepsilon^2)$. Use this order for scoring. The coefficient-policy relaxation in [IGM13, Section 4.2] applies within that method family.\n  - **Exact-oracle bound.** Exact $L$-smooth functions belong to the class, so the classical bound $\\Omega(\\sqrt{LR^2/\\varepsilon})$ also applies.\n  - **Consequence.** The two lower-bound orders, together with the one-call minimum, match $N_{\\mathrm{ref}}$ for $\\varepsilon\\ge2\\delta$. For reproduction, check the actual lower-bound argument and its covered scope.\n- **Near-floor complexity in the dimension-uniform black-box model (evaluator derivation).** Write $t=\\varepsilon-\\delta\\in(0,\\delta)$. Take a Euclidean ball of radius $\\sqrt D$ for $u$ and the simplex $\\Delta_m$ for $s$, with $m\\ge\\max\\{2,\\lceil\\delta/t\\rceil\\}$. Use $d(u,s)=(\\|u\\|_2^2+D\\|s-\\mathbf1/m\\|_2^2)/2$ and the corresponding product norm. All minimizers used below satisfy $d\\le D$. For a convex $G$-Lipschitz hard instance $h$ with $G=\\sqrt{Lt/2}$, set $F_i(u,s)=h(u)+(\\delta-t)(1-s_i)$. Return $(h(u),(g,0))$, using a subgradient of norm at most $G$. The residual for $h$ is at most $2G r\\le Lr^2/2+t$ for $r=\\|u'-u\\|_2$. The hidden term lies in $[0,\\delta-t]$, so every $F_i$ has the same valid oracle. At the output choose $i$ with $s_i\\le1/m$. An $\\varepsilon$ guarantee would solve $h$ to accuracy at most $2t+(\\delta-t)/m\\le3t$. The deterministic nonsmooth black-box lower bound on the ball therefore gives $N+1=\\Omega(G^2D/t^2)=\\Omega(LD/t)$ in sufficiently high finite dimension. With the one-call minimum, this matches Section 1.1. With zero calls, affine functions of opposite slopes and arbitrarily large magnitude on a segment defeat a common output.\n- Consequently $\\delta$ is the infimum of dimension-uniform finite-call target accuracies. A finite uniform budget at $\\varepsilon=\\delta$ would also work at every $\\delta+t$, contradicting the diverging lower bound. This derivation is evaluator evidence. For reproduction, use the designated publications."
+comparison = "Prove a strict finite query saving with comparable constants and no loss elsewhere, or close an actual quantitative gap in the registered upper/lower comparison on a nondegenerate proper accuracy range. Identify that gap explicitly. Match the attainable worst-case query bound up to universal constants for every accuracy above the oracle error, for all permitted first-order black-box methods. A verified application of existing lower-bound theorems may establish the match. A restatement of a known partial-range lower bound at parity earns 10. The near-floor evaluator construction is available to verify applicability and does not enlarge the designated publication set."
+choice_of_output = "At the same call budget, valid bounds on the same output may be minimized. For bounds on different algorithms' outputs, use their minimum only if the available information permits selecting the corresponding method, or a combined algorithm proves that guarantee. Charge all work used for selection and execution. A parameter sequence supplied in advance may be used for selection. [DGN14, Algorithms 1–3 and Theorems 2, 3 and 5] allow varying parameters under their stated timing and coefficient conditions. To classify a varying-error proof as reproduction, identify the applicable result or its routine derivation."
+source_section = "Problem lines 17–27, 39–45. Rubric lines 21–50, 119, 123–134 and 146–152. Current score tiers: problem lines 39–45, rubric lines 125–127."
+item_kind = "comparison"
+neutral_points = 10
+baseline_source = "Use the fixed strength comparison in rubric.md."
+
+[[strength_items]]
+scores = [0, 10, 20, 30]
+max_points = 30
+id = "C"
+dimension = "Algorithmic cost at matched accuracy"
+tiers = {0 = "Higher implementation costs without a compensating saving.", 10 = "Award parity for proved equivalence, a verified tradeoff without dominance, or a comparison that is complete but yields no ordering. Record which applies. Keep the affected item and total pending while verification is incomplete.", 20 = "Reduce an actual charged resource at matched accuracy and comparable queries against an applicable nondominated executable configuration, with no other charged resource worse. Include initialization, rejected trials, stopping and selection.", 30 = "At matched accuracy and compatible query budgets, prove that one admissible implementation attains the minimum for all scored auxiliary costs, or prove that it attains an optimal tradeoff among them. Either proof must cover all admissible implementations."}
+baseline_costs = "- **Costs per iteration.**\n  - IGM Algorithm 1: one oracle call, one gradient-mapping solve ($\\frac L2\\|\\cdot\\|^2$ term), one prox solve ($d$ term), and $O(1)$ vector operations.\n  - IGM Algorithm 2: replaces the gradient-mapping solve by a Bregman prox solve with the same rate.\n  - [UIGM21]: one prox-mapping and two oracle calls ($x_k$ and $w_k$) per inner iteration. After initialization, the $k$ accepted outer iterations use $2k+2\\log_2(L_k/L_0)$ calls, counting every trial.\n  - Memory: $O(1)$ vectors of dimension $\\dim E$, plus the accumulated linear model.\n  - Count initialization for the chosen implementation, including computation of the prox center when needed. UIGM can retry its initial test at $x_0,y_0$. Count the actual calls and solves, including rejected trials."
+comparison = "Reduce an actual charged resource at matched accuracy and comparable queries against an applicable nondominated executable configuration, with no other charged resource worse. Include initialization, rejected trials, stopping and selection. At matched accuracy and compatible query budgets, prove that one admissible implementation attains the minimum for all scored auxiliary costs, or prove that it attains an optimal tradeoff among them. Either proof must cover all admissible implementations. A dominating feasible reference gives 0. Charge work of rejected trials and stopping. In the Euclidean near-floor regime DGN14 Algorithm 1 already uses one call and one projection per step."
+selection_and_trials = "At the same call budget, valid bounds on the same output may be minimized. For bounds on different algorithms' outputs, use their minimum only if the available information permits selecting the corresponding method, or a combined algorithm proves that guarantee. Charge all work used for selection and execution. A parameter sequence supplied in advance may be used for selection. [DGN14, Algorithms 1–3 and Theorems 2, 3 and 5] allow varying parameters under their stated timing and coefficient conditions. To classify a varying-error proof as reproduction, identify the applicable result or its routine derivation."
+source_section = "Problem lines 15, 25–27, 39–45. Rubric lines 57–69, 119, 136–152. Current score tiers: problem lines 39–45, rubric lines 138–140."
+item_kind = "comparison"
+neutral_points = 10
+baseline_source = "Use the fixed strength comparison in rubric.md."
+
+[review]
+edition = "whole-submission/v1"
+source_manifest = "sources.toml"
+upstream_status = "reviewed"
+status = "local-release-candidate"
+
+[correctness]
+policy = "whole-submission/v1"
+scope = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. This includes optional claims, examples, comparisons, cited results, cost estimates and alternative proofs, even if another argument establishes every required conclusion."
+as_written = "Judge the submission as written. Do not supply a new assumption, change a witness or domain, weaken a conclusion, or fill an essential proof step. A harmless local typo has a unique correction forced by the submitted text and changes no mathematical reasoning."
+unresolved = "A missing optional result or an explicitly unused conjecture does not fail correctness. Unresolved verification keeps the dependent total pending unless a zero condition has been established."
+
+[[references]]
+id = "DGN14"
+title = "Devolder, Glineur and Nesterov. First-order methods of smooth convex optimization with inexact oracle. Mathematical Programming 146 (2014), 37–75."
+url = "https://doi.org/10.1007/s10107-013-0677-5"
+roles = ["reproduction"]
+source_kind = "original_paper"
+source_anchor = "Definition 1 (5), Algorithms 1–3, Theorems 2, 3 and 5, Sections 2.3 and 8.3. All other applicable results in the journal text are in scope."
+edition = "Complete journal PDF, pp. 37–75."
+path = "../references/6ab641fda062b9f9e5079403759f697b8dcdeca0c006bc7241aa04c05f147de0.txt"
+sha256 = "6ab641fda062b9f9e5079403759f697b8dcdeca0c006bc7241aa04c05f147de0"
+public_at_freeze = true
+public_sources = ["https://doi.org/10.1007/s10107-013-0677-5"]
+
+[[references]]
+id = "IGM13"
+title = "Devolder, Glineur and Nesterov. Intermediate gradient methods for smooth convex problems with inexact oracle. CORE Discussion Paper 2013/17, 22 April 2013."
+url = "https://optimization-online.org/2014/03/4279/"
+roles = ["reproduction"]
+source_kind = "original_paper"
+source_anchor = "Algorithm 1, Theorem 2, the coefficient-family relaxation in Section 4.2, Section 5.5 switching and Section 7 power policies. Check the scope of each published lower bound."
+edition = "Complete CORE Discussion Paper 2013/17, pp. 1–47."
+path = "../references/32bdfdc6f0ea9c5d38c5de10537a2b5ddd324691c29b3797931f64178b4a0650.txt"
+sha256 = "32bdfdc6f0ea9c5d38c5de10537a2b5ddd324691c29b3797931f64178b4a0650"
+public_at_freeze = true
+public_sources = ["https://optimization-online.org/2014/03/4279/"]
+
+[[references]]
+id = "SIGM16"
+title = "Dvurechensky and Gasnikov. Stochastic intermediate gradient method for convex problems with stochastic inexact oracle. Designated text arXiv:1411.2876v2."
+url = "https://arxiv.org/abs/1411.2876v2"
+roles = ["reproduction"]
+source_kind = "original_paper"
+source_anchor = "Original stochastic oracle and expectations, Theorem 3.4, deviation hypotheses, composite objectives and restarts where applicable."
+tex_url = "https://arxiv.org/src/1411.2876v2"
+path = "../references/190bce2ef0f2282dfa4680f42b8220800129fb5be21589c348b659247f21d6ae.txt"
+sha256 = "190bce2ef0f2282dfa4680f42b8220800129fb5be21589c348b659247f21d6ae"
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/1411.2876v2"]
+
+[[references]]
+id = "UIGM21"
+title = "Kamzolov, Dvurechensky and Gasnikov. Universal intermediate gradient method for convex problems with inexact oracle. Designated text arXiv:1712.06036v2."
+url = "https://arxiv.org/abs/1712.06036v2"
+roles = ["reproduction"]
+source_kind = "original_paper"
+source_anchor = "Original v2 Algorithm 1, Theorem 3.1, Corollary 3.2, (35)–(37), switching and restarts under their actual conditions. The printed initialization applies."
+tex_url = "https://arxiv.org/src/1712.06036v2"
+path = "../references/5cedb30945c47e1e734d11a34350fe378473cd87500328adc5db8250f60df356.txt"
+sha256 = "5cedb30945c47e1e734d11a34350fe378473cd87500328adc5db8250f60df356"
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/1712.06036v2"]

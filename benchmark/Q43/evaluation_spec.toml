@@ -1,0 +1,210 @@
+schema_version = "frontieropt-evaluation-spec/v1"
+spec_id = "Q43-whole-submission-v1-public-designated-v1"
+task_id = "local_quadratic_adaptive_stepsizes"
+title = "Local Quadratic Optimization with Adaptive Stepsizes"
+rubric_version = "Q43-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+question = "Q43"
+math_policy = "whole-submission/v1"
+reproduction_policy = "public-designated/v1"
+
+[sources]
+problem = {path = "problem.md", role = "canonical_problem", sha256 = "42555e238b7727608b478b952dc3a7f00a7ff27eb7170a2a274a26b2cae95839"}
+rubric = {path = "rubric.md", role = "expert_evaluation_policy", sha256 = "d00de0f2c2b098b07c4384c30651950ed8b8824836894e29ede8ef9d6c254ed2"}
+
+[completion]
+all_of = ["REQ_EXACT_ZERO_SPECTRUM", "REQ_EXACT_HOMOGENEOUS", "REQ_GENERAL_CERTIFICATE", "REQ_CERTIFICATE_SELECTION", "REQ_BOUNDARY_SELECTION", "REQ_LOCAL_PROTOCOL", "REQ_STEP_LIMIT", "REQ_PRIMAL_LIMIT"]
+any_of_groups = []
+source_section = "Problem lines 22–43. Rubric lines 5–7, 21–25, 42–52, 87–93."
+
+[external_result_policy]
+attribution_priority = "advisory"
+missing_source_metadata = "non_blocking_issue"
+wrong_applicability = "g2_math_issue_when_material"
+background_only_use = "no_core_issue"
+target_supporting_external_result = "Check every imported premise, conversion, hypothesis and conclusion against the use claimed in the submission. A confirmed substantive misapplication anywhere gives a total of 0. Keep unresolved applicability pending. Check pure reproduction against the designated results separately."
+citation_version = "A missing version alone merits a reminder when the cited result and its applicability can be verified."
+source_section = "Problem lines 47, 49, 51. Rubric lines 15, 17, 19."
+
+[strength_levels]
+base_points = 10
+max_points = 100
+comparison_policy = "comparison-optimality-midpoint/v1"
+comparison_item_ids = ["A", "B", "C"]
+independent_award_ids = []
+comparison = "For each item, check the attained optimum first and then strict net improvement on the common domain. An existing limit theorem can certify the submission’s attained result if its hypotheses, quantifiers, output and budgets apply. Award parity for equivalence, a proved tradeoff without dominance, or an ordering still undetermined after completed comparison. Record which applies. Unfinished verification leaves the item and total pending. With 10 base points, all items at parity total 40, all at strict improvement total 70, and all at their proved limits total 100. For a jointly scored cost, full credit is earned by one implementation attaining the applicable resource minima or by an attainable cost vector for which every admissible further saving requires an increase in another scored resource. An isolated component lower bound leaves the whole item at the best level independently proved. For separately scored resources, assess each on its own evidence."
+aggregation_rule = "After eligibility, add 10 base points and each registered item once. Keep full precision through aggregation. All-parity = 40, all-strict = 70, all-optimal = 100."
+source_section = "Problem lines 43–51. Rubric line 15."
+scores = {A = [0, 10, 20, 30], B = [0, 10, 20, 30], C = [0, 10, 20, 30]}
+neutral_points = {A = 10, B = 10, C = 10}
+
+[[requirements]]
+id = "REQ_EXACT_ZERO_SPECTRUM"
+category = "exact_constant_stepsize"
+level = "mandatory"
+applicability = "all"
+statement = "For every admissible W,H with σ=0, determine a stable common constant step α>0 minimizing the stated worst-case asymptotic factor, give the attained factor, and prove optimality among all stable positive common constant steps. Stability requires both xₖ and yₖ to converge and xₖ→1x⋆ for every b,x₀∈ℝᴺ with y₀=H(x₀−b). The factor is sup over these b,x₀ of limsup as k→∞ of ‖zₖ−z∞‖₂^(1/k), where zₖ=(xₖ,yₖ) is the full primal and tracker state and z∞ is each run's limit."
+evidence_expectation = "The optimum is α⋆=1/h̄ with attained factor 0. For example, W=11ᵀ/N puts the primal in consensus after one step. Its scalar error then has factor |1−αh̄| and the tracker contributes no slower mode. The selected step terminates in finite time. An alternative proof may use any valid characterization of the initialized full-state factor."
+source_section = "Problem lines 5, 7, 9–13, 15, 17–20, 22, 24, 26–29, 31, 43. Rubric lines 5, 7, 21, 23, 25."
+
+[[requirements]]
+id = "REQ_EXACT_HOMOGENEOUS"
+category = "exact_constant_stepsize"
+level = "mandatory"
+applicability = "all"
+statement = "For every admissible W,H with η=0 and λ₂≥|λ_N|, determine a stable common constant step minimizing the initialized full-state worst-case factor ρ(α;W,H) defined by the supremum over b,x₀. Give the attained factor and prove optimality among all stable positive common constant steps, including the overlap at σ=0."
+evidence_expectation = "The optimum is α⋆=(1−√σ)/h̄ and its attained factor is √σ. One proof uses β=αh̄, the consensus factor |1−β| and the disagreement polynomial P_λ(z)=(z−λ)²+βλ(z−1). For s=√σ>0, the envelope at β=1−s equals s. For smaller β the consensus factor exceeds s. For larger β, the actual λ₂=σ mode has P_σ(s)=σ(1−s)(1−s−β)<0, hence a root above s. To identify full-state worst-case factors, one may use the initialized error subspace 1ᵀv=1ᵀHu for u=x−1x⋆, v=y. Every pair in the subspace is attainable by x₀=u, b=u−H⁻¹v, giving x⋆=0. Equivalent optimality proofs are admissible."
+source_section = "Problem lines 5, 7, 9–13, 15, 17–20, 22, 24, 26–29, 31, 43. Rubric lines 5, 7, 21, 23, 25, 27."
+
+[[requirements]]
+id = "REQ_GENERAL_CERTIFICATE"
+category = "constant_stepsize_certificate"
+level = "mandatory"
+applicability = "all"
+statement = "Give a computable certificate whose inputs are only h̄, σ, η and the proposed common constant stepsize. For every admissible triple with 0<σ<1 and η>0, prove that throughout a nonempty range of positive stepsizes it guarantees stability for every instance realizing the triple and an upper bound strictly below one on the stated worst-case factor."
+evidence_expectation = "Identify the certified range or a test that defines it, prove nonemptiness for each admissible triple, and justify the bound throughout that range. Stability and the rate apply to every initialized run, with y₀=H(x₀−b) for arbitrary b,x₀. Both sequences must converge, xₖ→1x⋆, and the bound must control sup over b,x₀ of limsup ‖(xₖ,yₖ)−z∞‖₂^(1/k). An argument using the spectral radius can restrict to the attainable tracking subspace. Evaluate each certificate on the range and bound it establishes."
+source_section = "Problem lines 5, 7, 9–13, 15, 17–20, 22, 24, 26–29, 31, 33, 43, 45. Rubric lines 5, 7, 9–13, 21, 23, 29, 31–34, 36, 38–42, 44, 46, 48–52, 54."
+
+[[requirements]]
+id = "REQ_CERTIFICATE_SELECTION"
+category = "certified_stepsize_selection"
+level = "mandatory"
+applicability = "all"
+statement = "For every admissible triple in the general case, specify a positive stepsize attaining the minimum of the submission's certified bound, justify that it is a minimizer, and relate its achieved factor to the optimum for the particular W,H."
+evidence_expectation = "Give a well-defined choice and a justified comparison on every compatible instance. In the submission's notation the basic relation is inf over stable α of ρ(α;W,H) ≤ ρ(α_selected;W,H) ≤ B(α_selected;h̄,σ,η) < 1, where B is the submitted certificate. The selected step optimizes its own bound. Equality with the instance optimum in the general case needs separate support only if claimed."
+source_section = "Problem lines 22, 24, 26–29, 31, 33, 37, 39. Rubric lines 5, 7, 44, 46, 48–52, 54."
+
+[[requirements]]
+id = "REQ_BOUNDARY_SELECTION"
+category = "boundary_stepsize_selection"
+level = "mandatory"
+applicability = "all"
+statement = "Extend the centralized selector used as the online protocol's target to a positive certified stepsize whenever σ=0 or η=0. Cover the overlap and all admissible homogeneous instances, including |λ_N|>λ₂."
+evidence_expectation = "Justify the positive certified choice on each boundary. The reference uses normalized step β=1 for σ=0 and β=1−√σ for η=0, with α=β/h̄. In the homogeneous negative-dominant regime the envelope still certifies the latter choice. The separate exact-case tasks impose instance optimality under their stated hypotheses. Other certified boundary choices are admissible for the online rule."
+source_section = "Problem lines 31, 33, 35, 37, 39. Rubric lines 7, 25, 27, 46, 48–52, 54."
+
+[[requirements]]
+id = "REQ_LOCAL_PROTOCOL"
+category = "distributed_algorithm"
+level = "mandatory"
+applicability = "all"
+statement = "Design an executable online distributed rule for αᵢ,ₖ in xₖ₊₁=W(xₖ−Sₖyₖ), yₖ₊₁=Wyₖ+H(xₖ₊₁−xₖ), Sₖ=diag(α₁,ₖ,…,α_N,ₖ). Specify its initialization, local updates and scalar messages per round. Each node knows its own objective and incident weights. It may use exact arithmetic, local randomness, neighbor scalar messages, the supplied common diameter upper bound m and the centralized scalar rule. The global h̄,σ,η are not supplied. No node may be required to assemble the full weight matrix or the list of local objectives."
+evidence_expectation = "Give the states, timing and data needed by the actual protocol starting from arbitrary x₀ and y₀=H(x₀−b). Specify the scalars exchanged and the communication rounds so that the proposed updates can be executed from the allowed information. Any method satisfying this information model and the two limit guarantees is admissible."
+source_section = "Problem lines 5, 7, 9–13, 15, 17–20, 35, 37, 39, 43, 45. Rubric lines 5, 7, 9–13, 15, 17, 56, 58, 60–64, 66, 68–76, 78, 80–87, 89."
+
+[[requirements]]
+id = "REQ_STEP_LIMIT"
+category = "local_stepsize_convergence"
+level = "mandatory"
+applicability = "all"
+statement = "For every admissible instance and every task initialization, prove that almost surely every local step αᵢ,ₖ converges to the same positive step selected by the submission's centralized rule at the true parameters (h̄,σ,η). Include the boundary cases."
+evidence_expectation = "Identify the common target, prove it is positive, and establish joint almost-sure convergence over all nodes for the stated executable protocol. Consensus on an unidentified or different value would leave the target unproved. A deterministic protocol may establish the limit on every run."
+source_section = "Problem lines 5, 7, 9–13, 15, 17–20, 33, 35, 37, 39. Rubric lines 5, 7, 9–13, 19, 54, 91, 93."
+
+[[requirements]]
+id = "REQ_PRIMAL_LIMIT"
+category = "primal_convergence"
+level = "mandatory"
+applicability = "all"
+statement = "For every admissible instance and each arbitrary x₀ with y₀=H(x₀−b), prove that almost surely every xᵢ,ₖ from the submitted local-step iteration converges to x⋆, the unique minimizer of the average objective."
+evidence_expectation = "Justify the primal limit for the actual time-varying diagonal steps, including the boundary cases. For example, if using convergence of the local steps, establish why the resulting updates contract or otherwise converge to the stated optimizer. The benchmark's eventual geometric state decay is a strength comparison for C."
+source_section = "Problem lines 5, 7, 9–13, 15, 17–20, 35, 37, 39, 43, 45. Rubric lines 5, 7, 9–13, 19, 91, 93, 95."
+
+[[gates]]
+id = "G1"
+title = "Task validity and information model"
+failure_consequence = "zero"
+statement = "Apply the stated scalar-quadratic problem with N≥2, hᵢ>0, bᵢ,cᵢ∈ℝ and fᵢ(x)=hᵢ(x−bᵢ)²/2+cᵢ. W is nonnegative, symmetric, doubly stochastic and irreducible with positive diagonal, and 1=λ₁>λ₂≥⋯≥λ_N>−1. Here h̄=Σᵢhᵢ/N, σ is the spectral radius of W−11ᵀ/N and η=maxᵢ|hᵢ−h̄|/h̄. Check the stated initialized recursion and the information and communication allowed in each task. Accept any method meeting the model and guarantees."
+source_section = "Problem lines 5, 7, 9–13, 15, 17–20, 22, 24, 31, 33, 35, 37, 39, 41, 43. Rubric lines 5, 7, 15, 17."
+
+[[gates]]
+id = "G2"
+title = "Mathematical correctness and mandatory completeness"
+failure_consequence = "zero"
+statement = "Award the base score once all mandatory conclusions of the selected route have valid proofs and the designated reproduction check passes or is inapplicable. An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. Confirmed missing mandatory content or pure reproduction also gives a total of 0. Check exact steps, attained full-state factors and optimality in both special cases, the general certificate on every admissible triple, its minimizing selector and comparison with the instance optimum, the positive boundary choices, the local protocol and both almost-sure limits on every admissible instance. Check the applicability of results materially used in a proof. Reliance on the fixed-cutoff Theorem 2 alone leaves the adaptive limits unsupported on the task class."
+source_section = "Problem line 43. Rubric line 5. Apply the mandatory requirements for the selected route."
+
+[[gates]]
+id = "G3"
+title = "Pure reproduction of applicable results established in the fixed v1 paper"
+failure_consequence = "zero"
+statement = "A pure-reproduction finding requires coverage of all substantive submitted results by applicable results actually established in Wang et al., arXiv:2608.03548v1. Check original adaptive ingredients where applicable, as well as the constant-step results. Shared updates or matching rates alone are insufficient. Algorithm 1's fixed positive cutoff can freeze the spectral estimate at zero, so Theorem 2 as stated for that implementation fails to establish the two adaptive limits on the task class. Exclude that unsupported guarantee and the rubric-specific corrected protocol and proof from original-paper evidence."
+source_section = "Problem lines 43. Rubric lines 5, 19."
+
+[[reproduction_targets]]
+id = "REPRO_WANG_V1"
+reference_id = "WANG_2608_03548_V1"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "conditional"
+applicability_condition = "A substantive submitted result may be covered by an applicable result actually established in Wang et al., arXiv:2608.03548v1."
+target = "Check every substantive submitted result against the fixed v1 on the instance class, initialized dynamics, information, stepsize choices, hypotheses and conclusions that actually apply. Relevant results include the exact constant-step regimes, the general stability certificate and optimized bound, and valid adaptive ingredients such as curvature averaging and delayed maximum propagation where established and applicable. Check any other proposed match against its actual v1 result. Identify the original evidence for coverage of each substantive result before finding pure reproduction. Equation or update overlap and matching rates alone cannot establish coverage. Algorithm 1 can retain the zero spectral estimate under its fixed positive denominator cutoff. Exclude its unsupported uniform adaptive guarantee in Theorem 2, and exclude the rubric's corrected exact-arithmetic protocol and associated benchmark proof as original-paper evidence."
+location = "Wang et al., arXiv:2608.03548v1. See §§II.A–B for the initialized dynamics and reduced factor, §§III.A–B for the exact cases including (11) and Lemma 2, §§IV.A–B and Appendix A for Lemma 3, Theorem 1, Lemma 4, (29)–(30) and Remark 1. For applicable adaptive ingredients see §V, (31)–(34), Algorithm 1 and the arguments surrounding Theorem 2, subject to the fixed-cutoff limitation. For any additional match identify the specific applicable passage in the same v1."
+source_section = "Rubric lines 5, 19, 21, 23, 25, 27, 29, 31–34, 36, 38–42, 44, 46, 48–52, 54, 56, 58, 60–64, 66, 68–76, 78, 80–87, 89, 91, 93, 95."
+
+[[strength_items]]
+id = "A"
+dimension = "Constant-stepsize certificate"
+item_kind = "comparison"
+scores = [0, 10, 20, 30]
+max_points = 30
+tiers = {0 = "A looser factor or narrower certified range without a compensating gain.", 10 = "Equivalent certified factors and stable stepsize ranges on comparable inputs and parameter regimes.", 20 = "Tighten the general certified factor or enlarge its stable interval with no loss in the other, at identical available summaries.", 30 = "Prove the sharp certifiable stable range and attain the limiting worst-case factor on the claimed domain, for all instances consistent with the permitted summaries. A minimizer of the submitted bound alone establishes only the required selector."}
+comparison = "Compare the general-case certified worst-case factor and the full stable stepsize range certified from the permitted scalar inputs on comparable regimes. Assess the submitted certificate by its own proved range and bound, including its minimizing choice and relation to the instance optimum. The two exact-case obligations carry no separate points."
+baseline_factor = "Put β=αh̄∈(0,2). R₊=(σ(2−β)+√(βσ(4(1−σ)+βσ)))/2, R₋=√(σ(σ+β)), R_T=max{R₊,R₋} and R₀=max{|1−β|,R_T}. For R₀<r<1 set Φ=β(η+βη²/(r−|1−β|))σ(1+r)/(r−R_T)². If Φ<1 the initialized update is stable with ρ(α;W,H)<r. The certified radius ρ̂(β;σ,η) is the infimum of these radii, with value 1 for an empty feasible set."
+baseline_range_and_selection = "The benchmark certifies each β for which such an r exists. For every 0<σ<1 and η>0, all sufficiently small positive β have R₀<1 and Φ(1⁻,β,σ,η)→0 as β↓0. The minimizer β̂⋆ of ρ̂ on (0,2) is unique and continuous in (σ,η). With α̂⋆=β̂⋆/h̄, inf over stable α of ρ(α;W,H) ≤ ρ(α̂⋆;W,H) ≤ ρ̂(β̂⋆;σ,η)<1. The boundary choices of the reference are β̂⋆(0,η)=1 and β̂⋆(σ,0)=1−√σ. Exact instance optimality holds in the two specified exact regimes, and certification also covers η=0 with |λ_N|>λ₂."
+source_section = "Rubric line 11 (scored item A). Problem lines 22, 24, 26–29, 31, 33, 43, 45, 47, 49, 51. Rubric lines 5, 7, 9–13, 15, 17, 21, 23, 25, 27, 29, 31–34, 36, 38–42, 44, 46, 48–52, 54."
+baseline_source = "Use the fixed strength comparison in rubric.md."
+
+[[strength_items]]
+id = "B"
+dimension = "Distributed protocol"
+item_kind = "comparison"
+scores = [0, 10, 20, 30]
+max_points = 30
+tiers = {0 = "Higher information or communication requirements without a compensating gain.", 10 = "Equivalent information and communication requirements for a comparable guarantee.", 20 = "Require less prior information or fewer rounds or scalar messages at the same two guarantees without increasing another requirement.", 30 = "Exhibit a protocol attaining the minimum joint requirements or prove that every permitted protocol reducing one requirement must increase another."}
+comparison = "Compare the actual protocol under the same information and communication model and for a comparable guarantee. Account for its initialization, sources of information, local randomness or exact arithmetic as used, scalar counts per directed edge and number of neighbor exchanges per outer iteration. The benchmark uses local objectives and incident weights, the supplied diameter bound m and the known centralized selector."
+baseline_implementation = "The corrected comparator uses ĥᵢ,₀=hᵢ, independent standard Gaussian probes νᵢ,₀, all spectral and dispersion layers ℓ=0,…,m zero at time −1, and the task's x₀,y₀. It averages ĥ and ν with W, defines dᵢ,ₖ=νᵢ,ₖ₊₁−νᵢ,ₖ, and takes the raw spectral estimate √(|dᵢ,ₖ|/|dᵢ,ₖ₋₂|) for k≥2 and dᵢ,ₖ₋₂≠0, and 0 otherwise. Its raw dispersion estimate is |hᵢ/ĥᵢ,ₖ−1|. For each stream and ℓ=1,…,m, each node takes the maximum of its own and neighbors' previous level ℓ−1 at k−1. If the final spectral estimate is <1 it uses β̂⋆(σ̂ᵐᵢ,ₖ,η̂ᵐᵢ,ₖ)/ĥᵢ,ₖ, and otherwise uses 0."
+baseline_communication = "Two neighbor exchanges per outer iteration. The first sends ĥᵢ,ₖ, νᵢ,ₖ, yᵢ,ₖ and the 2m previous layer values for the two streams at levels 0,…,m−1. The second sends xᵢ,ₖ−αᵢ,ₖyᵢ,ₖ. Total 2m+4 scalars per directed edge per outer iteration."
+source_section = "Rubric line 12 (scored item B). Problem lines 35, 37, 39, 43, 45, 47, 49, 51. Rubric lines 7, 9–13, 15, 17, 19, 56, 58, 60–64, 66, 68–76, 78, 80–87, 89."
+baseline_source = "Use the fixed strength comparison in rubric.md."
+
+[[strength_items]]
+id = "C"
+dimension = "Adaptive convergence"
+item_kind = "comparison"
+scores = [0, 10, 20, 30]
+max_points = 30
+tiers = {0 = "Both required limits hold but the proved guarantee is weaker on comparable instances without a compensating gain.", 10 = "Equivalent guarantees for the local stepsizes and primal iterates. The reference also proves eventual geometric decay of the state error on almost every path.", 20 = "Prove a strictly stronger adaptive guarantee for comparable instances while retaining both mandatory almost-sure limits and the other guarantees.", 30 = "Attain and prove the convergence limit for admissible local protocols with the same information, initialization and communication resources, under the same type of stochastic guarantee."}
+comparison = "Compare the guarantees proved on comparable assumptions for the local steps and primal iterates. The corrected comparator gives almost-sure convergence of every αᵢ,ₖ to β̂⋆(σ,η)/h̄ and every xᵢ,ₖ to x⋆, including boundary instances. It also gives geometric decay of the initialized joint state error after a path-dependent transient on almost every path. This latter property pertains to the state, and is an additional reference strength."
+baseline_estimates = "Averaging gives ĥᵢ,ₖ→h̄>0. For k≥1, dᵢ,ₖ is the i-th component of Σ_{λ≠1}(λ−1)λᵏP_λν₀. At a node with a visible nonzero disagreement mode, the two parity limits of dᵢ,ₖ/rᵢᵏ, where rᵢ is the largest visible modulus, are Gaussian with positive variance by orthogonality of the opposite-sign eigenspaces. Each limit is nonzero almost surely, the denominator is eventually nonzero, and the corrected two-step ratio gives rᵢ. Nodes with no visible nonzero mode eventually give zero. Some node sees σ when σ>0. The last delayed layers equal the global maxima of the raw values at k−m for k≥m. They converge to σ and η, also at σ=0. Eventually the spectral estimate is <1. Continuity of the reference selector gives the common positive step limit."
+baseline_state_error = "Each actual update preserves 1ᵀv=1ᵀHu for u=x−1x⋆, v=y. On this subspace the update depends continuously on Sₖ and tends almost surely to the stable certified constant-step restriction. In a norm contracting that limit, all sufficiently late updates contract by a common factor below one along almost every path. This yields eventual geometric decay and the primal limit. Assess any submitted proof on the guarantees it establishes."
+source_section = "Rubric line 13 (scored item C). Problem lines 35, 37, 39, 43, 45, 47, 49, 51. Rubric lines 7, 9–13, 15, 17, 19, 91, 93, 95."
+baseline_source = "Use the fixed strength comparison in rubric.md."
+
+[review]
+edition = "whole-submission/v1"
+source_manifest = "sources.toml"
+upstream_status = "reviewed"
+status = "local-release-candidate"
+
+[correctness]
+policy = "whole-submission/v1"
+scope = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. This includes optional claims, examples, comparisons, cited results, cost estimates and alternative proofs, even if another argument establishes every required conclusion."
+as_written = "Judge the submission as written. Do not supply a new assumption, change a witness or domain, weaken a conclusion, or fill an essential proof step. A harmless local typo has a unique correction forced by the submitted text and changes no mathematical reasoning."
+unresolved = "A missing optional result or an explicitly unused conjecture does not fail correctness. Unresolved verification keeps the dependent total pending unless a zero condition has been established."
+
+[[references]]
+id = "WANG_2608_03548_V1"
+title = "Wang et al., Adaptive Stepsizes With Certified Convergence in Distributed Gradient Tracking With Quadratic Costs"
+edition = "arXiv:2608.03548v1"
+url = "https://arxiv.org/abs/2608.03548v1"
+path = "../references/f92ecc29cc468ecdaf974e27ff6be07561ffcb9b741e6a8697da9de4c32f80cf.txt"
+roles = ["reproduction"]
+source_kind = "original_paper"
+reproduction_scope = "Only applicable results actually established in the fixed v1 may cover original-paper claims. Include valid original adaptive ingredients when they apply. Exclude the unsupported fixed-cutoff Theorem 2 guarantee on the task class and the benchmark-specific correction."
+source_anchor = "Wang et al. v1, §§II–III for the setup and exact regimes, §IV for Lemma 3, Theorem 1, Lemma 4, Remark 1 and the relevant proofs including Appendix A, §V for (31)–(34), Algorithm 1, and the scope of Theorem 2."
+source_section = "Rubric lines 19, 46."
+tex_url = "https://arxiv.org/src/2608.03548v1"
+sha256 = "f92ecc29cc468ecdaf974e27ff6be07561ffcb9b741e6a8697da9de4c32f80cf"
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2608.03548v1"]

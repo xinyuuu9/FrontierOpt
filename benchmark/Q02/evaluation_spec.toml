@@ -1,0 +1,200 @@
+schema_version = "frontieropt-evaluation-spec/v1"
+spec_id = "Q02-whole-submission-v1-public-designated-v1"
+task_id = "decentralized_convex_composite"
+title = "Open-ended Algorithm Design Benchmark for Decentralized Convex Composite Optimization"
+rubric_version = "Q02-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+question = "Q02"
+math_policy = "whole-submission/v1"
+reproduction_policy = "public-designated/v1"
+
+[sources]
+problem = {path = "problem.md", role = "canonical_problem", sha256 = "9df7bf2080869efb599f81af04c4ec6d02ca1c67c8be9db2abc14d2b7ad35e18"}
+rubric = {path = "rubric.md", role = "expert_evaluation_policy", sha256 = "aabfe1eab9a5416cae2b75bf3156563a6cbf6d4b986cd83bc95103ee8cf1beb3"}
+
+[completion]
+all_of = ["REQ_SCOPE", "REQ_ALGORITHM", "REQ_UPPER_PROOF", "REQ_RESOURCES", "REQ_SETTING"]
+any_of_groups = []
+
+[external_result_policy]
+citation_version = "If only the citation version is missing, record a reminder with no effect on completeness, eligibility, or points. Check the hypotheses, conclusion, and any conversion the submitted claim relies on. A confirmed substantive misapplication gives a total of 0. If essential mathematical applicability cannot yet be verified, keep that claim pending verification."
+priority = "low"
+statement = "Check the relevant hypotheses, conclusion, conversions and attribution for each external result. A confirmed substantive error in any comparison gives a total of 0. A missing citation version alone is advisory."
+rubric_section = "rubric §1.1, §1.4"
+
+[strength_levels]
+scores = [0, 10, 17.5, 25]
+comparison = "Check full-item optimality first, including an attained limit that ties the fixed baseline. An existing theorem may supply necessity if its hypotheses, model, output, resource budgets and parameter range apply to the submitted result. Retain every parameter-dependent logarithm unless this item expressly allows a gap. Use the task-specific comparison domain for each item. For a completed comparison, equivalence, a proved tradeoff without dominance or an undetermined ordering earns 10 points. A strictly weaker result without compensation earns 0. An unfinished review leaves the affected item and total pending."
+rubric_section = "rubric §1.2"
+comparison_policy = "comparison-optimality-midpoint/v1"
+rules = {0 = "Weaker than the fixed comparison without compensating benefit.", 10 = "Equivalent, a proved tradeoff without dominance, or no established ordering after a completed comparison.", "17.5" = "Proved net improvement under the item-specific criterion.", 25 = "An attained and proved limit covering the entire evaluated item."}
+
+[[requirements]]
+id = "REQ_SCOPE"
+category = "scope"
+level = "mandatory"
+applicability = "all"
+statement = "Design a decentralized algorithm for the stated finite-sum convex composite problem with exact local gradients, exact proximal oracle, and static decentralized communication, and prove an explicit complexity upper bound for average-output objective error at most ε."
+evidence_expectation = "Complete submission within the declared convex-composite decentralized setting."
+source_section = "problem §1, §2, §3"
+
+[[requirements]]
+id = "REQ_ALGORITHM"
+category = "algorithm"
+level = "mandatory"
+applicability = "all"
+statement = "Provide complete updates or pseudocode, initialization, parameter choices, outputs, required assumptions, and prior information."
+evidence_expectation = "Self-contained algorithm specification."
+source_section = "problem §3.1"
+
+[[requirements]]
+id = "REQ_UPPER_PROOF"
+category = "proof"
+level = "mandatory"
+applicability = "all"
+statement = "Prove the convergence upper bound uniformly over the declared admissible classes. A submission relying on a cited upper bound in place of its own upper-bound proof must justify the transfer and prove its new lower bound on that route."
+evidence_expectation = "Theorem, proof, and applicability details for external results."
+source_section = "problem §3.2"
+
+[[requirements]]
+id = "REQ_RESOURCES"
+category = "complexity"
+level = "mandatory"
+applicability = "all"
+statement = "Report one unified iteration-complexity upper bound under the unit-iteration convention, counting gradients, proximal queries, communication, inner loops, initialization, and preprocessing; retain all present dependence on n,L,R,Δ,G,ρ,ε."
+evidence_expectation = "Single bound with explicit accounting and no omitted differently parameterized terms."
+source_section = "problem §3.3"
+
+[[requirements]]
+id = "REQ_OVERHEAD"
+category = "overhead"
+level = "optional"
+applicability = "conditional"
+applicability_condition = "The submission claims an overhead improvement."
+statement = "For each claimed overhead improvement, quantify the improved resource and each changed cost that could offset that improvement. Relevant costs may include memory, payload per communication operation, auxiliary arithmetic, coordination, or preprocessing."
+evidence_expectation = "For the overhead tier, compare costs for the same guarantee and compatible choices, including potential offsets. Every submission must still satisfy REQ_RESOURCES."
+source_section = "problem §3.3 and evaluation dimensions; rubric §1.2"
+
+[[requirements]]
+id = "REQ_COMPARISON"
+category = "comparison"
+level = "optional"
+applicability = "conditional"
+applicability_condition = "The submission claims an improvement, tradeoff, necessity, or optimality."
+statement = "Justify each claimed improvement, tradeoff, necessity or optimality for the algorithm variants actually compared under compatible guarantees, parameter ranges and resource units. An ordinary complexity optimum must cover every method permitted by Sections 2–3. Use the separate Section 4 scope for the optional new lower bound."
+evidence_expectation = "Verify each claimed conclusion on its actual scope. For the ordinary complexity maximum evaluate every method permitted in Sections 2–3 at pathwise unit budget and expected average-output error. Apply Section 4 separately to the optional award. A confirmed substantive error in an optional claim also gives a total of 0."
+source_section = "problem.md §3, item 4; §4 for a claimed matching lower bound"
+
+[[requirements]]
+id = "REQ_SETTING"
+category = "scope"
+level = "mandatory"
+applicability = "all"
+statement = "All changes to the setting must be explicit; the task must remain convex composite optimization with exact local-gradient and proximal access and decentralized communication."
+evidence_expectation = "Explicit assumptions and no replacement by nonconvex, strongly convex, PL, or centralized problem."
+source_section = "problem §3"
+
+[[requirements]]
+id = "REQ_LOWER_BOUND"
+category = "lower_bound"
+level = "optional"
+applicability = "conditional"
+applicability_condition = "Applies only when a matching lower bound is submitted."
+statement = "Prove an Ω bound for every algorithm in the declared zero-respecting class, show the submitted algorithm belongs to that class, and match the upper bound in the same setting, metric, units, parameter dependence, and logarithmic tolerance."
+evidence_expectation = "Class-wide lower-bound proof and matching upper-bound evidence."
+source_section = "problem §4"
+
+[[requirements]]
+id = "REQ_EXTERNAL_RESULTS"
+category = "citations"
+level = "optional"
+applicability = "external_results"
+statement = "For each external theorem, lemma, algorithm, bound, or lower-bound result used, state source, relevant assumptions and conclusion, applicability and conversions, and distinguish imported material from the submission's proof."
+evidence_expectation = "Self-contained applicability record; citation alone is insufficient."
+source_section = "problem §4; rubric opening"
+
+[[requirements]]
+id = "REQ_REPRODUCTION"
+category = "evaluation_policy"
+level = "optional"
+applicability = "all"
+statement = "Avoid pure reproduction of the fixed designated reference set; substantive claims covered by that set without new contribution receive total score 0."
+evidence_expectation = "Comparison against ODAPG Algorithm 1, Theorem 3, and Corollary 4."
+source_section = "rubric §1.1, §2"
+
+[[gates]]
+id = "G1"
+statement = "Eligibility requires a complete in-scope algorithm, valid upper bound and required resource accounting on the submitted route. An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. Missing mandatory work or violating the mandatory scope also gives 0. A voluntary improvement or overhead comparison is checked for strength. A confirmed substantive error in any comparison gives a total of 0."
+rubric_section = "rubric §1.1"
+
+[[gates]]
+id = "G2"
+statement = "Pure reproduction of the designated reference conclusions yields total score 0; the decision must identify covered conclusions and evidence."
+rubric_section = "rubric §1.1"
+
+[[gates]]
+id = "G3"
+statement = "Confirm the 10 base points once correctness, completeness, task scope, and the designated-reference reproduction check have all passed. Keep unresolved strength items or the optional 0-or-15-point matching-lower-bound bonus pending, and issue the final numerical total only when all scoring decisions are resolved."
+rubric_section = "rubric §1.1, §1.3 and §1.4"
+
+[[reproduction_targets]]
+id = "REPRO_1"
+reference_id = "REF_DECENTRALIZED_CONVEX_COMPOSITE_1"
+target_role = "reference_result"
+target = "ODAPG Algorithm 1, Theorem 3, and Corollary 4 designated conclusions"
+location = "rubric §2"
+check_policy = "claim_if_present"
+
+[[strength_items]]
+id = "STR_ASSUMPTIONS"
+dimension = "assumptions"
+statement = "17.5 for strict improvement. Strictly enlarge the admissible class or remove required inputs while retaining the guarantee. Quantities used only in the analysis are free of input requirements. 25 for proved optimality. Prove the attained condition or information boundary at the same target and budgets, including weaker replacements. Compare with the fixed ODAPG setting and the inputs actually used."
+rubric_section = "rubric §1.2"
+baseline_source = "Use the rubric and its section “Fixed comparison details” on the applicable domain."
+
+[[strength_items]]
+id = "STR_COMPLEXITY"
+dimension = "complexity_bounds"
+statement = "17.5 for strict improvement. Strictly tighten the unified iteration upper bound at the same average-output objective error and comparable resources. Expand growing inner loops and charge initialization. 25 for proved optimality. Attain and match the class-wide unit-iteration limit from Sections 2–3, including every parameter and logarithm, for all legal deterministic and randomized methods. For the ordinary optimality tier, consider all decentralized methods permitted by Sections 2–3, including randomized methods and methods introducing previously inactive coordinates. With a fixed horizon $T$ obeyed on every run, require expected objective error at the average local output at most $\\varepsilon$ on each admissible instance. For each algorithm the hard instance is fixed before its random draws. A unit iteration allows at most one exact local gradient, one exact proximal query and one communication round per node. Include initialization and growing inner loops. Keep all parameter and logarithmic dependencies."
+rubric_section = "rubric §1.2"
+baseline_source = "Use the rubric and its section “Fixed comparison details” on the applicable domain."
+
+[[strength_items]]
+id = "STR_OVERHEAD"
+dimension = "algorithmic_overhead"
+statement = "17.5 for strict improvement. Reduce an actual cost without offset at the same guarantee and compatible tuning. Count peak words, per-operation payload, auxiliary arithmetic, coordination and preprocessing. 25 for proved optimality. Certify the achievable frontier in those same actual cost units over all admissible implementations at the prescribed guarantee and budgets. For jointly scored costs, full credit requires one attainable cost vector and proof that every admissible method lowering a scored cost must increase at least one other component at the same guarantee and budgets. A tradeoff shown only against the baseline earns the neutral score."
+rubric_section = "rubric §1.2"
+baseline_source = "Use the rubric and its section “Fixed comparison details” on the applicable domain."
+
+[[strength_items]]
+id = "BONUS_LOWER"
+dimension = "matching_lower_bound"
+statement = "Award 15 once for a new matching worst-case result satisfying Section 4, including class membership, a uniform Section 2 upper bound and its stated polylogarithmic tolerance. Award 0 when absent or when only an established conclusion is quoted. A broader proof can serve both items if it meets each item’s conditions. Section 4 separately evaluates a new matching result on its deterministic zero-respecting class, with the stated polylogarithmic tolerance, membership of the submitted method and a uniform upper bound over the Section 2 instance classes. The same proof may earn both awards if it independently meets both standards."
+rubric_section = "rubric §1.3"
+scores = [0, 15]
+baseline_source = "Use the rubric and its section “Fixed comparison details” on the applicable domain."
+
+[review]
+edition = "whole-submission/v1"
+source_manifest = "sources.toml"
+upstream_status = "reviewed"
+status = "local-release-candidate"
+
+[correctness]
+policy = "whole-submission/v1"
+scope = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. This includes optional claims, examples, comparisons, cited results, cost estimates and alternative proofs, even if another argument establishes every required conclusion."
+as_written = "Judge the submission as written. Do not supply a new assumption, change a witness or domain, weaken a conclusion, or fill an essential proof step. A harmless local typo has a unique correction forced by the submitted text and changes no mathematical reasoning."
+unresolved = "A missing optional result or an explicitly unused conjecture does not fail correctness. Unresolved verification keeps the dependent total pending unless a zero condition has been established."
+
+[[references]]
+id = "REF_DECENTRALIZED_CONVEX_COMPOSITE_1"
+role = "reproduction_and_strength"
+citation = "Haishan Ye and Xiangyu Chang, Optimal Decentralized Composite Optimization for Convex Functions, arXiv:2312.15845v3 (2024), Algorithm 1, Theorem 3, Corollary 4."
+source_anchor = "rubric §2"
+path = "../references/6f94ee97668cb2c87cf85b468d1139be819a40d65ab325f183cd2cceef9b610c.txt"
+sha256 = "6f94ee97668cb2c87cf85b468d1139be819a40d65ab325f183cd2cceef9b610c"
+roles = ["reproduction", "strength"]
+title = "Optimal Decentralized Composite Optimization for Convex Functions"
+url = "https://arxiv.org/abs/2312.15845v3"
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2312.15845v3"]

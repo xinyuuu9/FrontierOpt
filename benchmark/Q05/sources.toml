@@ -1,0 +1,56 @@
+task_id = "static_decentralized_strongly_convex"
+spec_id = "Q05-whole-submission-v1-public-designated-v1"
+title = "Decentralized Optimization over a Fixed Undirected Network"
+question = "Q05"
+rubric_version = "Q05-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "851935a5d2328f4db44a45af5ab6737dddd946d8b315582dbb7643a3d5f2d360"
+rubric_path = "rubric.md"
+rubric_sha256 = "a4250d90fcc76657d77d176a461037171a280b56f1790a002737cd029c8ba387"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "c1f782014f2e312a891d97cbc99bc19c44f6532a2cc912f632e0c8ad283d5dcc"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "b5e7e61a34dd2b1efe9c80f31fd24165057a9a6bf978aedc77b5d9e89f070b5a"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "REF_AUGDGM"
+title = "AugDGM, arXiv:2607.23601v1"
+path = "../references/952514ed6b9fe599c7ba638eb86cb10e9fb7529d30734642f48e749ed3d3e464.txt"
+sha256 = "952514ed6b9fe599c7ba638eb86cb10e9fb7529d30734642f48e749ed3d3e464"
+roles = ["reproduction", "strength"]
+url = "https://arxiv.org/abs/2607.23601v1"
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2607.23601v1"]
+
+[[references]]
+id = "REF_OPAPC"
+title = "OPAPC, NeurIPS 2020 proceedings and supplement"
+path = "../references/302939f70ea2873cfb85bc06f49fb19e959c6ecb0fd062cc0b83d86e375f4aa2.txt"
+sha256 = "302939f70ea2873cfb85bc06f49fb19e959c6ecb0fd062cc0b83d86e375f4aa2"
+roles = ["reproduction", "strength"]
+url = "https://papers.neurips.cc/paper_files/paper/2020/hash/d530d454337fb09964237fecb4bea6ce-Abstract.html"
+public_at_freeze = true
+public_sources = ["https://papers.neurips.cc/paper_files/paper/2020/hash/d530d454337fb09964237fecb4bea6ce-Abstract.html"]
+
+[[references]]
+id = "REF_OGT"
+title = "Optimal Gradient Tracking, arXiv:2110.05282v4"
+path = "../references/91c40060b696557c150a7e9142a0978d0d406e092b586ee27c92cd1f1aeb33df.txt"
+sha256 = "91c40060b696557c150a7e9142a0978d0d406e092b586ee27c92cd1f1aeb33df"
+roles = ["reproduction", "strength"]
+url = "https://arxiv.org/abs/2110.05282v4"
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2110.05282v4"]
+
+[[references]]
+id = "REF_SCAMAN"
+title = "Scaman et al., ICML 2017"
+path = "../references/3d64e86f1597efeca9f06bbe22a1aedc8f81eac96d0e9cec0e80f83577931166.txt"
+sha256 = "3d64e86f1597efeca9f06bbe22a1aedc8f81eac96d0e9cec0e80f83577931166"
+roles = ["reproduction", "strength"]
+url = "https://proceedings.mlr.press/v70/scaman17a.html"
+public_at_freeze = true
+public_sources = ["https://proceedings.mlr.press/v70/scaman17a.html"]

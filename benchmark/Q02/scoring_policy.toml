@@ -1,0 +1,21 @@
+schema_version = "frontieropt-scoring-policy/v1"
+task_id = "decentralized_convex_composite"
+rubric_sha256 = "aabfe1eab9a5416cae2b75bf3156563a6cbf6d4b986cd83bc95103ee8cf1beb3"
+base_points = 10
+max_points = 100
+item_ids = ["STR_ASSUMPTIONS", "STR_COMPLEXITY", "STR_OVERHEAD", "BONUS_LOWER"]
+reproduction_gate_id = "G2"
+source = "rubric.md"
+source_anchor = "Score table and task-specific eligibility rules in rubric.md"
+comparison_policy = "comparison-optimality-midpoint/v1"
+comparison_item_ids = ["STR_ASSUMPTIONS", "STR_COMPLEXITY", "STR_OVERHEAD"]
+independent_award_ids = ["BONUS_LOWER"]
+confirm_base_after_eligibility = true
+math_policy = "whole-submission/v1"
+question = "Q02"
+reproduction_policy = "public-designated/v1"
+
+[neutral_points]
+STR_ASSUMPTIONS = 10
+STR_COMPLEXITY = 10
+STR_OVERHEAD = 10

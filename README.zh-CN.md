@@ -1,6 +1,6 @@
 # FrontierOpt
 
-FrontierOpt 收录 **63 道优化理论研究题**，采用官网编号 Q01–Q63，每题 100 分。全部题面均附面向答题者的公开评分信息。**45 道题**的评测仅依赖公开论文，同时提供逐题评委细则与评测配置。其余 18 道题只发布题面。可在[逐题目录](benchmark/README.md#problems)查看开放范围。
+FrontierOpt 收录 **63 道优化理论研究题**，采用官网编号 Q01–Q63，每题 100 分。全部题面均附面向答题者的公开评分信息。**52 道取材于论文的题目**均提供评委细则、评测规格、评分策略和参考文献清单。其余 11 道来自内部研究项目，仅公开题面及其中的评分信息。可在[逐题目录](benchmark/README.md#problems)查看开放范围。
 
 [题库目录](benchmark/README.md) · [评测规格索引](benchmark/current.toml) · [评测器说明](evaluator/README.zh-CN.md) · [旧题号对照表](task-ids.csv) · [历史榜单](results/README.md)
 
@@ -35,8 +35,8 @@ frontieropt-eval validate-result runs/demo/evaluation_result.toml
 
 答题端只接收对应的 `problem.md`。请将评委材料与答题环境隔离。评委细则包含基线与推导，直接提供给答题模型会影响比较。
 
-公开的 45 份评测规格共有 73 条来源登记，按 SHA-256 去重后得到 49 份评测文本。仓库不分发第三方论文、内部稿件、答卷或评审记录。[下载脚本](scripts/references/README.md)优先使用与登记版本一致的 TeX，核对下载文件和还原文本的哈希。论文预印本只供对照，不能自动替换出版版。
+公开的 52 份评测规格共有 86 条来源登记，按 SHA-256 去重后得到 59 份评测文本。仓库不分发第三方论文、内部稿件、答卷或评审记录。[下载脚本](scripts/references/README.md)优先使用与登记版本一致的 TeX，核对下载文件和还原文本的哈希。论文预印本只供对照，不能自动替换出版版。
 
-本次从公开下载文件还原了 48 份文本，可完整装载 44 道题。Q27 的评测规则已公开，[公开论文副本](https://www.tau.ac.il/~becka/FISTA.pdf)与登记文件的哈希不同，运行时须另备有权使用的匹配文件。按[题库说明](benchmark/README.md#prepare-a-private-task-pack)生成独立评测包。材料不全时默认停止，显式选择 `--available-only` 才会列出并跳过缺项题目。向模型评委发送材料前须确认有权发送并知悉费用。
+发布测试中，从公开下载文件还原了 57 份文本，可完整装载 **50 道题**。运行全部 52 题还需为 [Q20 和 Q27](scripts/references/README.md#q20-and-q27) 各提供一份有权使用的指定期刊 PDF 或匹配文本。按[题库说明](benchmark/README.md#prepare-a-private-task-pack)生成独立评测包。材料不全时默认停止，显式选择 `--available-only` 才会列出并跳过缺项题目。向模型评委发送材料前须确认有权发送并知悉费用。
 
 原创题面和公开评分标准沿用 [CC BY-NC 4.0](LICENSE)。评测器与脚本采用[非商业源码许可草案](evaluator/LICENSE)。详见[适用范围](LICENSING.md)。

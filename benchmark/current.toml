@@ -4,12 +4,28 @@ maximum_score = 100
 reproduction_policy = "public-designated/v1"
 
 [[tasks]]
+question = "Q02"
+task_id = "decentralized_convex_composite"
+path = "Q02/evaluation_spec.toml"
+sha256 = "0756f8763e09908a9ee5619f3d7821ca4965681c5695deb2217c3faaa02a9853"
+source_manifest = "Q02/sources.toml"
+source_manifest_sha256 = "df2fdc33d6f8879ef2914c783d85c3d5ecaf4e559869074b0a1be67ae96a85a1"
+
+[[tasks]]
 question = "Q04"
 task_id = "fixed_penalty_augmented_lagrangian"
 path = "Q04/evaluation_spec.toml"
 sha256 = "30d47b4afc849c33f7a60a54fecfafd666bf86101c67a8d0dc3a90dfd374d4a8"
 source_manifest = "Q04/sources.toml"
 source_manifest_sha256 = "6f3ca9688a11404e5d8ea7087e47f46358bbf009244aac519cef4c9c3374dc4d"
+
+[[tasks]]
+question = "Q05"
+task_id = "static_decentralized_strongly_convex"
+path = "Q05/evaluation_spec.toml"
+sha256 = "c1f782014f2e312a891d97cbc99bc19c44f6532a2cc912f632e0c8ad283d5dcc"
+source_manifest = "Q05/sources.toml"
+source_manifest_sha256 = "2b2e256949bafca133688dd12a18c1f0c4921a66badf7d0a4c8a86a5bb3236ad"
 
 [[tasks]]
 question = "Q06"
@@ -42,6 +58,14 @@ path = "Q09/evaluation_spec.toml"
 sha256 = "64d24bcd260bc20958dda48a71b427378d49cba98a1de67527cbe879721e98be"
 source_manifest = "Q09/sources.toml"
 source_manifest_sha256 = "ae2bc871bc8599ba39516f4edcb130608144f3481b76dc943a21d1267fc65e4a"
+
+[[tasks]]
+question = "Q11"
+task_id = "decentralized_bilevel_momentum"
+path = "Q11/evaluation_spec.toml"
+sha256 = "02b8c3ba5600f59912d7885dfcb1b9427154bdb9e4d5451d02e9bc5b60cc3370"
+source_manifest = "Q11/sources.toml"
+source_manifest_sha256 = "2b49200c1f39ff8b727e5f22627920fc138457710489e50f357a479d2c670e4e"
 
 [[tasks]]
 question = "Q12"
@@ -84,12 +108,36 @@ source_manifest = "Q16/sources.toml"
 source_manifest_sha256 = "7f0b533cfce1f125783859c4ca21affb79d50eb796bcaab37c3b48f8d8b76520"
 
 [[tasks]]
+question = "Q17"
+task_id = "federated_local_updates_partial_participation"
+path = "Q17/evaluation_spec.toml"
+sha256 = "fbb768a15a4ac9d7a0acd334f9be833565206c706dae80e2d042b946f62ed52b"
+source_manifest = "Q17/sources.toml"
+source_manifest_sha256 = "78c071542a11f5312818341ca099687df8eb1ceb370e882b3bfdbe14c0ed66aa"
+
+[[tasks]]
+question = "Q18"
+task_id = "matrix_nuclear_norm_stationarity"
+path = "Q18/evaluation_spec.toml"
+sha256 = "f6683e7764c414059c713b6483d4ecd8f48b1d94b88e94f78d3fceda989666ae"
+source_manifest = "Q18/sources.toml"
+source_manifest_sha256 = "b17001a621b3c46286dfd67c265089439b653f2b45a542512b09fab39635c1c3"
+
+[[tasks]]
 question = "Q19"
 task_id = "randomized_low_rank_subspace_optimization"
 path = "Q19/evaluation_spec.toml"
 sha256 = "09842237ae37d6755d82552e75b480e6ac522ce26ea5bef9986f7004db7259d4"
 source_manifest = "Q19/sources.toml"
 source_manifest_sha256 = "444ed37fc337cef58b2541c972972e3f088b0122c6c0914c12753a11a724c158"
+
+[[tasks]]
+question = "Q20"
+task_id = "inexact_first_order_oracle_complexity"
+path = "Q20/evaluation_spec.toml"
+sha256 = "a0b5940a6288edb560a0891237de4d85b7cc7f19fbf951ba8cec42d9ec16d5b3"
+source_manifest = "Q20/sources.toml"
+source_manifest_sha256 = "f042d0edaa8641d4bdde4d788cb1938bb1a5cce181b4d974b59ae4da6609a949"
 
 [[tasks]]
 question = "Q21"
@@ -266,6 +314,14 @@ path = "Q42/evaluation_spec.toml"
 sha256 = "0f1920ad864217787af3cf3dc6eac6a7d89d701e26a98f6cda7a6422a8a605c8"
 source_manifest = "Q42/sources.toml"
 source_manifest_sha256 = "d2fa91d6b61231b5dfeba95b6501f8d33be4a3086ab2319310462f218831e1a8"
+
+[[tasks]]
+question = "Q43"
+task_id = "local_quadratic_adaptive_stepsizes"
+path = "Q43/evaluation_spec.toml"
+sha256 = "023418147bfedebf0933ff4924bbd938def328291290c213425080843efd06b6"
+source_manifest = "Q43/sources.toml"
+source_manifest_sha256 = "efc94aab94767efaff85213b720a6e0b3910f21412e0eb91cfbb9b9563c0c7a9"
 
 [[tasks]]
 question = "Q44"

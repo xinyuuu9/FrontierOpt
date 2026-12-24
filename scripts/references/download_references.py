@@ -16,6 +16,7 @@ from rebuild import reconstruct
 ROOT = Path(__file__).resolve().parent
 HOSTS = {
     "arxiv.org",
+    "optimization-online.org",
     "proceedings.mlr.press",
     "papers.neurips.cc",
     "www.tau.ac.il",
@@ -173,16 +174,26 @@ def run(args):
         data = None
         why = ""
         try:
-            if args.supplied and valid(args.supplied / (h + ".txt"), a):
-                data = (args.supplied / (h + ".txt")).read_bytes()
-                why = "supplied"
-            elif a.get("reading_copy_only"):
-                # A publisher copy held by the user may match the original registration.
+            supplied = args.supplied / (h + ".txt") if args.supplied else None
+            if supplied and (supplied.exists() or supplied.is_symlink()):
+                if valid(supplied, a):
+                    data = supplied.read_bytes()
+                    why = "supplied"
+                else:
+                    why = "invalid supplied text"
+            elif a.get("supplied_only") or a.get("reading_copy_only"):
+                # Do not replace the frozen journal edition with a different version.
                 key = a["registered_pdf_sha256"]
+                if not re.fullmatch("[a-f0-9]{64}", key):
+                    raise ValueError("Invalid PDF hash")
                 authorized = args.supplied / (key + ".pdf") if args.supplied else None
                 if authorized and valid(authorized, {"sha256": key}):
                     data = reconstruct(a, [authorized])
                     why = "supplied PDF"
+                elif authorized and (authorized.exists() or authorized.is_symlink()):
+                    why = "invalid supplied PDF"
+                elif a.get("supplied_only"):
+                    why = "supply the exact registered text or PDF"
                 else:
                     why = "reading copy only, supply the exact registered text or PDF"
             elif args.mode == "tex" and keys and keys != a.get("tex"):
@@ -226,7 +237,7 @@ def run(args):
             return 2
     unexpected = any(
         not r["verified"]
-        and r["reason"] != "non-TeX edition"
+        and r["reason"] not in ("non-TeX edition", "supply the exact registered text or PDF")
         and not r["reason"].startswith("reading copy only")
         for r in report
     )
@@ -260,7 +271,7 @@ if __name__ == "__main__":
     p.add_argument(
         "--supplied",
         type=Path,
-        help="Authorized local copies named <sha256>.txt or the registered Q27 PDF named <sha256>.pdf",
+        help="Authorized local copies named <sha256>.txt or registered Q20 and Q27 PDFs named <sha256>.pdf",
     )
     p.add_argument(
         "--require-complete",

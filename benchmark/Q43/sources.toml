@@ -1,0 +1,32 @@
+task_id = "local_quadratic_adaptive_stepsizes"
+spec_id = "Q43-whole-submission-v1-public-designated-v1"
+title = "Local Quadratic Optimization with Adaptive Stepsizes"
+question = "Q43"
+rubric_version = "Q43-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "42555e238b7727608b478b952dc3a7f00a7ff27eb7170a2a274a26b2cae95839"
+rubric_path = "rubric.md"
+rubric_sha256 = "d00de0f2c2b098b07c4384c30651950ed8b8824836894e29ede8ef9d6c254ed2"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "023418147bfedebf0933ff4924bbd938def328291290c213425080843efd06b6"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "9c59e48942d445356d22dc7c8decb88aa1c95c4ffce8f3165dca3a0cbfa5aeef"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "WANG_2608_03548_V1"
+title = "Wang et al., Adaptive Stepsizes With Certified Convergence in Distributed Gradient Tracking With Quadratic Costs"
+edition = "arXiv:2608.03548v1"
+url = "https://arxiv.org/abs/2608.03548v1"
+path = "../references/f92ecc29cc468ecdaf974e27ff6be07561ffcb9b741e6a8697da9de4c32f80cf.txt"
+roles = ["reproduction"]
+source_kind = "original_paper"
+reproduction_scope = "Only applicable results actually established in the fixed v1 may cover original-paper claims. Include valid original adaptive ingredients when they apply. Exclude the unsupported fixed-cutoff Theorem 2 guarantee on the task class and the benchmark-specific correction."
+source_anchor = "Wang et al. v1, §§II–III for the setup and exact regimes, §IV for Lemma 3, Theorem 1, Lemma 4, Remark 1 and the relevant proofs including Appendix A, §V for (31)–(34), Algorithm 1, and the scope of Theorem 2."
+source_section = "Rubric lines 19, 46."
+tex_url = "https://arxiv.org/src/2608.03548v1"
+sha256 = "f92ecc29cc468ecdaf974e27ff6be07561ffcb9b741e6a8697da9de4c32f80cf"
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2608.03548v1"]

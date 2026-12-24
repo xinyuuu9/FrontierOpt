@@ -1,7 +1,13 @@
 {
   "policy": "whole-submission/v1",
-  "bank_index_sha256": "0161c6ab0dcd6827fefdce6c9fb56287b02f75c48f8365df3ead94673a0f4c42",
+  "bank_index_sha256": "9ff2e45751f2bad5b7239267685eccd04ab3dc41e6c25b6d2d297cee5f72ceed",
   "sources": {
+    "ext41": {
+      "url": "https://optimization-online.org/wp-content/uploads/2014/03/4279.pdf",
+      "sha256": "3dfd5f5b498ac781610c68ab4f2d9c4ef426d15a8aab7cbfe1fa981190074f4d",
+      "kind": "pdf",
+      "size": 952075
+    },
     "ext52": {
       "url": "https://proceedings.mlr.press/v238/dagreou24a/dagreou24a.pdf",
       "sha256": "a03cf3b3977ff9489554554287f6c7e125f1a9fe1e7797341f5e8819b7ebcace",
@@ -74,6 +80,12 @@
       "kind": "tex",
       "size": 119924
     },
+    "src-1411.2876v2": {
+      "url": "https://arxiv.org/src/1411.2876v2",
+      "sha256": "52ebfc766a0897da27d6a7512958ab4907406401d9aad698b603c7d7841bf337",
+      "kind": "gztex",
+      "size": 16447
+    },
     "src-1610.05708v3": {
       "url": "https://arxiv.org/src/1610.05708v3",
       "sha256": "b45888dac13a26974faba9b500aab47c07379545759b0b7a4a9a821b90d0cc4c",
@@ -85,6 +97,12 @@
       "sha256": "d23e805a67c13598b1354e0a0ca1ede6dd994dadb51e2321bfe1ac934e84cd0d",
       "kind": "tex",
       "size": 114412
+    },
+    "src-1712.06036v2": {
+      "url": "https://arxiv.org/src/1712.06036v2",
+      "sha256": "0b172c66b120d5625cc8df39121526957c89ad638689f7e187b4cac6a970fe79",
+      "kind": "tex",
+      "size": 1145178
     },
     "src-1906.07225v2": {
       "url": "https://arxiv.org/src/1906.07225v2",
@@ -152,6 +170,12 @@
       "kind": "tex",
       "size": 223117
     },
+    "src-2312.15845v3": {
+      "url": "https://arxiv.org/src/2312.15845v3",
+      "sha256": "df26d6d811b449b0c105aba53c523a81fb832a6692b7e943603f308e6e3601c3",
+      "kind": "tex",
+      "size": 171369
+    },
     "src-2401.03155v4": {
       "url": "https://arxiv.org/src/2401.03155v4",
       "sha256": "688b07626ea01c6e74fdd46243f7419826aee699b9d9c00f3e84e5f493bbda24",
@@ -182,6 +206,12 @@
       "kind": "tex",
       "size": 533222
     },
+    "src-2411.14166v3": {
+      "url": "https://arxiv.org/src/2411.14166v3",
+      "sha256": "778599852cce087845ed69e2d6fa8e145923ae8756cf7f746d033b400e97741b",
+      "kind": "tex",
+      "size": 1908039
+    },
     "src-2412.14291v2": {
       "url": "https://arxiv.org/src/2412.14291v2",
       "sha256": "dac9857bd886c38494f7c40caf65092adc5da85e047388c4a52e0781aa926171",
@@ -193,6 +223,12 @@
       "sha256": "764d6e94e100b4cbc8c094aec7e5fa3df6eb950ff0947863cc4ba1b55f26e439",
       "kind": "tex",
       "size": 2227461
+    },
+    "src-2505.23737v3": {
+      "url": "https://arxiv.org/src/2505.23737v3",
+      "sha256": "fee3cafdcc6dcc28249b6508e2e035379f83651a541289c08e50a7a7bf8ea097",
+      "kind": "tex",
+      "size": 2947480
     },
     "src-2510.01377v2": {
       "url": "https://arxiv.org/src/2510.01377v2",
@@ -247,6 +283,12 @@
       "sha256": "dff69fef50322b70ebfb93b919ec9388b51b3c1cbe76d4803dc75ef5f6a08857",
       "kind": "tex",
       "size": 44586
+    },
+    "src-2608.03548v1": {
+      "url": "https://arxiv.org/src/2608.03548v1",
+      "sha256": "f4c95d3a2d70ce8fb5335738642d51242cf17aad5717a52d7c77030537992db6",
+      "kind": "tex",
+      "size": 417386
     },
     "src-2608.12704v4": {
       "url": "https://arxiv.org/src/2608.12704v4",
@@ -317,6 +359,27 @@
   },
   "references": [
     {
+      "number": 2,
+      "sha256": "6f94ee97668cb2c87cf85b468d1139be819a40d65ab325f183cd2cceef9b610c",
+      "title": "Optimal Decentralized Composite Optimization for Convex Functions",
+      "questions": [
+        "Q02"
+      ],
+      "roles": [
+        "reproduction",
+        "strength"
+      ],
+      "record_url": "https://arxiv.org/abs/2312.15845v3",
+      "basis": "external",
+      "tex": [
+        "src-2312.15845v3"
+      ],
+      "inputs": [
+        "src-2312.15845v3"
+      ],
+      "member": "odapg.tex"
+    },
+    {
       "number": 5,
       "sha256": "de8e3c7e743f5bbf26a73da1f345e25968b310b78030fff2235f225c3a6dfae4",
       "title": "A Fixed-Penalty Linearized Augmented Lagrangian Method with Classical Multiplier Updates",
@@ -340,10 +403,31 @@
       "member": "main.tex"
     },
     {
+      "number": 6,
+      "sha256": "952514ed6b9fe599c7ba638eb86cb10e9fb7529d30734642f48e749ed3d3e464",
+      "title": "AugDGM, arXiv:2607.23601v1",
+      "questions": [
+        "Q05"
+      ],
+      "roles": [
+        "reproduction",
+        "strength"
+      ],
+      "record_url": "https://arxiv.org/abs/2607.23601v1",
+      "basis": "external",
+      "tex": [
+        "src-2607.23601v1"
+      ],
+      "inputs": [
+        "src-2607.23601v1"
+      ]
+    },
+    {
       "number": 7,
       "sha256": "302939f70ea2873cfb85bc06f49fb19e959c6ecb0fd062cc0b83d86e375f4aa2",
       "title": "Kovalev et al., Optimal and Practical Algorithms for Smooth and Strongly Convex Decentralized Optimization, NeurIPS 2020",
       "questions": [
+        "Q05",
         "Q12",
         "Q46"
       ],
@@ -364,15 +448,37 @@
       ]
     },
     {
+      "number": 8,
+      "sha256": "91c40060b696557c150a7e9142a0978d0d406e092b586ee27c92cd1f1aeb33df",
+      "title": "Optimal Gradient Tracking, arXiv:2110.05282v4",
+      "questions": [
+        "Q05"
+      ],
+      "roles": [
+        "reproduction",
+        "strength"
+      ],
+      "record_url": "https://arxiv.org/abs/2110.05282v4",
+      "basis": "external",
+      "tex": [
+        "src-2110.05282v4"
+      ],
+      "inputs": [
+        "src-2110.05282v4"
+      ]
+    },
+    {
       "number": 9,
       "sha256": "3d64e86f1597efeca9f06bbe22a1aedc8f81eac96d0e9cec0e80f83577931166",
       "title": "Scaman et al., Optimal Algorithms for Smooth and Strongly Convex Distributed Optimization in Networks, ICML 2017, PMLR 70:3027–3036",
       "questions": [
+        "Q05",
         "Q12",
         "Q46"
       ],
       "roles": [
-        "reproduction"
+        "reproduction",
+        "strength"
       ],
       "record_url": "https://proceedings.mlr.press/v70/scaman17a.html",
       "basis": "external",
@@ -631,6 +737,26 @@
       "member": "main_tmlr.tex"
     },
     {
+      "number": 22,
+      "sha256": "0f011d505bf4801b2b77208749e21035340a438b238c8b4af41fbb5c666a591b",
+      "title": "Shuchen Zhu et al., SPARKLE, arXiv:2411.14166v3",
+      "questions": [
+        "Q11"
+      ],
+      "roles": [
+        "reproduction"
+      ],
+      "record_url": "https://arxiv.org/abs/2411.14166v3",
+      "basis": "external",
+      "tex": [
+        "src-2411.14166v3"
+      ],
+      "inputs": [
+        "src-2411.14166v3"
+      ],
+      "member": "name.tex"
+    },
+    {
       "number": 24,
       "sha256": "55f09848501aa081036bd1cf17366a766fb3fe8c53f2ba2f9d3ade0d189b5168",
       "title": "Shi et al., On the Linear Convergence of the ADMM in Decentralized Consensus Optimization, arXiv:1307.5561v4",
@@ -701,7 +827,6 @@
         "Q13"
       ],
       "roles": [
-        "reproduction",
         "strength"
       ],
       "record_url": "https://arxiv.org/pdf/1404.6264v4",
@@ -721,7 +846,6 @@
         "Q13"
       ],
       "roles": [
-        "reproduction",
         "strength"
       ],
       "record_url": "https://arxiv.org/pdf/1906.07225v2",
@@ -839,7 +963,8 @@
       "sha256": "7477c2cc1b532df7115c1f0ce6acf5c4a94942cc11893363fce4c6d090fe8335",
       "title": "Ziheng Cheng, Xinmeng Huang, Pengfei Wu and Kun Yuan. Momentum Benefits Non-IID Federated Learning Simply and Provably. arXiv:2306.16504v3",
       "questions": [
-        "Q16"
+        "Q16",
+        "Q17"
       ],
       "roles": [
         "reproduction"
@@ -851,6 +976,25 @@
       ],
       "inputs": [
         "src-2306.16504v3"
+      ]
+    },
+    {
+      "number": 36,
+      "sha256": "27cd411efbb630bf4e0799ff640566e0cc637531ba4731582ea60c817f55999b",
+      "title": "Shen et al., On the Convergence Analysis of Muon, arXiv:2505.23737v3",
+      "questions": [
+        "Q18"
+      ],
+      "roles": [
+        "reproduction"
+      ],
+      "record_url": "https://arxiv.org/abs/2505.23737v3",
+      "basis": "external",
+      "tex": [
+        "src-2505.23737v3"
+      ],
+      "inputs": [
+        "src-2505.23737v3"
       ]
     },
     {
@@ -888,6 +1032,76 @@
       ],
       "inputs": [
         "src-2410.11289v2"
+      ]
+    },
+    {
+      "number": 40,
+      "sha256": "6ab641fda062b9f9e5079403759f697b8dcdeca0c006bc7241aa04c05f147de0",
+      "title": "Devolder, Glineur and Nesterov. First-order methods of smooth convex optimization with inexact oracle. Mathematical Programming 146 (2014), 37–75.",
+      "questions": [
+        "Q20"
+      ],
+      "roles": [
+        "reproduction"
+      ],
+      "record_url": "https://doi.org/10.1007/s10107-013-0677-5",
+      "basis": "external",
+      "inputs": [],
+      "registered_pdf_sha256": "427cee6f790a9dba259592cf1e104a27a810945ce66629092962c7a0275eb901",
+      "supplied_only": true
+    },
+    {
+      "number": 41,
+      "sha256": "32bdfdc6f0ea9c5d38c5de10537a2b5ddd324691c29b3797931f64178b4a0650",
+      "title": "Devolder, Glineur and Nesterov. Intermediate gradient methods for smooth convex problems with inexact oracle. CORE Discussion Paper 2013/17, 22 April 2013.",
+      "questions": [
+        "Q20"
+      ],
+      "roles": [
+        "reproduction"
+      ],
+      "record_url": "https://optimization-online.org/2014/03/4279/",
+      "basis": "external",
+      "inputs": [
+        "ext41"
+      ]
+    },
+    {
+      "number": 42,
+      "sha256": "190bce2ef0f2282dfa4680f42b8220800129fb5be21589c348b659247f21d6ae",
+      "title": "Dvurechensky and Gasnikov. Stochastic intermediate gradient method for convex problems with stochastic inexact oracle. Designated text arXiv:1411.2876v2.",
+      "questions": [
+        "Q20"
+      ],
+      "roles": [
+        "reproduction"
+      ],
+      "record_url": "https://arxiv.org/abs/1411.2876v2",
+      "basis": "external",
+      "tex": [
+        "src-1411.2876v2"
+      ],
+      "inputs": [
+        "src-1411.2876v2"
+      ]
+    },
+    {
+      "number": 43,
+      "sha256": "5cedb30945c47e1e734d11a34350fe378473cd87500328adc5db8250f60df356",
+      "title": "Kamzolov, Dvurechensky and Gasnikov. Universal intermediate gradient method for convex problems with inexact oracle. Designated text arXiv:1712.06036v2.",
+      "questions": [
+        "Q20"
+      ],
+      "roles": [
+        "reproduction"
+      ],
+      "record_url": "https://arxiv.org/abs/1712.06036v2",
+      "basis": "external",
+      "tex": [
+        "src-1712.06036v2"
+      ],
+      "inputs": [
+        "src-1712.06036v2"
       ]
     },
     {
@@ -1314,6 +1528,25 @@
         "src-1610.05708v3"
       ],
       "assemble": true
+    },
+    {
+      "number": 65,
+      "sha256": "f92ecc29cc468ecdaf974e27ff6be07561ffcb9b741e6a8697da9de4c32f80cf",
+      "title": "Wang et al., Adaptive Stepsizes With Certified Convergence in Distributed Gradient Tracking With Quadratic Costs",
+      "questions": [
+        "Q43"
+      ],
+      "roles": [
+        "reproduction"
+      ],
+      "record_url": "https://arxiv.org/abs/2608.03548v1",
+      "basis": "external",
+      "tex": [
+        "src-2608.03548v1"
+      ],
+      "inputs": [
+        "src-2608.03548v1"
+      ]
     },
     {
       "number": 68,

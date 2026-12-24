@@ -1,5 +1,6 @@
 """Rebuild the exact registered text. Raw sources are already hash checked."""
 
+import gzip
 import re
 import subprocess
 import tarfile
@@ -12,6 +13,13 @@ if __name__ != "__main__":
 
 
 def unpack(path):
+    # This arXiv submission is one gzip-compressed TeX file, not a tar archive.
+    if path.name == "src-1411.2876v2":
+        with gzip.open(path) as stream:
+            raw = stream.read(8_000_001)
+        if len(raw) > 8_000_000:
+            raise ValueError("oversize")
+        return {"article.tex": raw}
     files = {}
     budget = 48_000_000
     with tarfile.open(path) as tf:
@@ -66,6 +74,13 @@ def tex_text(a, paths):
         return raw[a["member"]]
     if a.get("assemble"):
         return tr.assemble(p.name.removeprefix("src-"), raw)
+    if n in (6, 8):
+        names = (
+            ["autosam.tex"]
+            if n == 6
+            else ["newcommand.tex", "abstract.tex", "Main.tex", "Appendix.tex"]
+        )
+        return blocks(names, [raw[k] for k in names])
 
     def read(k):
         return raw[k].decode()
@@ -91,8 +106,28 @@ def tex_text(a, paths):
             .replace(r"\input{math_commands.tex}", read("math_commands.tex"))
             .replace(r"\bibliography{iclr2024_conference}", read("main.bbl"))
         )
+    elif n == 36:
+        text = read("main.tex").replace(
+            r"\input{math_commands.tex}", read("math_commands.tex").rstrip("\n")
+        )
+        return re.sub(r"(?<!\\)%.*", "%", text).encode()
     elif n == 39:
         t = read("main.tex").replace(r"\bibliography{main}", read("main.bbl"))
+    elif n in (42, 43):
+        t = (
+            raw["article.tex"].decode("cp1251")
+            if n == 42
+            else read("UIGM.tex").replace(r"\bibliography{biblioUIGM}", read("UIGM.bbl"))
+        )
+        t = t.partition(r"\end{document}")[0] + r"\end{document}"
+    elif n == 65:
+        # Preserve the registered line numbering across inactive TeX branches.
+        lines = re.sub(r"(?<!\\)%.*", "%", read("brief_v3_after_v2.tex")).splitlines()
+        for lo, hi in [(271, 279), (287, 304), (610, 646), (656, 660), (730, 732)]:
+            lines[lo - 1 : hi] = ["%"] * (hi - lo + 1)
+        for lo, hi in [(338, 343), (692, 723), (1148, 1205), (1207, 1250)]:
+            lines[lo - 1 : hi] = ["%"] * (hi - lo) + [""]
+        return ("\n".join(lines) + "\n").encode()
     else:
         raise ValueError("unsupported TeX edition")
     return tr.published_lines(t).encode()
@@ -113,7 +148,7 @@ def pdf_text(a, paths):
                 for p in paths
             ],
         )
-    if n in (52, 53, 55):
+    if n in (40, 41, 52, 53, 55):
         import pypdf
 
         if pypdf.__version__ != "6.21.4":
@@ -121,6 +156,15 @@ def pdf_text(a, paths):
         from pypdf import PdfReader
 
         pdf = PdfReader(paths[0])
+        if n in (40, 41):
+            return "\n".join(
+                f"\n===== {i} =====\n"
+                + "\n".join(
+                    line for line in page.extract_text(extraction_mode="layout").splitlines()
+                    if line.strip()
+                )
+                for i, page in enumerate(pdf.pages, 1)
+            ).encode()
         return re.sub(
             r"\n{4,}", "\n\n\n", "\n\f\n".join(p.extract_text() for p in pdf.pages)
         ).encode()
