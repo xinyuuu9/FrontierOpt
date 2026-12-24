@@ -1,0 +1,79 @@
+task_id = "static_network_tracking_node_accuracy"
+spec_id = "Q46-whole-submission-v1-public-designated-v1"
+title = "Gradient-Tracking Algorithm Design over Static Networks"
+question = "Q46"
+rubric_version = "Q46-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "5f8b3c3a5af939d302186959fe31b93cfd04fb8702833d10c2259e9e4f7da4b5"
+rubric_path = "rubric.md"
+rubric_sha256 = "537e7d02f27da379096ac8d4338d28e06fcc2b3437e8b6d26f7554edd9b68001"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "fe47448b2d99af692d23af685b91861a0792bb71727fa4c72406b18e6c06893d"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "e34993fedc7e20c061ebd77e803978a15724286c341203c75d12eeea626b733e"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "AUGDGM"
+title = "Tian, Chai and Xu, Exact Worst-case Convergence Rates of Distributed Gradient Tracking Methods, arXiv:2607.23601v1"
+roles = ["reproduction"]
+source_anchor = "The full fixed Tian–Chai–Xu v1 paper, including AugDGM Theorem 2 and DIGing Theorem 1. Its tuned constant-step results are diagnostic; exclude them from B/C strength scores."
+source_section = "Rubric lines 17, 19, 21, 23–31, 33, 35–41, 43, 45, 65, 69, 71–74, 76, 84, 145, 147, 149–152, 154, 156–160, 162."
+url = "https://arxiv.org/abs/2607.23601v1"
+path = "../references/56fcdfc1f5552196da4c78cc01f834654f6436e4ebe1bb15cfef6d846267675a.txt"
+sha256 = "56fcdfc1f5552196da4c78cc01f834654f6436e4ebe1bb15cfef6d846267675a"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2607.23601v1; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2607.23601v1"
+reproduction_scope = "The full fixed Tian–Chai–Xu v1 paper, including AugDGM Theorem 2 and DIGing Theorem 1."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2607.23601v1"]
+
+[[references]]
+id = "OGT"
+title = "Song, Shi, Pu and Yan, Optimal Gradient Tracking for Decentralized Optimization, arXiv:2110.05282v4"
+roles = ["reproduction", "strength"]
+source_anchor = "Fixed v4; OGT Theorem 2 on the expected Lyapunov contraction. For B/C compare its implemented local Y outputs after conversion to absolute mean squared error, including lazy mixing, initialization, synchronization, expected and worst-case query budgets, payload and storage."
+source_section = "Rubric lines 47, 49, 51, 53, 55–59, 61, 63, 65, 69, 71–74, 76, 84, 130, 134, 136, 138, 140–142."
+url = "https://arxiv.org/abs/2110.05282v4"
+comparison_scope = "OGT v4, Theorem 2, with the rubric §8 local-output conversion and compatible primitive, communication, payload and storage counts. The fixed B/C comparator."
+path = "../references/fdc3acf03e87e511b1743252162e9dea584399c16026aa5d33b8256530536919.txt"
+sha256 = "fdc3acf03e87e511b1743252162e9dea584399c16026aa5d33b8256530536919"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2110.05282v4; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2110.05282v4"
+reproduction_scope = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2110.05282v4"]
+
+[[references]]
+id = "OPAPC"
+title = "Kovalev et al., Optimal and Practical Algorithms for Smooth and Strongly Convex Decentralized Optimization, NeurIPS 2020 proceedings version"
+roles = ["reproduction"]
+source_anchor = "The fixed proceedings paper including OPAPC Algorithm 2 and Corollary 1 is included for reproduction; unrestricted first-order context only, not B/C."
+source_section = "Rubric lines 47, 49, 63, 65, 67, 69, 71–74, 76, 84, 116."
+url = "https://papers.neurips.cc/paper_files/paper/2020/hash/d530d454337fb09964237fecb4bea6ce-Abstract.html"
+path = "../references/302939f70ea2873cfb85bc06f49fb19e959c6ecb0fd062cc0b83d86e375f4aa2.txt"
+sha256 = "302939f70ea2873cfb85bc06f49fb19e959c6ecb0fd062cc0b83d86e375f4aa2"
+source_kind = "original_proceedings_text"
+edition = "Frozen conference text; the OPAPC material includes the supplementary proofs."
+reproduction_scope = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+public_at_freeze = true
+public_sources = ["https://papers.neurips.cc/paper_files/paper/2020/hash/d530d454337fb09964237fecb4bea6ce-Abstract.html"]
+
+[[references]]
+id = "SCAMAN"
+title = "Scaman et al., Optimal Algorithms for Smooth and Strongly Convex Distributed Optimization in Networks, ICML 2017, PMLR 70:3027–3036"
+roles = ["reproduction"]
+source_anchor = "The fixed ICML 2017 work and its lower bounds are reproduction and lower-bound context; its oracle and method class delimit valid transfers. Not a B/C comparator."
+source_section = "Rubric lines 63, 65, 67, 69, 71–74, 76, 84."
+url = "https://proceedings.mlr.press/v70/scaman17a.html"
+path = "../references/3d64e86f1597efeca9f06bbe22a1aedc8f81eac96d0e9cec0e80f83577931166.txt"
+sha256 = "3d64e86f1597efeca9f06bbe22a1aedc8f81eac96d0e9cec0e80f83577931166"
+source_kind = "original_proceedings_text"
+edition = "Frozen ICML 2017 conference text."
+reproduction_scope = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+public_at_freeze = true
+public_sources = ["https://proceedings.mlr.press/v70/scaman17a.html"]

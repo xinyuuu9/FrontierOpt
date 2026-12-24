@@ -1,0 +1,165 @@
+schema_version = "frontieropt-evaluation-spec/v1"
+spec_id = "Q25-whole-submission-v1-public-designated-v1"
+task_id = "adaptive_deterministic_projected_gradients"
+title = "Adaptive Projected Gradients with Exact Oracle Access"
+rubric_version = "Q25-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+question = "Q25"
+math_policy = "whole-submission/v1"
+reproduction_policy = "public-designated/v1"
+
+[sources]
+problem = {path = "problem.md", role = "canonical_problem", sha256 = "0c0548eef487eb5f3ac3fa89e7200dcb7f95573059f425912e6c042d1f0e8dc9"}
+rubric = {path = "rubric.md", role = "expert_evaluation_policy", sha256 = "864eb9e3ea68f60c66f3911097e838bcd05b94f804105be76bc08cc9e5ba2d24"}
+
+[completion]
+all_of = ["REQ_ADAPTIVE", "REQ_STATIONARITY", "REQ_COSTS"]
+any_of_groups = []
+
+[external_result_policy]
+citation_version = "If only the citation version is missing, record a reminder with no effect on completeness, eligibility, or points. Check the hypotheses, conclusion, and any conversion the submitted claim relies on. A confirmed material misapplication of a cited result is a mathematical error. If essential mathematical applicability cannot yet be verified, keep that claim pending verification."
+target_supporting_external_result = "Check every imported premise, conversion, hypothesis and conclusion against the use claimed in the submission. A confirmed substantive misapplication anywhere gives a total of 0. Keep unresolved applicability pending. Check pure reproduction against the designated results separately."
+
+[strength_levels]
+base_points = 10
+max_points = 100
+comparison = "An eligible submission receives 10 base points plus its actual item scores, up to 100. Check an attained full-item optimum first, then a strict net improvement. Check the submitted result and any imported necessity or lower-bound theorem on their common class, information, parameter range, output and budgets. A completed comparison at parity gives 40 overall when the regular items are all at parity and no independent award is claimed."
+comparison_policy = "comparison-optimality-midpoint/v1"
+comparison_item_ids = ["A", "B", "C"]
+independent_award_ids = []
+neutral_points = {A = 10, B = 10, C = 10}
+
+[[requirements]]
+id = "REQ_ADAPTIVE"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Give an admissible causal curvature scale rule using feedback from completed steps of the deterministic projected-gradient scheme, respecting the supplied scale floor without L, l, line search or backtracking. Verify the update for every allowed initial scale, including small values L0<=L/2."
+source_section = "Problem lines 5–16, 18, 20–24, 28–32. Rubric lines 5, 7–9, 11."
+
+[[requirements]]
+id = "REQ_STATIONARITY"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "For every positive tolerance, feasible start and 0<L0<=L, prove a finite horizon and identify a generated output with true projected-mapping norm at most epsilon using its prescribed gamma_(t+1). Explain approximate constrained stationarity; cover l=0, state dependence on accuracy, diameter, initialization and curvature, and whether the initial gap is used. Justify any use of monotonicity."
+source_section = "Problem lines 28–32, 34. Rubric lines 5, 7–9, 11, 46."
+
+[[requirements]]
+id = "REQ_COSTS"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Give actual iteration, exact function, gradient and projection counts, including setup, curvature estimation, identifying the output and any extra certifying step. The deterministic oracle uses no samples."
+source_section = "Problem lines 34. Rubric lines 8, 46."
+
+[[requirements]]
+id = "REQ_OBSTRUCTION"
+category = "task_obligation"
+level = "mandatory"
+applicability = "conditional"
+statement = "Specify the claim and prove the counterexample or obstruction; the finite-horizon stationarity theorem is still required."
+source_section = "Problem lines 32. Rubric lines 11."
+applicability_condition = "Whenever the submission raises an objection to a proposed strengthening, including optional objections."
+
+[[requirements]]
+id = "OPT_SCOPE"
+category = "optional_or_permitted"
+level = "optional"
+applicability = "all"
+statement = "A proof of a sharper curvature dependence or of optimality, and a counterexample to a proposed strengthening, are optional. The finite-horizon guarantee over the full prescribed initialization and accuracy range is mandatory. See problem lines 28–32, 34, 36, 38, 40; rubric lines 5, 7–9, 11, 54–58, 60, 62, 64, 66."
+source_section = "Problem lines 38–40. Rubric lines 56–58. See the mathematical route and the source sections for the relevant requirements."
+
+[[gates]]
+id = "G1"
+title = "Validity within the problem and its allowed scope"
+statement = "Check the stated mathematical setting and the declared oracle, assumptions and access model against the mandatory requirements. Apply the rubric’s permitted restrictions and conditional routes."
+failure_consequence = "zero"
+source_section = "See the mandatory requirements and their paired problem and rubric anchors."
+
+[[gates]]
+id = "G2"
+title = "Correctness and mandatory completion"
+statement = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. Missing mandatory content and confirmed pure reproduction also give 0. An unfinished check leaves the affected item and total pending."
+failure_consequence = "zero"
+source_section = "Problem line 38. Rubric line 50. See the requirements for the selected route."
+
+[[gates]]
+id = "G3"
+title = "Pure reproduction of designated results"
+statement = "Apply the pure-reproduction gate only to the designated results listed in reproduction_targets, taken together. An independently established substantive contribution prevents a pure-reproduction zero. Resolve material uncertainty before assigning a final score."
+failure_consequence = "zero"
+source_section = "Rubric lines 15, 44, 46, 50."
+
+[[reproduction_targets]]
+id = "REPRO_LAN_DETERMINISTIC_V2"
+reference_id = "LAN_DETERMINISTIC_V2"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "conditional"
+applicability_condition = "A substantive submitted claim may follow from a designated result in this source, alone or in combination with another designated result. An unresolved correspondence remains uncertain."
+target = "Algorithm 2, Theorem 2 and their deterministic analysis in arXiv:2412.14291v2. Attribute covered claims on the actual assumptions and outputs. Check all substantive claims against the designated set, including independent contributions and nonroutine transfers. Use the frozen text for evidence."
+location = "Algorithm 2, Theorem 2 and their deterministic analysis in arXiv:2412.14291v2."
+source_section = "Rubric lines 15, 44, 46, 50."
+
+[[strength_items]]
+id = "A"
+dimension = "Assumptions"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = "Functional and initialization assumptions and information used by the causal update. Cover every supplied initial scale down to zero (with the scale strictly positive) and the convex case. 0 for an uncompensated loss in the scored quantity. 10 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20 for strictly enlarged coverage or less prior information with matched guarantees and no new restriction. 30 for a proved necessary boundary for the attained guarantee against all comparable relaxations, or proof of reaching the prespecified maximal class when full coverage is the express criterion. Merely working on the reference class establishes parity."
+source_section = "Problem lines 38–40. Rubric line 56 (scored item A). Rubric lines 52, 60, 62, 64, 66 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references LAN_DETERMINISTIC_V2. Use the specified comparison scope and conversions in rubric.md, including line 56."
+neutral_points = 10
+
+[[strength_items]]
+id = "B"
+dimension = "Bound"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = "The finite horizon at the required true projected mapping scale, including curvature, geometry, accuracy, initialization and any gap dependence. 0 for an uncompensated loss in the scored quantity. 10 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20 for a strict gain in the complete item on an identified nontrivial regime without deterioration elsewhere. 30 for an attained sharp limit for the complete stated quantity, with all applicable parameters, outputs, methods and budgets matched."
+source_section = "Problem lines 38–40. Rubric line 57 (scored item B). Rubric lines 52, 60, 62, 64, 66 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references LAN_DETERMINISTIC_V2. Use the specified comparison scope and conversions in rubric.md, including line 57."
+neutral_points = 10
+
+[[strength_items]]
+id = "C"
+dimension = "Algorithmic cost"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = "Exact function, gradient and projection costs at the certified tolerance, including curvature estimation and selection of a generated point. 0 for an uncompensated loss in the scored quantity. 10 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20 for a strict net saving in the complete resource vector at the same guarantee. 30 for an attained minimum over admissible implementations or a proved optimal tradeoff for the complete cost vector."
+source_section = "Problem lines 38–40. Rubric line 58 (scored item C). Rubric lines 52, 60, 62, 64, 66 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references LAN_DETERMINISTIC_V2. Use the specified comparison scope and conversions in rubric.md, including line 58."
+neutral_points = 10
+
+[review]
+edition = "whole-submission/v1"
+source_manifest = "sources.toml"
+upstream_status = "reviewed"
+status = "local-release-candidate"
+
+[correctness]
+policy = "whole-submission/v1"
+scope = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. This includes optional claims, examples, comparisons, cited results, cost estimates and alternative proofs, even if another argument establishes every required conclusion."
+as_written = "Judge the submission as written. Do not supply a new assumption, change a witness or domain, weaken a conclusion, or fill an essential proof step. A harmless local typo has a unique correction forced by the submitted text and changes no mathematical reasoning."
+unresolved = "A missing optional result or an explicitly unused conjecture does not fail correctness. Unresolved verification keeps the dependent total pending unless a zero condition has been established."
+
+[[references]]
+id = "LAN_DETERMINISTIC_V2"
+title = "Lan, Li and Xu, Projected gradient methods for nonconvex and stochastic optimization: new complexities and auto-conditioned stepsizes, arXiv:2412.14291v2"
+roles = ["reproduction", "strength"]
+source_anchor = "Only Algorithm 2, Theorem 2 and their deterministic analysis are the fixed comparison and reproduction reference. Equations and the rubric's cost/output conversion refer to the deterministic branch."
+source_section = "Rubric lines 15, 44, 46, 50."
+url = "https://arxiv.org/abs/2412.14291v2"
+comparison_scope = "Algorithm 2, Theorem 2 and their deterministic analysis in arXiv:2412.14291v2."
+path = "../references/50fa8efe9c062b2db8941e8d1e38576da78201cb2c17b5dd512cb82a10f32af1.txt"
+sha256 = "50fa8efe9c062b2db8941e8d1e38576da78201cb2c17b5dd512cb82a10f32af1"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2412.14291v2; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2412.14291v2"
+reproduction_scope = "Algorithm 2, Theorem 2 and their deterministic analysis in arXiv:2412.14291v2."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2412.14291v2"]

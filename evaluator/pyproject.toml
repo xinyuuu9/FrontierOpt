@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "frontieropt-eval-v2"
+version = "0.1.0"
+description = "Whole-submission evaluation of mathematical proofs for FrontierOpt"
+readme = "README.md"
+license = "LicenseRef-FrontierOpt-Noncommercial-Draft"
+license-files = ["LICENSE"]
+authors = [{name = "The FrontierOpt authors"}]
+requires-python = ">=3.11"
+dependencies = ["jsonschema>=4.18"]
+
+[project.scripts]
+frontieropt-eval = "frontieropt_eval.cli:main"
+
+# Keep one copy of each contract in the tree used by the evaluation harness.
+# In wheels the same relative layout lives below frontieropt_eval/_bundle.
+[tool.setuptools]
+include-package-data = false
+packages = ["frontieropt_eval", "frontieropt_eval._bundle"]
+
+[tool.setuptools.package-dir]
+frontieropt_eval = "src/frontieropt_eval"
+"frontieropt_eval._bundle" = "."
+
+[tool.setuptools.package-data]
+"frontieropt_eval._bundle" = [
+    "schemas/*.json",
+    ".codex/agents/*.toml",
+    "configs/*.toml",
+    "examples/quadratic/*.md",
+    "examples/quadratic/*.json",
+    "examples/quadratic/*.toml",
+]

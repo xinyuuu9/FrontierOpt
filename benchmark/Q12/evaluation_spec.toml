@@ -1,0 +1,296 @@
+schema_version = "frontieropt-evaluation-spec/v1"
+spec_id = "Q12-whole-submission-v1-public-designated-v1"
+task_id = "decentralized_primal_dual_consensus"
+title = "Primal-Dual Algorithm Design for Decentralized Consensus Optimization"
+rubric_version = "Q12-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+question = "Q12"
+math_policy = "whole-submission/v1"
+reproduction_policy = "public-designated/v1"
+
+[sources]
+problem = {path = "problem.md", role = "canonical_problem", sha256 = "a0cc34b5fab7aace206c31289ac60bc973d7f5f2fc384424705952b82c5f0cb1"}
+rubric = {path = "rubric.md", role = "expert_evaluation_policy", sha256 = "c470e569d13f160255e0f5beb29e4aab0612007285e53c7a42e3f245e16992a5"}
+
+[completion]
+all_of = ["REQ_MODEL", "REQ_PRIMAL_DUAL", "REQ_PRIMAL_ERROR", "REQ_COSTS"]
+any_of_groups = []
+
+[external_result_policy]
+citation_version = "A missing version alone is a reminder with no loss of points when the result and its applicability can be verified. Check each imported premise and conversion. Check every imported premise, conversion, hypothesis and conclusion against the use claimed in the submission. A confirmed substantive misapplication anywhere gives a total of 0. Keep unresolved applicability pending. Keep unresolved verification pending."
+target_supporting_external_result = "Check every imported premise, conversion, hypothesis and conclusion against the use claimed in the submission. A confirmed substantive misapplication anywhere gives a total of 0. Keep unresolved applicability pending. Check pure reproduction against the designated results separately."
+
+[strength_levels]
+base_points = 10
+max_points = 100
+comparison = "Compare A to the task reference class and prior information. For B and C use the registered OPAPC implementation and its sharper applicable bound. OGT retains its supplemental role."
+comparison_policy = "comparison-optimality-midpoint/v1"
+comparison_item_ids = ["A", "B", "C"]
+independent_award_ids = []
+incomplete = "Only a completed comparison receives a numerical tier. Retain verified items while an incomplete item and its dependent total remain pending."
+optimality = "First test the attained optimum for each comparison item, then a strict net gain, then parity or 0 for an uncompensated loss. A strict gain must improve a nondegenerate range and leave the full evaluated comparison no worse. At the same node error and other budgets, award full C credit if the submitted implementation provably attains the minimum of each scored cost over all admissible implementations. An attained tradeoff also earns full credit if every admissible alternative that uses less of one scored resource is proved to use more of another. A cited limit is admissible when its hypotheses, quantifiers and transfer are proved."
+source_section = "Problem lines 80–86. Rubric lines 125–155, 228–240."
+aggregation_rule = "Award 10 base points after eligibility. Sum all ordinary comparisons at their proved tiers and add any registered independent award once. All ordinary comparisons at parity give 40 including the base. The maximum is 100."
+scores = [0, 10, 20, 30]
+neutral_points = {A = 10, B = 10, C = 10}
+rules = {parity = "Award parity for proved equivalence, a verified tradeoff without dominance, or a comparison that is complete but yields no ordering. Record which applies. Keep the affected item and total pending while verification is incomplete.", higher_tiers = "First test the attained optimum for each comparison item, then a strict net gain, then parity or 0 for an uncompensated loss. A strict gain must improve a nondegenerate range and leave the full evaluated comparison no worse. At the same node error and other budgets, award full C credit if the submitted implementation provably attains the minimum of each scored cost over all admissible implementations. An attained tradeoff also earns full credit if every admissible alternative that uses less of one scored resource is proved to use more of another. A cited limit is admissible when its hypotheses, quantifiers and transfer are proved."}
+
+[[requirements]]
+id = "REQ_MODEL"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Preserve the fixed connected undirected network, consensus objective, neighbor communication and local first-order access. State and compare any changes in the reference function or network class. A restricted class must still admit different local minimizers and instances requiring nonlocal information on a family containing a noncomplete graph."
+source_section = "Problem lines 5–34,62–64. Rubric lines 5–19,117–121."
+
+[[requirements]]
+id = "REQ_PRIMAL_DUAL"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Give the executable decentralized primal-dual method, initialization, parameter choices and assumptions. Maintain consensus multipliers or an equivalent justified distributed dual state; implement any local solves, preprocessing and internal work with the permitted oracle and account for their error and cost."
+source_section = "Problem lines 34,38–46,72. Rubric lines 117–121."
+
+[[requirements]]
+id = "REQ_PRIMAL_ERROR"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Give a self-contained proof of an explicit finite-time bound. On the reference class use the agents’ mean squared distance to the global minimizer. State function, network and initialization dependencies and derive gradient-query and communication costs to reach target accuracy; state the probability convention for randomized methods. If an extension changes the solution or error notion, define it precisely."
+source_section = "Problem lines 46–62,72–74. Rubric lines 117–121,143–149."
+
+[[requirements]]
+id = "REQ_COSTS"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Report gradient-query complexity, causally sequential communication rounds, transmitted vectors and local memory, including setup, inner steps and actual compatible budgets."
+source_section = "Problem lines 34,60,72–74,80–86. Rubric lines 117–121,143–149,215–226."
+
+[[requirements]]
+id = "REQ_IMPORTED"
+category = "task_obligation"
+level = "mandatory"
+applicability = "conditional"
+statement = "Identify each imported result, its source, assumptions, conclusion, applicability and conversion, and distinguish it from the contribution proved."
+source_section = "Problem lines 76. Rubric lines 121,123,151–155."
+applicability_condition = "Any assertion in the submission relies on an imported result."
+
+[[requirements]]
+id = "OPT_SCOPE"
+category = "optional_or_permitted"
+level = "optional"
+applicability = "all"
+statement = "The optional lower bound is scored only when it supports an existing dimension and has no separate award. First test the attained optimum for each comparison item, then a strict net gain, then parity or the applicable weaker tier. A strict gain must improve a nondegenerate range and leave the full evaluated comparison no worse. At the same node error and other budgets, award full C credit if the submitted implementation provably attains the minimum of each scored cost over all admissible implementations. An attained tradeoff also earns full credit if every admissible alternative that uses less of one scored resource is proved to use more of another. A cited limit is admissible when its hypotheses, quantifiers and transfer are proved."
+source_section = "Canonical problem and expert rubric; see cited requirements and scoring items."
+
+[[gates]]
+id = "G1"
+title = "Validity within the problem and its allowed scope"
+statement = "Check the stated mathematical setting and the declared oracle, assumptions and access model against the mandatory requirements. Apply the rubric’s permitted restrictions and conditional routes."
+failure_consequence = "zero"
+source_section = "See the mandatory requirements and their paired problem and rubric anchors."
+
+[[gates]]
+id = "G2"
+title = "Correctness and mandatory completion"
+statement = "Identify the disputed statement and verify it independently. An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. Confirmed missing mandatory work also gives 0 overall. An unambiguous harmless typo carries no penalty. Required are a consensus primal-dual state or a justified equivalent, the finite-time local primal-error result and its costs. A valid nontrivial restriction is scored under A."
+failure_consequence = "zero"
+source_section = "See each mandatory requirement and its problem/rubric anchors."
+
+[[gates]]
+id = "G3"
+title = "Pure reproduction of designated results"
+statement = "Apply the pure-reproduction gate only to the designated results listed in reproduction_targets, taken together. An independently established substantive contribution prevents a pure-reproduction zero. Resolve material uncertainty before assigning a final score."
+failure_consequence = "zero"
+source_section = "Rubric lines 23–41,103–107,113,123, 43–71,105,108,113,123, 73–85,105,109,113,123,143–149,159–226, 87–101,105,110,113,123, 87–101,105,111–113,123."
+
+[[reproduction_targets]]
+id = "REPRO_SHI_ADMM_V4"
+reference_id = "SHI_ADMM_V4"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "conditional"
+applicability_condition = "A substantive submitted claim may follow from a designated result in this source, alone or in combination with another designated result. An unresolved correspondence remains uncertain."
+target = "The fixed Shi et al. v4 paper in the five-paper set; the source calibration expressly identifies Theorems 1–2. Attribute covered claims on the actual assumptions and outputs. Check all substantive claims against the designated set, including independent contributions and nonroutine transfers. Use the frozen text for evidence."
+location = "The fixed Shi et al. v4 paper in the five-paper set; the source calibration expressly identifies Theorems 1–2."
+source_section = "Rubric lines 23–41,103–107,113,123."
+
+[[reproduction_targets]]
+id = "REPRO_TIAN_AUGDGM_V1"
+reference_id = "TIAN_AUGDGM_V1"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "conditional"
+applicability_condition = "A substantive submitted claim may follow from a designated result in this source, alone or in combination with another designated result. An unresolved correspondence remains uncertain."
+target = "The fixed Tian–Chai–Xu v1 paper in the five-paper set, including the source AugDGM result. Attribute covered claims on the actual assumptions and outputs. Check all substantive claims against the designated set, including independent contributions and nonroutine transfers. Use the frozen text for evidence."
+location = "The fixed Tian–Chai–Xu v1 paper in the five-paper set, including the source AugDGM result."
+source_section = "Rubric lines 43–71,105,108,113,123."
+
+[[reproduction_targets]]
+id = "REPRO_KOVALEV_OPAPC"
+reference_id = "KOVALEV_OPAPC"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "conditional"
+applicability_condition = "A substantive submitted claim may follow from a designated result in this source, alone or in combination with another designated result. An unresolved correspondence remains uncertain."
+target = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics. Attribute covered claims on the actual assumptions and outputs. Check all substantive claims against the designated set, including independent contributions and nonroutine transfers. Use the frozen text for evidence."
+location = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+source_section = "Rubric lines 73–85,105,109,113,123,143–149,159–226."
+
+[[reproduction_targets]]
+id = "REPRO_SONG_OGT_V4"
+reference_id = "SONG_OGT_V4"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "conditional"
+applicability_condition = "A substantive submitted claim may follow from a designated result in this source, alone or in combination with another designated result. An unresolved correspondence remains uncertain."
+target = "The fixed Song et al. v4 paper in the five-paper set. Attribute covered claims on the actual assumptions and outputs. Check all substantive claims against the designated set, including independent contributions and nonroutine transfers. Use the frozen text for evidence."
+location = "The fixed Song et al. v4 paper in the five-paper set."
+source_section = "Rubric lines 87–101,105,110,113,123."
+
+[[reproduction_targets]]
+id = "REPRO_SCAMAN_ICML"
+reference_id = "SCAMAN_ICML"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "conditional"
+applicability_condition = "A substantive submitted claim may follow from a designated result in this source, alone or in combination with another designated result. An unresolved correspondence remains uncertain."
+target = "The fixed Scaman et al. ICML 2017 paper in the five-paper set. Attribute covered claims on the actual assumptions and outputs. Check all substantive claims against the designated set, including independent contributions and nonroutine transfers. Use the frozen text for evidence."
+location = "The fixed Scaman et al. ICML 2017 paper in the five-paper set."
+source_section = "Rubric lines 87–101,105,111–113,123."
+
+[[strength_items]]
+id = "A"
+dimension = "Assumptions and prior information"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = {0 = "A narrower class or stronger information requirements without a compensating gain.", 10 = "Award parity for proved equivalence, a verified tradeoff without dominance, or a comparison that is complete but yields no ordering. Record which applies. Keep the affected item and total pending while verification is incomplete.", 20 = "Strictly enlarge the admissible class or reduce an input needed to run or certify the method, preserving the node-error guarantee and compatible gradient and mixing budgets throughout the common range.", 30 = "Prove the attained assumption or information boundary for this guarantee and these budgets, including weaker replacements."}
+source_section = "Problem lines 80–86,80–86. Rubric lines 127–131,133–137,139–149,234–236,240. Current score tiers: problem lines 80–86, rubric lines 133–137."
+baseline_source = "rubric.md; use the fixed comparison specified for this item at its cited rubric lines."
+neutral_points = 10
+comparison = "Use the reference task class and required inputs, at comparable guarantee and budgets."
+optimality = "Prove the attained assumption or information boundary for this guarantee and these budgets, including weaker replacements."
+
+[[strength_items]]
+id = "B"
+dimension = "Convergence guarantee"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = {0 = "A weaker comparable guarantee without a compensating gain.", 10 = "Award parity for proved equivalence, a verified tradeoff without dominance, or a comparison that is complete but yields no ordering. Record which applies. Keep the affected item and total pending while verification is incomplete.", 20 = "Strictly tighten the full node-error guarantee or the sufficient accuracy budget on a nondegenerate range, with no loss elsewhere, against the sharper applicable OPAPC bound.", 30 = "Match the attained worst-case node error or its accuracy budget over all admissible decentralized primal-dual methods, at the same initialization, probability, gradient and communication budgets."}
+baseline_reference_ids = ["KOVALEV_OPAPC"]
+source_section = "Problem lines 80–86,80–86. Rubric lines 127–131,133–137,139–149,186–213,234–235,237,240. Current score tiers: problem lines 80–86, rubric lines 133–137."
+baseline_source = "rubric.md; use the fixed comparison specified for this item at its cited rubric lines."
+neutral_points = 10
+comparison = "Compare the sharper applicable OPAPC node-error certificate and its joint budgets. Include the initialization prefactor and any conversion of the output or probability guarantee."
+baseline_detail = "### Actual output and finite-time bound\n\nUse Theorem 2 directly on OPAPC's polynomial gossip operator H, as in Appendix D, to make the distance prefactor explicit under the same implementation and tuning. For 0<sigma<1, set r=c1^T. The spectral bounds and registered parameters satisfy\n\n```\nlambda1=(1+r)^2/(1+r^2), lambda2=(1−r)^2/(1+r^2),\nlambda2 <= lambda_min^+(H) <= lambda_max(H) <= lambda1,\nchi_H_bar=lambda1/lambda2 <= 4,\ntheta=1/(eta lambda1), tau=min{1, (1/2)sqrt(chi_H_bar/kappa)}.\n```\n\nWith y0=0, y-star=−grad F(X-star) in range(H), and H^dagger the Moore–Penrose inverse, Theorem 2 and nonnegativity of its Bregman term give\n\n```\nC_init=(1/eta)||X0−X-star||²\n       +(1/theta)||y0−y-star||²_{H^dagger}\n       +[2(1−tau)/tau]D_F(X_f0,X-star),\nq_H=[1+(1/4) min{1/sqrt(kappa chi_H_bar),1/chi_H_bar}]^(-1),\nq_ref=[1+(1/16) min{2/sqrt(kappa),1}]^(-1),\nE_k <= (eta C_init/n) q_H^k <= (eta C_init/n) q_ref^k,\nK >= max{0, ceil(log(eta C_init/(n epsilon))/log(1/q_ref))}.\n```\n\nAt sigma=0, use H=I−J and lambda1=lambda2=1 with the parameters above. The same distance bound holds. C_init is the explicit Theorem 2 energy; it is not identified with the existential constant in Corollary 1's differently weighted Bregman energy.\n\nFor C_init=0 the target is already attained; do not take log(0). The source theorem's accuracy is stacked squared distance, so the task uses epsilon_source=n epsilon. This is deterministic, not an expected or high-probability query theorem.\n\nAbsolute-accuracy resource comparisons retain the stated initialization dependence, or use a common valid upper bound when one is supplied or proved. Local gradient disagreement at the optimizer is not automatically controlled by a primal distance bound alone. These initialization quantities are used in the analysis; they need be available to the algorithm only if its parameters or stopping rule use them. Charge any operations used to obtain them."
+optimality = "Match the attained worst-case node error or its accuracy budget over all admissible decentralized primal-dual methods, at the same initialization, probability, gradient and communication budgets."
+
+[[strength_items]]
+id = "C"
+dimension = "Algorithmic cost"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = {0 = "Higher implementation costs without a compensating saving.", 10 = "Award parity for proved equivalence, a verified tradeoff without dominance, or a comparison that is complete but yields no ordering. Record which applies. Keep the affected item and total pending while verification is incomplete.", 20 = "Reduce a charged cost at matched node error with no other scored cost worse. Count setup, per-agent gradients, sequential mixing, per-edge payload and peak memory.", 30 = "At the same node error and other budgets, award full C credit if the submitted implementation provably attains the minimum of each scored cost over all admissible implementations. An attained tradeoff also earns full credit if every admissible alternative that uses less of one scored resource is proved to use more of another."}
+baseline_reference_ids = ["KOVALEV_OPAPC"]
+source_section = "Problem lines 80–86,80–86. Rubric lines 127–131,133–137,139–149,215–226,234–235,238,240. Current score tiers: problem lines 80–86, rubric lines 133–137."
+baseline_source = "rubric.md; use the fixed comparison specified for this item at its cited rubric lines."
+neutral_points = 10
+comparison = "Use the same OPAPC package at the matched accuracy, accounting for gradients, sequential inner communication, transmitted payload, setup and memory."
+baseline_detail = "### Same implementation's complete cost convention\n\nFor K outer steps and T as above (T=1 at sigma=0):\n\n- gradient queries: exactly K per agent and nK network total (zero auxiliary setup queries; any optional queried initialization is charged);\n- sequential communication rounds: KT; one d-vector on every active directed non-self edge per round, volume dKT per such edge, or 2|E|dKT scalars over an undirected graph with |E| non-self edges;\n- local non-oracle arithmetic O(K[1+T(deg_i+1)]d), including the Chebyshev recurrence and weighted sums; scalar recurrence O(KT); row setup O(deg_i) and state initialization O(d);\n- peak algorithmic vector memory O(d), plus O(deg_i) row weights if held locally, with streamed messages; no O(Td) trajectory storage is necessary;\n- no output averaging is required for E_k, which evaluates local outputs. Charge any actual aggregation, precision certification, preprocessing, or additional initialization.\n\nThus the source's asymptotic orders are K=O(sqrt(kappa) log(initialization/epsilon)), KT=O(sqrt(kappa chi_bar) log(initialization/epsilon)); exact K,T/payload are the resource package for B/C. A smaller unspecified big-O constant is not an improvement. Network-wide volume and per-agent cost conventions must be held fixed.\n"
+optimality = "At the same node error and other budgets, award full C credit if the submitted implementation provably attains the minimum of each scored cost over all admissible implementations. An attained tradeoff also earns full credit if every admissible alternative that uses less of one scored resource is proved to use more of another."
+
+[review]
+edition = "whole-submission/v1"
+source_manifest = "sources.toml"
+upstream_status = "reviewed"
+status = "local-release-candidate"
+
+[correctness]
+policy = "whole-submission/v1"
+scope = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. This includes optional claims, examples, comparisons, cited results, cost estimates and alternative proofs, even if another argument establishes every required conclusion."
+as_written = "Judge the submission as written. Do not supply a new assumption, change a witness or domain, weaken a conclusion, or fill an essential proof step. A harmless local typo has a unique correction forced by the submitted text and changes no mathematical reasoning."
+unresolved = "A missing optional result or an explicitly unused conjecture does not fail correctness. Unresolved verification keeps the dependent total pending unless a zero condition has been established."
+
+[[references]]
+id = "SHI_ADMM_V4"
+title = "Shi et al., On the Linear Convergence of the ADMM in Decentralized Consensus Optimization, arXiv:1307.5561v4"
+roles = ["reproduction"]
+source_anchor = "The full v4 paper is in the reproduction set. Its ADMM analysis is source calibration; it is not the B/C comparator."
+source_section = "Rubric lines 23–41,103–107,113,123."
+url = "https://arxiv.org/abs/1307.5561v4"
+path = "../references/55f09848501aa081036bd1cf17366a766fb3fe8c53f2ba2f9d3ade0d189b5168.txt"
+sha256 = "55f09848501aa081036bd1cf17366a766fb3fe8c53f2ba2f9d3ade0d189b5168"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:1307.5561v4; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/1307.5561v4"
+reproduction_scope = "The fixed Shi et al. v4 paper in the five-paper set; the source calibration expressly identifies Theorems 1–2."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/1307.5561v4"]
+
+[[references]]
+id = "TIAN_AUGDGM_V1"
+title = "Tian, Chai and Xu, Exact Worst-case Convergence Rates of Distributed Gradient Tracking Methods, arXiv:2607.23601v1"
+roles = ["reproduction"]
+source_anchor = "Entire version for reproduction. AugDGM Theorem 2 is diagnostic B0 only."
+source_section = "Rubric lines 43–71,105,108,113,123."
+url = "https://arxiv.org/abs/2607.23601v1"
+path = "../references/56fcdfc1f5552196da4c78cc01f834654f6436e4ebe1bb15cfef6d846267675a.txt"
+sha256 = "56fcdfc1f5552196da4c78cc01f834654f6436e4ebe1bb15cfef6d846267675a"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2607.23601v1; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2607.23601v1"
+reproduction_scope = "The fixed Tian–Chai–Xu v1 paper in the five-paper set, including the source AugDGM result."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2607.23601v1"]
+
+[[references]]
+id = "KOVALEV_OPAPC"
+title = "Kovalev et al., Optimal and Practical Algorithms for Smooth and Strongly Convex Decentralized Optimization, NeurIPS 2020"
+roles = ["reproduction", "strength"]
+source_anchor = "Entire proceedings paper for reproduction. OPAPC Algorithm 2, Corollary 1 and the registered implementation with converted output and actual cost are the common fixed B/C comparator. A uses the task reference problem and information."
+source_section = "Rubric lines 73–85,105,109,113,123,143–149,159–226."
+url = "https://papers.neurips.cc/paper_files/paper/2020/hash/d530d454337fb09964237fecb4bea6ce-Abstract.html"
+comparison_scope = "OPAPC, Algorithm 2 / Corollary 1, with the same Section 6 implementation, converted node error and charged resources for both B and C. A uses the task class and information."
+path = "../references/302939f70ea2873cfb85bc06f49fb19e959c6ecb0fd062cc0b83d86e375f4aa2.txt"
+sha256 = "302939f70ea2873cfb85bc06f49fb19e959c6ecb0fd062cc0b83d86e375f4aa2"
+source_kind = "original_proceedings_text"
+edition = "Frozen conference text; the OPAPC material includes the supplementary proofs."
+reproduction_scope = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+public_at_freeze = true
+public_sources = ["https://papers.neurips.cc/paper_files/paper/2020/hash/d530d454337fb09964237fecb4bea6ce-Abstract.html"]
+
+[[references]]
+id = "SONG_OGT_V4"
+title = "Song et al., Optimal Gradient Tracking for Decentralized Optimization, arXiv:2110.05282v4"
+roles = ["reproduction", "strength"]
+source_anchor = "Entire version for reproduction; OGT provides supplemental comparisons only under its compatible assumptions and costs."
+source_section = "Rubric lines 87–101,105,110,113,123."
+url = "https://arxiv.org/abs/2110.05282v4"
+comparison_scope = "Supplemental comparisons of submissions building on OGT only, with its output and expected costs aligned. OPAPC remains the fixed B/C comparator."
+path = "../references/fdc3acf03e87e511b1743252162e9dea584399c16026aa5d33b8256530536919.txt"
+sha256 = "fdc3acf03e87e511b1743252162e9dea584399c16026aa5d33b8256530536919"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2110.05282v4; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2110.05282v4"
+reproduction_scope = "The fixed Song et al. v4 paper in the five-paper set."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2110.05282v4"]
+
+[[references]]
+id = "SCAMAN_ICML"
+title = "Scaman et al., Optimal Algorithms for Smooth and Strongly Convex Distributed Optimization in Networks, ICML 2017, PMLR 70:3027–3036"
+roles = ["reproduction"]
+source_anchor = "Entire proceedings paper for reproduction. Supplemental lower-bound and oracle-model context only, with its oracle restrictions."
+source_section = "Rubric lines 87–101,105,111–113,123."
+url = "https://proceedings.mlr.press/v70/scaman17a.html"
+path = "../references/3d64e86f1597efeca9f06bbe22a1aedc8f81eac96d0e9cec0e80f83577931166.txt"
+sha256 = "3d64e86f1597efeca9f06bbe22a1aedc8f81eac96d0e9cec0e80f83577931166"
+source_kind = "original_proceedings_text"
+edition = "Frozen ICML 2017 conference text."
+reproduction_scope = "The fixed Scaman et al. ICML 2017 paper in the five-paper set."
+public_at_freeze = true
+public_sources = ["https://proceedings.mlr.press/v70/scaman17a.html"]

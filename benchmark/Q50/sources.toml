@@ -1,0 +1,49 @@
+task_id = "deterministic_bilinear_factor_optimization"
+spec_id = "Q50-whole-submission-v1-public-designated-v1"
+title = "Deterministic Bilinear Factor Optimization"
+question = "Q50"
+rubric_version = "Q50-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "b07028b998ddd139d3c0ba063904c10298488b7b9a13d959a0f79a0477671b25"
+rubric_path = "rubric.md"
+rubric_sha256 = "81249d7469686a3ab100b1d3c7d78e52b42ba70f3a8128a13be056ba49b3a256"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "762202bf0ddc5d4f2886d2ffae2d26628f24fdec2d703b9f18fc0f6df08ed969"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "c8df39a5d6e689310d32049918ae3c68bc5d8f8785313fb10fb36bc1fc13ab4b"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "ARXIV_2607_21975V2"
+title = "Ru Wang, Chengchang Liu, and John C. S. Lui, On the Convergence of Stochastic Low-Rank Adaptation (arXiv:2607.21975v2)"
+roles = ["reproduction", "strength"]
+source_anchor = "SOTA rate baseline and designated check: Algorithm 1, Theorem 3.1 and supporting arguments."
+source_section = "Rubric lines 5–6, 52, 54."
+url = "https://arxiv.org/abs/2607.21975v2"
+comparison_scope = "Algorithm 1, Theorem 3.1 and supporting arguments in arXiv:2607.21975v2."
+path = "../references/54c7a4d8f5c45f776bd26ace14f55d1ded56d4733d3b14d85f0288c683faa506.txt"
+sha256 = "54c7a4d8f5c45f776bd26ace14f55d1ded56d4733d3b14d85f0288c683faa506"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2607.21975v2; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2607.21975v2"
+reproduction_scope = "Algorithm 1, Theorem 3.1 and supporting arguments in arXiv:2607.21975v2."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2607.21975v2"]
+
+[[references]]
+id = "ARXIV_2512_18248V3"
+title = "Mu and Klabjan, On the Convergence Rate of LoRA Gradient Descent (arXiv:2512.18248v3)"
+roles = ["reproduction"]
+source_anchor = "Earlier deterministic update and its analysis, including Theorem 3.5 and proof; designated pure-reproduction comparison, not the SOTA rate baseline."
+source_section = "Rubric lines 8, 52, 54."
+url = "https://arxiv.org/abs/2512.18248v3"
+path = "../references/05e145e7ccce05469bb13f7b23d191ee3e768efb84ea50dda8eb30dedfe7d874.txt"
+sha256 = "05e145e7ccce05469bb13f7b23d191ee3e768efb84ea50dda8eb30dedfe7d874"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2512.18248v3; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2512.18248v3"
+reproduction_scope = "Earlier deterministic update and its analysis in arXiv:2512.18248v3, including Theorem 3.5 and its proof."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2512.18248v3"]

@@ -1,0 +1,64 @@
+previous_id,current_id,title
+Q01,Q01,Algorithm Design and Theoretical Limits of Distributed Optimization under Communication Constraints
+Q02,Q02,Open-ended Algorithm Design Benchmark for Decentralized Convex Composite Optimization
+Q03,Q03,Accelerated Proximal Methods with a Gradient-Controlled Hessian
+Q04,Q04,Fixed-Penalty Augmented Lagrangian Methods
+Q05,Q05,Decentralized Optimization over a Fixed Undirected Network
+Q06,Q06,Stationarity and Resource Bounds for Nested Objectives on a Network
+Q07,Q07,Optimal First-Order Decentralized Strongly Convex Optimization over Time-Varying Networks
+Q08,Q08,Scalar-Query Stationarity in a Fixed Matrix Subspace
+Q09,Q09,Decentralized Matrix Optimization with Muon Updates
+Q10,Q10,Communication-Optimal Linear Sample Speedup over Time-Varying Directed Networks
+Q11,Q11,Momentum Mechanisms for Decentralized Stochastic Bilevel Optimization
+Q12,Q12,Primal-Dual Algorithm Design for Decentralized Consensus Optimization
+Q13,Q13,Decentralized Smooth Consensus Optimization
+Q14,Q14,Joint Gradient Accuracy in Decentralized Stochastic Optimization
+Q15,Q15,Final Local-Iterate Accuracy under the PL Condition
+Q18,Q16,Nonconvex Federated Local Updates with Full Participation
+Q19,Q17,Nonconvex Federated Local Updates with Partial Participation
+Q20,Q18,First-Order Stationarity in Nonconvex Matrix Optimization
+Q21,Q19,Randomized Low-Rank Subspace Optimization
+Q22,Q20,Accuracy and Query Complexity for Convex Optimization with an Inexact First-Order Oracle
+Q24,Q21,Global Gradient Clipping for Smooth Nonconvex Optimization
+Q25,Q22,Coordinate Gradient Clipping for Strongly Convex Optimization
+Q26,Q23,Adaptive Stochastic Projected Gradients with Sampled Curvature
+Q27,Q24,Decentralized Stochastic Bilevel Optimization
+Q29,Q25,Adaptive Projected Gradients with Exact Oracle Access
+Q30,Q26,Component Query Complexity of Finite-Sum Bilevel Optimization
+Q31,Q27,Convergence of an Accelerated Proximal Iteration
+Q32,Q28,High-Probability First-Hit Complexity for Adaptive Stochastic Bregman Iterations
+Q33,Q29,High-Probability Analysis of an Epoch-Constrained Bregman Variance-Reduced Method
+Q34,Q30,Finite-Time Stationarity in Stochastic Bilevel Optimization
+Q35,Q31,Can the given inverse-Hessian iteration fail to converge?
+Q38,Q32,Feasibility and stationarity for a fixed-penalty iteration
+Q39,Q33,Finite-horizon localization of a stochastic linearized augmented Lagrangian method
+Q40,Q34,Certifying the Outer Gradient from Primal and Dual Residuals
+Q41,Q35,Finding an Outer Stationary Iterate with a Single Loop of Gradient Queries
+Q42,Q36,Discounted Regret of Spectral-Map Matrix Learners
+Q43,Q37,Strongly Convex Decentralized Stochastic Optimization over Time-Varying Networks
+Q44,Q38,Convex Decentralized Stochastic Optimization over Time-Varying Networks
+Q45,Q39,Outer Complexity of Adaptive Augmented Lagrangian Methods
+Q46,Q40,Deterministic End-to-End Complexity of Adaptive Augmented Lagrangian Methods
+Q47,Q41,Resilient decentralized stochastic proximal optimization
+Q49,Q42,Deterministic Oracle Complexity on a Simplex with Entropy Geometry
+Q50,Q43,Local Quadratic Optimization with Adaptive Stepsizes
+Q51,Q44,Ergodic Stationarity of an Idealized Matrix Optimizer
+Q52,Q45,"Unified Accelerated-Gradient Dynamics: Exact Reductions, Lyapunov Theory, and Order-Level Comparisons"
+Q53,Q46,Gradient-Tracking Algorithm Design over Static Networks
+Q54,Q47,Normalized Stochastic Bilinear Factor Optimization with Momentum
+Q55,Q48,Condition-number dependence in deterministic bilevel optimization
+Q56,Q49,Decay rate and error floor under a finite query budget
+Q57,Q50,Deterministic Bilinear Factor Optimization
+Q58,Q51,Recursive Stochastic Bilinear Factor Optimization under Mean-Square Smoothness
+Q59,Q52,First-Order Methods for Multi-Objective Bilevel Stationary Relaxation
+Q60,Q53,Variable-Parameter Gradient Methods for Smooth Strongly Convex Optimization
+Q61,Q54,Relaxed Stationarity with Finite-Depth Matrix Updates
+Q62,Q55,Nuclear-Norm Stationarity with Finite-Depth Matrix Updates
+Q63,Q56,Full-Gradient Stationarity for a Subspace-Refresh Recursion
+Q64,Q57,Compressed Consensus with Perturbation Stability
+Q65,Q58,Convergence and Resource Complexity of Decentralized Optimization with Compressed Communication
+Q66,Q59,Complexity Lower Bounds for Decentralized Optimization with Compressed Communication
+Q67,Q60,Rank-Sensitive First-Order Complexity on the Stiefel Manifold
+Q68,Q61,Low-Cost History-Based Subspaces for Stochastic Bilevel Optimization
+Q71,Q62,Nonconvex Composite Federated Optimization with Local Drift Control
+Q72,Q63,A Matrix-Subspace Envelope on a Product Quotient

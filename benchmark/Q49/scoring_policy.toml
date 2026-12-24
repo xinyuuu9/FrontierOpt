@@ -1,0 +1,21 @@
+schema_version = "frontieropt-scoring-policy/v1"
+task_id = "stochastic_bilevel_finite_budget"
+rubric_sha256 = "1628601511044269fd3453740eb5b9bcdd127024c9e398f9d238be61e78c2620"
+base_points = 10
+max_points = 100
+item_ids = ["A", "B1", "B2", "C"]
+reproduction_gate_id = "G3"
+comparison_item_ids = ["A", "B1", "B2", "C"]
+independent_award_ids = []
+source = "rubric.md"
+source_anchor = "Score table and task-specific eligibility rules in rubric.md"
+comparison_policy = "comparison-optimality-midpoint/v1"
+math_policy = "whole-submission/v1"
+question = "Q49"
+reproduction_policy = "public-designated/v1"
+
+[neutral_points]
+A = 10
+B1 = 5
+B2 = 5
+C = 10

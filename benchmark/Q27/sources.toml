@@ -1,0 +1,32 @@
+task_id = "accelerated_proximal_iterations"
+spec_id = "Q27-whole-submission-v1-public-designated-v1"
+title = "Convergence of an Accelerated Proximal Iteration"
+question = "Q27"
+rubric_version = "Q27-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "ac671d5b817cba0366d20b2dc763f16f3e4b906a2845fa35088366de4dc06f94"
+rubric_path = "rubric.md"
+rubric_sha256 = "6014662cf1d18c68780ebe61cd8bd11422d7d6759e618cd94bb7efbb96cb6847"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "3ccb574ea7880d1a48d28032ce9b77717746e34d2a0193d2802c813d6c8c2a81"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "3cde50a636056b1c486ce601aadd61d3b69b4d11c6396c8c24d6c60224d17674"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "BECK_TEBOULLE_2009"
+title = "Beck and Teboulle, A Fast Iterative Shrinkage-Thresholding Algorithm for Linear Inverse Problems, SIAM Journal on Imaging Sciences 2 (2009), 183–202"
+roles = ["reproduction", "strength"]
+source_anchor = "The sole designated publication, particularly §§2–4 and Theorem 4.4, covers both curvature regimes; direct algebraic conversions are included for reproduction. Strength uses the last accepted output and explicit conversions including unrestricted L0."
+source_section = "Rubric lines 9, 11, 13, 15, 17–21, 23, 25–29, 31, 54."
+url = "https://doi.org/10.1137/080716542"
+comparison_scope = "Sections 2–4 and Theorem 4.4, applicable to fixed and adaptive curvature, with the rubric's explicit output and work conversions."
+path = "../references/a0f599ca99521db86f8cdae55c030043f2ca5a5ba37ca08eb15467d26ff78c93.txt"
+sha256 = "a0f599ca99521db86f8cdae55c030043f2ca5a5ba37ca08eb15467d26ff78c93"
+source_kind = "publication_text"
+edition = "Text from the designated publisher/author PDF."
+reproduction_scope = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+public_at_freeze = true
+public_sources = ["https://doi.org/10.1137/080716542"]

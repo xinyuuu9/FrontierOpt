@@ -1,0 +1,40 @@
+task_id = "federated_local_updates_full_participation"
+spec_id = "Q16-whole-submission-v1-public-designated-v1"
+title = "Nonconvex Federated Local Updates with Full Participation"
+question = "Q16"
+rubric_version = "Q16-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "3fc800fbdba5158e14527f9a504ddb2b954d68775eacf613e135534c7e7e220c"
+rubric_path = "rubric.md"
+rubric_sha256 = "14e681fee858a7a0ac615e2020cb1673e4009e94135852767483b31e48854b21"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "bd71f8b587f102093520d8cc80c13d9fbc5e925cf658fce7096c1a0e56bba766"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "0e23c05ea97e83905b48cea34db09d58f21c0001b2239792481c1156ffe2d47a"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "FEDAVG_M_THM1_V3"
+title = "Ziheng Cheng, Xinmeng Huang, Pengfei Wu and Kun Yuan. Momentum Benefits Non-IID Federated Learning Simply and Provably. arXiv:2306.16504v3 — FedAvg-M strength comparison"
+path = "../references/1977156d2d7b95ce2d444048746c1945e2ec19af80f23a506ac6f38b48064e77.txt"
+sha256 = "1977156d2d7b95ce2d444048746c1945e2ec19af80f23a506ac6f38b48064e77"
+roles = ["strength"]
+source_anchor = "Algorithm 1 and Theorem 1, with Assumptions 1 and 3 and Appendix B.1, Theorem 11 and PDF (5). Apply rubric lines 9–36 and 48–52 for tuning inputs, squared accuracy and matched resource costs."
+url = "https://arxiv.org/abs/2306.16504v3"
+tex_url = "https://arxiv.org/src/2306.16504v3"
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2306.16504v3"]
+
+[[references]]
+id = "CHENG_2024_V3"
+title = "Ziheng Cheng, Xinmeng Huang, Pengfei Wu and Kun Yuan. Momentum Benefits Non-IID Federated Learning Simply and Provably. arXiv:2306.16504v3"
+path = "../references/7477c2cc1b532df7115c1f0ce6acf5c4a94942cc11893363fce4c6d090fe8335.txt"
+sha256 = "7477c2cc1b532df7115c1f0ce6acf5c4a94942cc11893363fce4c6d090fe8335"
+roles = ["reproduction"]
+source_anchor = "Whole designated v3 paper including its appendices. Compare all applicable results to the submission and its stated hypotheses. Rubric lines 7 and 40."
+url = "https://arxiv.org/abs/2306.16504v3"
+tex_url = "https://arxiv.org/src/2306.16504v3"
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2306.16504v3"]

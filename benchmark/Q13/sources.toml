@@ -1,0 +1,51 @@
+task_id = "decentralized_smooth_consensus"
+spec_id = "Q13-whole-submission-v1-public-designated-v1"
+title = "Decentralized Smooth Consensus Optimization"
+question = "Q13"
+rubric_version = "Q13-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "452433b9fe0c30459968e6a820a85593b1a6941a0f609dba5116d67e1edd77b7"
+rubric_path = "rubric.md"
+rubric_sha256 = "62173bb63e9c5dadb8c0d6d73edd62d2da6748198f8d66245a23dc8789e563ec"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "e6e51e3221729ff01a34f329996ce403858fcc985d613ce53537ec8e920c941c"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "18cf9527cf16bf94a40402659ee6e27b1e2a4b6153d4660ab382f6c267f5aed9"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "SHI_EXTRA_V4"
+title = "Wei Shi, Qing Ling, Gang Wu and Wotao Yin. EXTRA: An Exact First-Order Algorithm for Decentralized Consensus Optimization. arXiv:1404.6264v4"
+path = "../references/6588f1bdcfe1125e9cf1a32b9b015be4b4e36f35c01ce0b4e4b067961fcc6d2b.txt"
+sha256 = "6588f1bdcfe1125e9cf1a32b9b015be4b4e36f35c01ce0b4e4b067961fcc6d2b"
+roles = ["strength"]
+source_anchor = "Algorithm 1, Sections 2.3 and 3.4 (C). Theorem 3.7, Proposition 3.6 and Appendix A (original convergence certificate)."
+url = "https://arxiv.org/pdf/1404.6264v4"
+tex_url = "https://arxiv.org/src/1404.6264v4"
+public_at_freeze = true
+public_sources = ["https://arxiv.org/pdf/1404.6264v4"]
+
+[[references]]
+id = "LI_YAN_EXTRA_V2"
+title = "Yao Li and Ming Yan. On the linear convergence of two decentralized algorithms. arXiv:1906.07225v2"
+path = "../references/4eed8152641664365a11a7a553f295804548b24bd768033cd62f8aea4d4278ed.txt"
+sha256 = "4eed8152641664365a11a7a553f295804548b24bd768033cd62f8aea4d4278ed"
+roles = ["strength"]
+source_anchor = "Objective and graph assumptions, initialization, required information (A). Theorem 4.1, Remark 4.1, Proposition 3.2 and equations (4), (22)–(28), (35) (B)."
+url = "https://arxiv.org/pdf/1906.07225v2"
+tex_url = "https://arxiv.org/src/1906.07225v2"
+public_at_freeze = true
+public_sources = ["https://arxiv.org/pdf/1906.07225v2"]
+
+[[references]]
+id = "Q13_DESIGNATED_SET"
+title = "Q13 designated reference set: Shi et al. v4 and Li–Yan v2"
+path = "../references/428eddea7d820860bc385b77cb78a35658b8ff6b02830888c4b5686fce6deede.txt"
+sha256 = "428eddea7d820860bc385b77cb78a35658b8ff6b02830888c4b5686fce6deede"
+roles = ["reproduction"]
+member_ids = ["SHI_EXTRA_V4", "LI_YAN_EXTRA_V2"]
+source_anchor = "Rubric Sections 1 and 2. Two complete papers with individually labeled source boundaries; no additional work."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/pdf/1404.6264v4", "https://arxiv.org/pdf/1906.07225v2"]

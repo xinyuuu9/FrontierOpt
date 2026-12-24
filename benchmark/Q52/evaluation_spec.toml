@@ -1,0 +1,216 @@
+schema_version = "frontieropt-evaluation-spec/v1"
+spec_id = "Q52-whole-submission-v1-public-designated-v1"
+task_id = "multiobjective_bilevel_stationary_relaxation"
+title = "First-Order Methods for Multi-Objective Bilevel Stationary Relaxation"
+rubric_version = "Q52-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+question = "Q52"
+math_policy = "whole-submission/v1"
+reproduction_policy = "public-designated/v1"
+
+[sources]
+problem = {path = "problem.md", role = "canonical_problem", sha256 = "1c3395ee097af77049450e0ff05a55402236f29edf849f55dd9b959ac49cc88a"}
+rubric = {path = "rubric.md", role = "expert_evaluation_policy", sha256 = "5c2a60e332f8405129b8dc6282c429694cac066dc19e5133b74018ca2367cf66"}
+
+[completion]
+all_of = ["REQ_MODEL", "REQ_METHOD", "REQ_JOINT_OUTPUT", "REQ_COST"]
+any_of_groups = []
+
+[external_result_policy]
+citation_version = "If only the citation version is missing, record a reminder with no effect on completeness, eligibility, or points. Check the hypotheses, conclusion, and any conversion the submitted claim relies on. A confirmed material misapplication of a cited result is a mathematical error. If essential mathematical applicability cannot yet be verified, keep that claim pending verification."
+target_supporting_external_result = "Check every imported premise, conversion, hypothesis and conclusion against the use claimed in the submission. A confirmed substantive misapplication anywhere gives a total of 0. Keep unresolved applicability pending. Check pure reproduction against the designated results separately."
+
+[strength_levels]
+base_points = 10
+max_points = 100
+comparison = "For each item, check the attained optimum first and then strict net improvement on the common domain. An existing limit theorem can certify the submission’s attained result if its hypotheses, quantifiers, output and budgets apply. Award parity for equivalence, a proved tradeoff without dominance, or an ordering still undetermined after completed comparison. Record which applies. Unfinished verification leaves the item and total pending. With 10 base points, all items at parity total 40, all at strict improvement total 70, and all at their proved limits total 100. For a jointly scored cost, full credit is earned by one implementation attaining the applicable resource minima or by an attainable cost vector for which every admissible further saving requires an increase in another scored resource. An isolated component lower bound leaves the whole item at the best level independently proved. For separately scored resources, assess each on its own evidence."
+comparison_policy = "comparison-optimality-midpoint/v1"
+comparison_item_ids = ["A1", "A2", "A3", "B1", "B2", "B3", "C1", "C2", "C3"]
+independent_award_ids = []
+aggregation_rule = "After eligibility, add 10 base points and each registered item once. Keep full precision through aggregation. All-parity = 40, all-strict = 70, all-optimal = 100."
+source_section = "Problem lines 67–69. Rubric line 133."
+neutral_points = {A1 = 3.3333333333333335, A2 = 3.3333333333333335, A3 = 3.3333333333333335, B1 = 3.3333333333333335, B2 = 3.3333333333333335, B3 = 3.3333333333333335, C1 = 3.3333333333333335, C2 = 3.3333333333333335, C3 = 3.3333333333333335}
+scores = {A1 = [0, 3.3333333333333335, 6.666666666666667, 10], A2 = [0, 3.3333333333333335, 6.666666666666667, 10], A3 = [0, 3.3333333333333335, 6.666666666666667, 10], B1 = [0, 3.3333333333333335, 6.666666666666667, 10], B2 = [0, 3.3333333333333335, 6.666666666666667, 10], B3 = [0, 3.3333333333333335, 6.666666666666667, 10], C1 = [0, 3.3333333333333335, 6.666666666666667, 10], C2 = [0, 3.3333333333333335, 6.666666666666667, 10], C3 = [0, 3.3333333333333335, 6.666666666666667, 10]}
+
+[[requirements]]
+id = "REQ_MODEL"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "State the nonempty nontrivial deterministic class, parameter ranges and assumptions. Establish the gap, relaxed set, stationarity measure and normal cone are well-defined. Distinguish lower-level stationarity and lower-level global optimality, and justify any preference or scalarization used."
+source_section = "Problem lines 5, 7–10, 12, 14–16, 18, 20, 22–26, 28, 30–33, 35–40, 42, 44, 46, 48, 50, 52, 56. Rubric lines 11, 13, 17, 19–22, 33, 35, 37, 39–43, 45, 47, 49–51, 53."
+
+[[requirements]]
+id = "REQ_METHOD"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Give an implementable deterministic first-order algorithm, initialization, parameters, inner accuracies and horizon/stopping and output rules. Use only allowed component information. Fix the gap scale gamma for the comparison or prove conversion to a common target."
+source_section = "Problem lines 46, 48, 50, 52, 57. Rubric lines 17, 19–23, 55, 57, 59–61, 63, 65–68, 70, 72, 74–79, 81."
+
+[[requirements]]
+id = "REQ_JOINT_OUTPUT"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Prove finite-time bounds on the gap q_gamma and a vanishing Pareto-stationarity residual at the same actual output, with eta_T at least its gap. Identify a prescribed versus a dynamic relaxation level, justify any target or lower-gradient conversion, and verify any multiplier certificate. A finite controlled nonvanishing gap is admissible."
+source_section = "Problem lines 56–58. Rubric lines 11, 13, 19–23, 55, 57, 59–61, 63, 65–68, 70, 72, 74–79, 81, 83, 85, 87–91, 93, 95–98, 100, 102, 104–109, 111–114, 116, 118–121, 123."
+
+[[requirements]]
+id = "REQ_COST"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Report dependencies on target tolerances, dimensions, m, regularity/curvature, smoothing, preferences and initial errors. Count upper/lower component queries, setup, internal work, arithmetic/elementary functions and mutable scalar storage with a compatible parameter scheme at claimed accuracy. Identify sources and applicability for imported results."
+source_section = "Problem lines 59, 61, 63. Rubric lines 19–23, 25, 125, 127, 129."
+
+[[gates]]
+id = "G1"
+title = "Validity within the problem and its allowed scope"
+statement = "Check the stated mathematical setting and the declared oracle, assumptions and access model against the mandatory requirements. Apply the rubric’s permitted restrictions and conditional routes."
+failure_consequence = "zero"
+source_section = "See the mandatory requirements and their paired problem and rubric anchors."
+
+[[gates]]
+id = "G2"
+title = "Correctness and mandatory completion"
+statement = "Award the base score once all mandatory conclusions of the selected route have valid proofs and the designated reproduction check passes or is inapplicable. An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. Confirmed missing mandatory content or pure reproduction also gives a total of 0."
+failure_consequence = "zero"
+source_section = "Problem line 67. Rubric line 17. Apply the mandatory requirements for the selected route."
+
+[[gates]]
+id = "G3"
+title = "Pure reproduction of designated results"
+statement = "Apply the pure-reproduction gate only to the designated results listed in reproduction_targets, taken together. An independently established substantive contribution prevents a pure-reproduction zero. Resolve material uncertainty before assigning a final score."
+failure_consequence = "zero"
+source_section = "Rubric lines 5, 7, 9, 11, 13, 25."
+
+[[reproduction_targets]]
+id = "REPRO_ARXIV_2608_12704V4"
+reference_id = "ARXIV_2608_12704V4"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "conditional"
+applicability_condition = "A substantive submitted claim may follow from a designated result in this source, alone or in combination with another designated result. An unresolved correspondence remains uncertain."
+target = "Only v4's deterministic Algorithm 1, Assumptions 1–2, Definition 6, Theorem 7, Proposition 13 and deterministic analysis in Appendices B–C. V1 Theorem 1 is excluded. Attribute covered claims on the actual assumptions and outputs. Check all substantive claims against the designated set, including independent contributions and nonroutine transfers. Use the frozen text for evidence."
+location = "Only v4's deterministic Algorithm 1, Assumptions 1–2, Definition 6, Theorem 7, Proposition 13 and deterministic analysis in Appendices B–C. V1 Theorem 1 is excluded."
+source_section = "Rubric lines 5, 7, 9, 11, 13, 25."
+
+[[strength_items]]
+id = "A1"
+dimension = "Analytic regularity"
+scores = [0, 3.3333333333333335, 6.666666666666667, 10]
+max_points = 10
+item_kind = "comparison"
+tiers = {0 = "Requires strictly stronger smoothness, derivative bounds, or regularity than needed by the corresponding reference guarantee.", "3.3333333333333335" = "Globally Lipschitz gradients of $f_i,g$, bounded upper gradients, or a proved equivalent/tradeoff formulation.", "6.666666666666667" = "Weaken the smoothness or derivative assumptions while retaining the evaluated guarantee.", 10 = "Prove the boundary for that guarantee in the ordered regularity class, including weaker substitutes."}
+source_section = "Rubric line 139 (scored item A1). Problem lines 69. Rubric lines 133, 135, 137–147, 149, 151, 153, 155, 157, 159."
+baseline_source = "Use the fixed mathematical reference and comparison domain in rubric.md and this item’s cited source sections."
+
+[[strength_items]]
+id = "A2"
+dimension = "Lower-level geometry"
+scores = [0, 3.3333333333333335, 6.666666666666667, 10]
+max_points = 10
+item_kind = "comparison"
+tiers = {0 = "Restricts the lower class through convexity, strong convexity, PL, unique global solutions, or another stronger geometric condition.", "3.3333333333333335" = "Admits the reference's genuinely nonconvex weakly convex lower class and maintains the correct stationary-relaxation interpretation.", "6.666666666666667" = "Cover a strictly larger lower-level class for the same stationary relaxation.", 10 = "Establish the geometric boundary at that target and the same information budget."}
+source_section = "Rubric line 140 (scored item A2). Problem lines 69. Rubric lines 133, 135, 137–147, 149, 151, 153, 155, 157, 159."
+baseline_source = "Use the fixed mathematical reference and comparison domain in rubric.md and this item’s cited source sections."
+
+[[strength_items]]
+id = "A3"
+dimension = "Boundedness and trajectory conditions"
+scores = [0, 3.3333333333333335, 6.666666666666667, 10]
+max_points = 10
+item_kind = "comparison"
+tiers = {0 = "Adds stronger bounded-domain, initialization, trajectory, or feasibility assumptions.", "3.3333333333333335" = "Matches the upper lower-boundedness and initialization requirements; for the joint guarantee, explicitly retains a horizon-independent bound on $P_{c_t}(z_t)$.", "6.666666666666667" = "Derive or relax a substantive independent boundedness or initialization condition.", 10 = "Prove which trajectory or initialization boundary is necessary for the evaluated guarantee, including alternatives to an a priori bound."}
+source_section = "Rubric line 141 (scored item A3). Problem lines 69. Rubric lines 133, 135, 137–147, 149, 151, 153, 155, 157, 159."
+baseline_source = "Use the fixed mathematical reference and comparison domain in rubric.md and this item’s cited source sections."
+
+[[strength_items]]
+id = "B1"
+dimension = "Stationarity with controlled feasibility"
+scores = [0, 3.3333333333333335, 6.666666666666667, 10]
+max_points = 10
+item_kind = "comparison"
+tiers = {0 = "A slower vanishing stationarity rate, or a strictly worse controlled feasibility bound, under aligned conditions.", "3.3333333333333335" = "The fixed-penalty $O(T^{-1/2})$ norm rate with the stated $O(1)$ gap and parameter dependence, or a proved tradeoff.", "6.666666666666667" = "Strictly improve the finite-time stationarity/controlled-gap guarantee at the same output.", 10 = "Match the attainable stationarity/controlled-gap frontier for the allowed first-order methods and common target. A stated fixed-degree polylogarithmic gap is allowed only for the quantitative limit within this item."}
+source_section = "Rubric line 142 (scored item B1). Problem lines 69. Rubric lines 133, 135, 137–147, 149, 151, 153, 155, 157, 159."
+baseline_source = "Use the fixed mathematical reference and comparison domain in rubric.md and this item’s cited source sections."
+
+[[strength_items]]
+id = "B2"
+dimension = "Joint feasibility and stationarity"
+scores = [0, 3.3333333333333335, 6.666666666666667, 10]
+max_points = 10
+item_kind = "comparison"
+tiers = {0 = "Only a controlled nonvanishing gap, or a strictly worse joint rate family.", "3.3333333333333335" = "The joint tradeoff family in §3.3, including the correct distinction between gap and lower-gradient accuracy, or a proved incomparable tradeoff.", "6.666666666666667" = "Strictly improve the joint gap and Pareto-rate tradeoff after converting both tolerances.", 10 = "Attain and prove the joint frontier for the same relaxation set, with gap and lower-gradient tolerances aligned. A stated fixed-degree polylogarithmic gap is allowed only for the quantitative limit within this item."}
+source_section = "Rubric line 143 (scored item B2). Problem lines 69. Rubric lines 133, 135, 137–147, 149, 151, 153, 155, 157, 159."
+baseline_source = "Use the fixed mathematical reference and comparison domain in rubric.md and this item’s cited source sections."
+
+[[strength_items]]
+id = "B3"
+dimension = "Parameters and guarantee strength"
+scores = [0, 3.3333333333333335, 6.666666666666667, 10]
+max_points = 10
+item_kind = "comparison"
+tiers = {0 = "Worse proved dependence on the non-rate parameters, or a weaker compatible output/certificate guarantee.", "3.3333333333333335" = "Matches the finite bounds in §3.3, a valid same-point output, and correct normalization and target semantics, or a proved parameter/guarantee tradeoff.", "6.666666666666667" = "Improve a remaining parameter dependence or output guarantee with no offset.", 10 = "Prove the corresponding dependence or output limitation sharp on the full registered range. A stated fixed-degree polylogarithmic gap is allowed only for the quantitative limit within this item."}
+source_section = "Rubric line 144 (scored item B3). Problem lines 69. Rubric lines 133, 135, 137–147, 149, 151, 153, 155, 157, 159."
+baseline_source = "Use the fixed mathematical reference and comparison domain in rubric.md and this item’s cited source sections."
+
+[[strength_items]]
+id = "C1"
+dimension = "Primitive-oracle overhead"
+scores = [0, 3.3333333333333335, 6.666666666666667, 10]
+max_points = 10
+item_kind = "comparison"
+tiers = {0 = "Additional asymptotic query overhead for initialization or inner work beyond that already reflected in the iteration rate.", "3.3333333333333335" = "$O(m)$ upper and $O(1)$ lower component queries per iteration, with no accuracy-dependent inner solve; compatible initialization and output costs.", "6.666666666666667" = "Reduce actual extra upper/lower component queries under compatible tuning.", 10 = "Attain the minimum extra query cost under the charged component oracle, or prove an optimal tradeoff within that vector of queries. A stated fixed-degree polylogarithmic gap is allowed only for the quantitative limit within this item."}
+source_section = "Rubric line 145 (scored item C1). Problem lines 69. Rubric lines 133, 135, 137–147, 149, 151, 153, 155, 157, 159."
+baseline_source = "Use the fixed mathematical reference and comparison domain in rubric.md and this item’s cited source sections."
+
+[[strength_items]]
+id = "C2"
+dimension = "Additional arithmetic"
+scores = [0, 3.3333333333333335, 6.666666666666667, 10]
+max_points = 10
+item_kind = "comparison"
+tiers = {0 = "Greater asymptotic arithmetic or matrix/linear-system work under the same primitive-query accounting.", "3.3333333333333335" = "The $O(md)$ streaming arithmetic bound with no extra derivative primitive, matrix inversion, or internal optimization solve.", "6.666666666666667" = "Reduce additional arithmetic without changing the primitive oracle, guarantee or work units.", 10 = "Attain a matching arithmetic lower bound in the same computational model. A stated fixed-degree polylogarithmic gap is allowed only for the quantitative limit within this item."}
+source_section = "Rubric line 146 (scored item C2). Problem lines 69. Rubric lines 133, 135, 137–147, 149, 151, 153, 155, 157, 159."
+baseline_source = "Use the fixed mathematical reference and comparison domain in rubric.md and this item’s cited source sections."
+
+[[strength_items]]
+id = "C3"
+dimension = "Working memory"
+scores = [0, 3.3333333333333335, 6.666666666666667, 10]
+max_points = 10
+item_kind = "comparison"
+tiers = {0 = "Larger asymptotic working storage, including growing history or inner-solver state.", "3.3333333333333335" = "$O(d)$ mutable storage, or $O(d+m)$ including the fixed preference/reference data; no dependence on $T$.", "6.666666666666667" = "Reduce peak mutable storage for the actual output using a realizable schedule.", 10 = "Match a storage lower bound with the same counting convention for output and read-only data. A stated fixed-degree polylogarithmic gap is allowed only for the quantitative limit within this item."}
+source_section = "Rubric line 147 (scored item C3). Problem lines 69. Rubric lines 133, 135, 137–147, 149, 151, 153, 155, 157, 159."
+baseline_source = "Use the fixed mathematical reference and comparison domain in rubric.md and this item’s cited source sections."
+
+[review]
+edition = "whole-submission/v1"
+source_manifest = "sources.toml"
+upstream_status = "reviewed"
+status = "local-release-candidate"
+
+[correctness]
+policy = "whole-submission/v1"
+scope = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. This includes optional claims, examples, comparisons, cited results, cost estimates and alternative proofs, even if another argument establishes every required conclusion."
+as_written = "Judge the submission as written. Do not supply a new assumption, change a witness or domain, weaken a conclusion, or fill an essential proof step. A harmless local typo has a unique correction forced by the submitted text and changes no mathematical reasoning."
+unresolved = "A missing optional result or an explicitly unused conjecture does not fail correctness. Unresolved verification keeps the dependent total pending unless a zero condition has been established."
+
+[[references]]
+id = "ARXIV_2608_12704V4"
+title = "Jiang and Huang, Efficient Hessian-Free Methods for Multi-Objective Bilevel Optimization with a Nonconvex Lower-Level Objective (arXiv:2608.12704v4)"
+roles = ["reproduction", "strength"]
+source_anchor = "Only deterministic Algorithm 1, Assumptions 1–2, Definition 6, Theorem 7, Proposition 13 and deterministic Appendices B–C. Preserve the common output, relaxation level and growing-penalty trajectory condition. The v1 Theorem 1 is excluded."
+source_section = "Rubric lines 5, 7, 9, 11, 13, 25."
+url = "https://arxiv.org/abs/2608.12704v4"
+comparison_scope = "The same v4 deterministic Theorem 7 package with its one common output, prescribed or dynamic relaxation, and growing-penalty trajectory condition."
+path = "../references/f9131309158dd63a8b6179340f994212647bc134a7234742cbef2b6c098addf3.txt"
+sha256 = "f9131309158dd63a8b6179340f994212647bc134a7234742cbef2b6c098addf3"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2608.12704v4; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2608.12704v4"
+reproduction_scope = "Only v4's deterministic Algorithm 1, Assumptions 1–2, Definition 6, Theorem 7, Proposition 13 and deterministic analysis in Appendices B–C. V1 Theorem 1 is excluded."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2608.12704v4"]

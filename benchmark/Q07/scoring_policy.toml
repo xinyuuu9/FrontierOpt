@@ -1,0 +1,20 @@
+schema_version = "frontieropt-scoring-policy/v1"
+task_id = "time_varying_strongly_convex"
+rubric_sha256 = "9a0cff14777e6ef9b7e3f1555c234df4cd3899f6aa42e36f0ea34ef2086d9540"
+base_points = 10
+max_points = 100
+item_ids = ["A", "U", "L", "C"]
+reproduction_gate_id = "G2"
+source = "rubric.md"
+source_anchor = "Score table and task-specific eligibility rules in rubric.md"
+comparison_policy = "comparison-optimality-midpoint/v1"
+comparison_item_ids = ["A", "U", "C"]
+independent_award_ids = ["L"]
+math_policy = "whole-submission/v1"
+question = "Q07"
+reproduction_policy = "public-designated/v1"
+
+[neutral_points]
+A = 10
+U = 10
+C = 10

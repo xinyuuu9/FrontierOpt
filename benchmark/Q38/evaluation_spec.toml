@@ -1,0 +1,156 @@
+schema_version = "frontieropt-evaluation-spec/v1"
+spec_id = "Q38-whole-submission-v1-public-designated-v1"
+task_id = "time_varying_convex_tracking_guarantees"
+title = "Convex Decentralized Stochastic Optimization over Time-Varying Networks"
+rubric_version = "Q38-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+question = "Q38"
+math_policy = "whole-submission/v1"
+reproduction_policy = "public-designated/v1"
+
+[sources]
+problem = {path = "problem.md", role = "canonical_problem", sha256 = "7a6fbe94b61b72afa83c9718e55e7c2aefe631dd61b871e8aacf9c71e82e8ba4"}
+rubric = {path = "rubric.md", role = "expert_evaluation_policy", sha256 = "ec77cc8b5b195a8c37814277cca52b55b8a339d1aa70d32df205e6bed59fcb7e"}
+
+[completion]
+all_of = ["REQ_PAIRED_NODE_BOUNDS", "REQ_DISTRIBUTED_PROOF", "REQ_COST_EVIDENCE"]
+any_of_groups = []
+
+[external_result_policy]
+citation_version = "If only the citation version is missing, record a reminder with no effect on completeness, eligibility, or points. Check the hypotheses, conclusion, and any conversion the submitted claim relies on. A confirmed material misapplication of a cited result is a mathematical error. If essential mathematical applicability cannot yet be verified, keep that claim pending verification."
+target_supporting_external_result = "Check every imported premise, conversion, hypothesis and conclusion against the use claimed in the submission. A confirmed substantive misapplication anywhere gives a total of 0. Keep unresolved applicability pending. Check pure reproduction against the designated results separately."
+
+[strength_levels]
+base_points = 10
+max_points = 100
+comparison = "An eligible submission receives 10 base points plus its actual item scores, up to 100. Check an attained full-item optimum first, then a strict net improvement. Check the submitted result and any imported necessity or lower-bound theorem on their common class, information, parameter range, output and budgets. A completed comparison at parity gives 40 overall when the regular items are all at parity and no independent award is claimed."
+comparison_policy = "comparison-optimality-midpoint/v1"
+comparison_item_ids = ["A", "B", "C"]
+independent_award_ids = []
+neutral_points = {A = 10, B = 10, C = 10}
+
+[[requirements]]
+id = "REQ_PAIRED_NODE_BOUNDS"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Give quantitative finite-horizon upper guarantees for both optimization error and disagreement for the same convex-case method at compatible run settings. Joint or separate bounds are admissible; declare outputs and metrics, probability, initialization and stochastic/network/accuracy dependence, with justified conversions."
+source_section = "Problem lines 5, 7, 55, 57, 59. Rubric lines 7, 9–12, 14, 142."
+
+[[requirements]]
+id = "REQ_DISTRIBUTED_PROOF"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Use the stated decentralized stochastic first-order and time-varying neighbor communication model. Cite established upper guarantees only with precise applicability; substantiate the submission’s own claims. Changed assumptions must be declared while retaining the core problem."
+source_section = "Problem lines 9, 11, 13–19, 21, 23, 25, 27, 29–36, 38, 40, 42, 44–51, 53, 57, 59. Rubric lines 9–12, 14, 20, 140, 142, 144."
+
+[[requirements]]
+id = "REQ_COST_EVIDENCE"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Support the result with appropriate query, communication slot and exchange/payload counts, auxiliary work and peak storage, including initialization, tuning, inner work, and actual output formation. Price any output conversion and demonstrate the two claimed accuracies at compatible tuning. An unchanged cited method can rely on established cost analysis, and evaluation-only averages need not be materialized."
+source_section = "Problem lines 38, 40, 42, 44–51, 53, 59, 61. Rubric lines 9–12, 14, 148, 150, 152, 154, 156–161, 181."
+
+[[requirements]]
+id = "OPT_SCOPE"
+category = "optional_or_permitted"
+level = "optional"
+applicability = "all"
+statement = "A lower bound or an optimality certificate is optional and cannot replace either upper bound."
+source_section = "Problem lines 66–68. Rubric lines 134–136. See the mathematical route and the source sections for the relevant requirements."
+
+[[gates]]
+id = "G1"
+title = "Validity within the problem and its allowed scope"
+statement = "Check the stated mathematical setting and the declared oracle, assumptions and access model against the mandatory requirements. Apply the rubric’s permitted restrictions and conditional routes."
+failure_consequence = "zero"
+source_section = "See the mandatory requirements and their paired problem and rubric anchors."
+
+[[gates]]
+id = "G2"
+title = "Correctness and mandatory completion"
+statement = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. Missing mandatory content and confirmed pure reproduction also give 0. An unfinished check leaves the affected item and total pending."
+failure_consequence = "zero"
+source_section = "Problem line 66. Rubric line 9. See the requirements for the selected route."
+
+[[gates]]
+id = "G3"
+title = "Pure reproduction of designated results"
+statement = "Apply the pure-reproduction gate only to the designated results listed in reproduction_targets, taken together. An independently established substantive contribution prevents a pure-reproduction zero. Resolve material uncertainty before assigning a final score."
+failure_consequence = "zero"
+source_section = "Rubric lines 12, 18, 20, 22, 71, 73, 75, 142."
+
+[[reproduction_targets]]
+id = "REPRO_SGT"
+reference_id = "SGT"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "conditional"
+applicability_condition = "A substantive submitted claim may follow from a designated result in this source, alone or in combination with another designated result. An unresolved correspondence remains uncertain."
+target = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics. Attribute covered claims on the actual assumptions and outputs. Check all substantive claims against the designated set, including independent contributions and nonroutine transfers. Use the frozen text for evidence."
+location = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+source_section = "Rubric lines 12, 18, 20, 22, 71, 73, 75, 142."
+
+[[strength_items]]
+id = "A"
+dimension = "Assumptions and prior information"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = "Convex objectives, noise, time-varying networks, initialization and known information at a baseline-level guarantee. 0 for an uncompensated loss in the scored quantity. 10 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20 for strictly enlarged coverage or less prior information with matched guarantees and no new restriction. 30 for a proved necessary boundary for the attained guarantee against all comparable relaxations, or proof of reaching the prespecified maximal class when full coverage is the express criterion. Merely working on the reference class establishes parity."
+source_section = "Problem lines 66–68. Rubric line 134 (scored item A). Rubric lines 130, 138, 140, 146 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references SGT. Use the specified comparison scope and conversions in rubric.md, including line 134."
+neutral_points = 10
+
+[[strength_items]]
+id = "B"
+dimension = "Paired finite-horizon optimization and disagreement guarantees"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = "Both finite-horizon optimization and disagreement guarantees for compatible runs. Improvement in one with no loss in the other can establish a net gain. 0 for an uncompensated loss in the scored quantity. 10 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20 for a strict gain in the complete item on an identified nontrivial regime without deterioration elsewhere. 30 for an attained sharp limit for the complete stated quantity, with all applicable parameters, outputs, methods and budgets matched."
+source_section = "Problem lines 66–68. Rubric line 135 (scored item B). Rubric lines 18, 20, 22, 71, 73, 75–80, 82, 84–91, 93, 95–103, 105, 107, 109–117, 119, 121–124, 126, 130, 138, 140, 142, 144, 146, 165–167, 169, 171, 173, 175–179, 181, 183 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references SGT. Use the specified comparison scope and conversions in rubric.md, including line 135."
+neutral_points = 10
+
+[[strength_items]]
+id = "C"
+dimension = "Independent implementation overhead"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = "Independent payload, auxiliary operations, preprocessing, coordination and peak storage at a baseline-level pair of guarantees. 0 for an uncompensated loss in the scored quantity. 10 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20 for a strict net saving in the complete resource vector at the same guarantee. 30 for an attained minimum over admissible implementations or a proved optimal tradeoff for the complete cost vector."
+source_section = "Problem lines 66–68. Rubric line 136 (scored item C). Rubric lines 130, 138, 140, 148, 150, 152, 154, 163, 183 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references SGT. Use the specified comparison scope and conversions in rubric.md, including line 136."
+neutral_points = 10
+
+[review]
+edition = "whole-submission/v1"
+source_manifest = "sources.toml"
+upstream_status = "reviewed"
+status = "local-release-candidate"
+
+[correctness]
+policy = "whole-submission/v1"
+scope = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. This includes optional claims, examples, comparisons, cited results, cost estimates and alternative proofs, even if another argument establishes every required conclusion."
+as_written = "Judge the submission as written. Do not supply a new assumption, change a witness or domain, weaken a conclusion, or fill an essential proof step. A harmless local typo has a unique correction forced by the submitted text and changes no mathematical reasoning."
+unresolved = "A missing optional result or an explicitly unused conjecture does not fail correctness. Unresolved verification keeps the dependent total pending unless a zero condition has been established."
+
+[[references]]
+id = "SGT"
+title = "Sulaiman A. Alghunaim, Stochastic Gradient Tracking over Time-Varying Networks: One-Step Lyapunov Analysis, arXiv:2608.16271v1"
+roles = ["reproduction", "strength"]
+source_anchor = "The sole reproduction paper is arXiv:2608.16271v1. For strength use (7a)–(7b), convex Theorem 2 (35)–(36), Appendices B.7–B.8, and Corollary 3 only on its tuning domain."
+source_section = "Rubric lines 12, 18, 20, 22, 71, 73, 75, 142."
+url = "https://arxiv.org/abs/2608.16271v1"
+comparison_scope = "Updates (7a)–(7b), convex Theorem 2, inequalities (35)–(36), Appendices B.7–B.8, and Corollary 3 only on its tuning domain."
+path = "../references/8b3eefc235b8efbccfd6ef37a06dfa4e1c6bd58153fa78776700ffe831815118.txt"
+sha256 = "8b3eefc235b8efbccfd6ef37a06dfa4e1c6bd58153fa78776700ffe831815118"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2608.16271v1; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2608.16271v1"
+reproduction_scope = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2608.16271v1"]

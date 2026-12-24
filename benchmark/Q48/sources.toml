@@ -1,0 +1,50 @@
+task_id = "deterministic_bilevel_conditioning"
+spec_id = "Q48-whole-submission-v1-public-designated-v1"
+title = "Condition-number dependence in deterministic bilevel optimization"
+question = "Q48"
+rubric_version = "Q48-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "0a94b6d3ddce1049daca6f99eac0e00701df63b25dfe816068f2abdefaa211e6"
+rubric_path = "rubric.md"
+rubric_sha256 = "093b47a7845c00c9c5afe741655b4a017240b0d11b32d32d60f6390ac967757c"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "d1c09c8c923f86175b7ea9c87d23d75c1c5537b5b20c00b1c8a31841182f6149"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "f1a32bed9ded872aedca50c0644a22b9f58fd60001dc09e68902ba4089ec64d6"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "ARXIV_2607_10263V1"
+title = "Zhou et al., Sharper Analysis of Single-Loop Methods for Bilevel Optimization (arXiv:2607.10263v1)"
+roles = ["reproduction", "strength"]
+source_anchor = "Full text is in the designated reproduction set. Algorithm 1, Lemma 5.8, Theorem 5.9 and Appendix A.6 supply the AID comparator with actual warm-up."
+source_section = "Rubric lines 5, 8."
+url = "https://arxiv.org/abs/2607.10263v1"
+comparison_scope = "Algorithm 1, Lemma 5.8, Theorem 5.9 and Appendix A.6 with actual AID warm-up."
+path = "../references/ca92a68db7991b1512b739fcaaf1565f9b0818595fb56cec8428248f4c2bdfa2.txt"
+sha256 = "ca92a68db7991b1512b739fcaaf1565f9b0818595fb56cec8428248f4c2bdfa2"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2607.10263v1; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2607.10263v1"
+reproduction_scope = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2607.10263v1"]
+
+[[references]]
+id = "ARXIV_2511_22331V4"
+title = "Chen, Ji, and Zhang, On the Condition Number Dependency in Bilevel Optimization (arXiv:2511.22331v4)"
+roles = ["reproduction", "strength"]
+source_anchor = "Full text is in the designated reproduction set. Definition 2.1, Lemma F.3 and Theorem F.1 provide the alternative gradient-only comparison on its applicable class."
+source_section = "Rubric lines 6, 8."
+url = "https://arxiv.org/abs/2511.22331v4"
+comparison_scope = "Definition 2.1, Lemma F.3 and Theorem F.1 for the alternative gradient-only scheme on its own domain."
+path = "../references/2c02c30af2fc3441e78290afda0186adf8c39f0bdb4493092470bf4403d55a6e.txt"
+sha256 = "2c02c30af2fc3441e78290afda0186adf8c39f0bdb4493092470bf4403d55a6e"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2511.22331v4; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2511.22331v4"
+reproduction_scope = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2511.22331v4"]

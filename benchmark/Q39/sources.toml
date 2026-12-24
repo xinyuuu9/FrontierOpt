@@ -1,0 +1,33 @@
+task_id = "adaptive_multiplier_outer_complexity"
+spec_id = "Q39-whole-submission-v1-public-designated-v1"
+title = "Outer Complexity of Adaptive Augmented Lagrangian Methods"
+question = "Q39"
+rubric_version = "Q39-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "0e70e2ec1223224a3a6090a74ac0f2ead319f1456933eebbf7755efaf555f4c3"
+rubric_path = "rubric.md"
+rubric_sha256 = "ac0b8d2e737d98aa734a4ee096c72d34f72a65031f0e2523114b36163984c0e0"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "075004eea9008e02c6bf8ccdf3c0792931eb86fe42411fb378aba536327ccfd1"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "e43356ef39817d196c65cf70335bebfb9590f0a385897105a45aa3d5276e7b61"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "ALM"
+title = "Liu and O’Neill, An Adaptive Augmented Lagrangian Method for Deterministic and Stochastic Nonconvex Optimization, arXiv:2608.27676v1"
+roles = ["reproduction", "strength"]
+source_anchor = "Only arXiv:2608.27676v1. The outer comparison uses Algorithm 1, residual (4), Lemmas 5.1–5.2, and Theorem 5.3 under its outer contract. Cost of any particular inner realization is separate."
+source_section = "Rubric lines 7, 60."
+url = "https://arxiv.org/abs/2608.27676v1"
+comparison_scope = "Outer-oracle Algorithm 1, residual (4), Lemmas 5.1–5.2 and Theorem 5.3. The complexity of a particular inner solver is a separate result."
+path = "../references/b4213a8ba7281468e04c4ab86154cc3b257c1421f603678827a8da44cdd3f8b5.txt"
+sha256 = "b4213a8ba7281468e04c4ab86154cc3b257c1421f603678827a8da44cdd3f8b5"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2608.27676v1; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2608.27676v1"
+reproduction_scope = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2608.27676v1"]

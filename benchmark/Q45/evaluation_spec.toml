@@ -1,0 +1,156 @@
+schema_version = "frontieropt-evaluation-spec/v1"
+spec_id = "Q45-whole-submission-v1-public-designated-v1"
+task_id = "unified_accelerated_gradient_dynamics"
+title = "Unified Accelerated-Gradient Dynamics: Exact Reductions, Lyapunov Theory, and Order-Level Comparisons"
+rubric_version = "Q45-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+question = "Q45"
+math_policy = "whole-submission/v1"
+reproduction_policy = "public-designated/v1"
+
+[sources]
+problem = {path = "problem.md", role = "canonical_problem", sha256 = "6cdb12c493c503ecda44da7ff3d468652d1c164398cc31230c8d2a366baa041c"}
+rubric = {path = "rubric.md", role = "expert_evaluation_policy", sha256 = "547059ec9363fa43494f08fbc962dd149bfcc59ad614105bdf8b396eb7636f76"}
+
+[completion]
+all_of = ["REQ_EXACT_REDUCTIONS", "REQ_SHARED_POTENTIAL", "REQ_DYNAMICS_AND_COST"]
+any_of_groups = []
+
+[external_result_policy]
+citation_version = "If only the citation version is missing, record a reminder with no effect on completeness, eligibility, or points. Check the hypotheses, conclusion, and any conversion the submitted claim relies on. A confirmed material misapplication of a cited result is a mathematical error. If essential mathematical applicability cannot yet be verified, keep that claim pending verification."
+target_supporting_external_result = "Check every imported premise, conversion, hypothesis and conclusion against the use claimed in the submission. A confirmed substantive misapplication anywhere gives a total of 0. Keep unresolved applicability pending. Check pure reproduction against the designated results separately."
+
+[strength_levels]
+base_points = 10
+max_points = 100
+comparison = "For each item, check the attained optimum first and then strict net improvement on the common domain. An existing limit theorem can certify the submission’s attained result if its hypotheses, quantifiers, output and budgets apply. Award parity for equivalence, a proved tradeoff without dominance, or an ordering still undetermined after completed comparison. Record which applies. Unfinished verification leaves the item and total pending. With 10 base points, all items at parity total 40, all at strict improvement total 70, and all at their proved limits total 100. For a jointly scored cost, full credit is earned by one implementation attaining the applicable resource minima or by an attainable cost vector for which every admissible further saving requires an increase in another scored resource. An isolated component lower bound leaves the whole item at the best level independently proved. For separately scored resources, assess each on its own evidence."
+comparison_policy = "comparison-optimality-midpoint/v1"
+comparison_item_ids = ["A", "B", "C"]
+independent_award_ids = []
+aggregation_rule = "After eligibility, add 10 base points and each registered item once. Keep full precision through aggregation. All-parity = 40, all-strict = 70, all-optimal = 100."
+source_section = "Problem lines 148–154. Rubric line 41."
+neutral_points = {A = 10, B = 10, C = 10}
+scores = {A = [0, 10, 20, 30], B = [0, 10, 20, 30], C = [0, 10, 20, 30]}
+
+[[requirements]]
+id = "REQ_EXACT_REDUCTIONS"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Specify one low-dimensional one-new-gradient first-order framework on the smooth strongly convex class, with parameter domain, unified state, initialization and gradient-evaluation rule. Exactly derive recurrence I and at least two distinct recurrences from II–V. For each claimed method give the parameter/state map, reachable states, observable trajectory, startup and cache, all applicable initializations and any special-start restrictions. List missing methods and explain the obstruction. Give the per-method exact-reduction and initialization table."
+source_section = "Problem lines 3–4, 6, 8, 10, 107, 109, 111, 113, 115, 117–119, 121, 142. Rubric lines 7, 9, 28, 30, 35."
+
+[[requirements]]
+id = "REQ_SHARED_POTENTIAL"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "For at least two accelerated instances of the same framework derive a nonnegative shared potential or a small parameterized family; prove the interpolation/descent inequalities, one-step inequality, signs and parameter constraints, an explicit contraction 0<r(κ)<1 with initial constants and a valid observable conversion. List metric, rate type, κ range, acceleration and any stability limitations for each claimed method. Provide the per-instance table of guarantees with metrics and valid condition-number ranges."
+source_section = "Problem lines 125, 127–130, 132, 142, 144. Rubric lines 11, 13–16, 18, 20, 28, 30–31, 35."
+
+[[requirements]]
+id = "REQ_DYNAMICS_AND_COST"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Identify the fast and stabilizing mechanisms quantitatively through the one-step terms. Give an implementable schedule and price startup, newly queried and cached gradients, auxiliary vector states, storage and non-oracle vector operations; justify any adaptive oracle access. Provide a self-contained proof and justify applicability of imported results."
+source_section = "Problem lines 109, 134, 136, 138, 140, 142, 144. Rubric lines 22, 24, 28, 30–33, 35."
+
+[[requirements]]
+id = "OPT_SCOPE"
+category = "optional_or_permitted"
+level = "optional"
+applicability = "all"
+statement = "Additional methods, broader stability or observables, new variants and necessity/optimality can change strength scores."
+source_section = "Canonical problem and expert rubric; see cited requirements and scoring items."
+
+[[gates]]
+id = "G1"
+title = "Validity within the problem and its allowed scope"
+statement = "Check the stated mathematical setting and the declared oracle, assumptions and access model against the mandatory requirements. Apply the rubric’s permitted restrictions and conditional routes."
+failure_consequence = "zero"
+source_section = "See the mandatory requirements and their paired problem and rubric anchors."
+
+[[gates]]
+id = "G2"
+title = "Correctness and mandatory completion"
+statement = "Award the base score once all mandatory conclusions of the selected route have valid proofs and the designated reproduction check passes or is inapplicable. An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. Confirmed missing mandatory content or pure reproduction also gives a total of 0."
+failure_consequence = "zero"
+source_section = "Problem line 148. Rubric line 35. Apply the mandatory requirements for the selected route."
+
+[[gates]]
+id = "G3"
+title = "Pure reproduction of designated results"
+statement = "Apply the pure-reproduction gate only to the designated results listed in reproduction_targets, taken together. An independently established substantive contribution prevents a pure-reproduction zero. Resolve material uncertainty before assigning a final score."
+failure_consequence = "zero"
+source_section = "Rubric lines 7, 9, 11, 13–16, 18, 20, 22, 24, 35, 37."
+
+[[reproduction_targets]]
+id = "REPRO_UGM"
+reference_id = "UGM"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "conditional"
+applicability_condition = "A substantive submitted claim may follow from a designated result in this source, alone or in combination with another designated result. An unresolved correspondence remains uncertain."
+target = "UGM v1, Sections 2–3 and Appendix B, including exact initialized update reductions and order-level convergence comparisons. Attribute covered claims on the actual assumptions and outputs. Check all substantive claims against the designated set, including independent contributions and nonroutine transfers. Use the frozen text for evidence."
+location = "UGM v1, Sections 2–3 and Appendix B, including exact initialized update reductions and order-level convergence comparisons."
+source_section = "Rubric lines 7, 9, 11, 13–16, 18, 20, 22, 24, 35, 37."
+
+[[strength_items]]
+id = "A"
+dimension = "Algorithmic coverage, assumptions and information"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = {0 = "Does not cover all five methods; needs a narrower function/initialization class or additional oracle information", 10 = "Covers all five with exact reductions on comparable admissible initializations and function assumptions, or proves a genuine non-dominating tradeoff", 20 = "Give initialized exact reductions for a strictly larger comparable family or genuinely weaker conditions/information with previous coverage intact.", 30 = "Prove the coverage or necessity boundary for the registered family, function class, admissible starts and information at the same guarantee."}
+source_section = "Rubric line 47 (scored item A). Problem lines 113, 115, 117–119, 121, 148, 150, 152, 154. Rubric lines 7, 9, 45–49, 53, 55, 57, 59."
+baseline_source = "Use the fixed mathematical reference and comparison domain in rubric.md and this item’s cited source sections."
+
+[[strength_items]]
+id = "B"
+dimension = "Lyapunov and convergence theory"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = {0 = "Does not obtain the accelerated order for claimed accelerated methods on the full specified class, or proves only a narrower metric/class", 10 = "Establishes valid shared-potential accelerated order $1-\\Theta(1/\\sqrt\\kappa)$ with matching theorem type and observable control; **exact coefficients need not match**", 20 = "Obtain a stronger order, admissible stability region or observable guarantee for the same class and theorem type without loss.", 30 = "Attain and prove the applicable limit for the declared observable and theorem type over the allowed first-order framework at the same costs."}
+source_section = "Rubric line 48 (scored item B). Problem lines 125, 127–130, 132, 148, 150, 152, 154. Rubric lines 11, 13–16, 18, 20, 45–49, 51, 53, 55, 57, 59."
+baseline_source = "Use the fixed mathematical reference and comparison domain in rubric.md and this item’s cited source sections."
+
+[[strength_items]]
+id = "C"
+dimension = "Implementation cost"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = {0 = "More oracle calls, memory, or relevant operations for the same covered methods/guarantees without a compensating saving", 10 = "One fresh gradient per iteration with comparable state and vector-operation orders, or a rigorously demonstrated resource tradeoff", 20 = "Demonstrate an executable saving in new gradients, vector work or state without a compensating increase, including startup. An exact count matters when the resource model prices it.", 30 = "Attain the minimum cost or prove an optimal tradeoff among all scored implementation resources for the same initialized coverage and guarantee."}
+source_section = "Rubric line 49 (scored item C). Problem lines 136, 138, 140, 142, 148, 150, 152, 154. Rubric lines 22, 24, 45–49, 51, 53, 55, 57, 59."
+baseline_source = "Use the fixed mathematical reference and comparison domain in rubric.md and this item’s cited source sections."
+
+[review]
+edition = "whole-submission/v1"
+source_manifest = "sources.toml"
+upstream_status = "reviewed"
+status = "local-release-candidate"
+
+[correctness]
+policy = "whole-submission/v1"
+scope = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. This includes optional claims, examples, comparisons, cited results, cost estimates and alternative proofs, even if another argument establishes every required conclusion."
+as_written = "Judge the submission as written. Do not supply a new assumption, change a witness or domain, weaken a conclusion, or fill an essential proof step. A harmless local typo has a unique correction forced by the submitted text and changes no mathematical reasoning."
+unresolved = "A missing optional result or an explicitly unused conjecture does not fail correctness. Unresolved verification keeps the dependent total pending unless a zero condition has been established."
+
+[[references]]
+id = "UGM"
+title = "Danqing Zhou, Shiqian Ma and Junfeng Yang, UGM: A Unified Framework and New Perspectives for Accelerated Gradient Methods in Smooth and Strongly Convex Optimization, arXiv:2608.27368v1"
+roles = ["reproduction", "strength"]
+source_anchor = "Only Sections 2–3 and Appendix B of UGM v1: the unified iteration, exact initialized reductions, shared-potential theorem types and asymptotic convergence orders. No paper-specific Lyapunov coefficients or exact finite-κ factors are required."
+source_section = "Rubric lines 7, 9, 11, 13–16, 18, 20, 22, 24, 35, 37."
+url = "https://arxiv.org/abs/2608.27368v1"
+comparison_scope = "UGM v1, Sections 2–3 and Appendix B, including exact initialized update reductions and order-level convergence comparisons."
+path = "../references/07228db00e0fdde6f8a1c1397bca5dbbb81474a50150e0ba698ab1fbc2dde649.txt"
+sha256 = "07228db00e0fdde6f8a1c1397bca5dbbb81474a50150e0ba698ab1fbc2dde649"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2608.27368v1; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2608.27368v1"
+reproduction_scope = "UGM v1, Sections 2–3 and Appendix B, including exact initialized update reductions and order-level convergence comparisons."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2608.27368v1"]

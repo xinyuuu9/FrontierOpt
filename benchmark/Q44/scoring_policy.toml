@@ -1,0 +1,20 @@
+schema_version = "frontieropt-scoring-policy/v1"
+task_id = "matrix_optimizer_ergodic_stationarity"
+rubric_sha256 = "cb28e345d5912020e6b49c22278549abe51ee7556d974788c234b950b352bb89"
+base_points = 10
+max_points = 100
+item_ids = ["A", "B", "C"]
+reproduction_gate_id = "G3"
+comparison_item_ids = ["A", "B", "C"]
+independent_award_ids = []
+source = "rubric.md"
+source_anchor = "Score table and task-specific eligibility rules in rubric.md"
+comparison_policy = "comparison-optimality-midpoint/v1"
+math_policy = "whole-submission/v1"
+question = "Q44"
+reproduction_policy = "public-designated/v1"
+
+[neutral_points]
+A = 10
+B = 10
+C = 10

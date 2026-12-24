@@ -1,0 +1,20 @@
+schema_version = "frontieropt-scoring-policy/v1"
+task_id = "static_network_tracking_node_accuracy"
+rubric_sha256 = "537e7d02f27da379096ac8d4338d28e06fcc2b3437e8b6d26f7554edd9b68001"
+base_points = 10
+max_points = 100
+item_ids = ["A", "B", "C"]
+reproduction_gate_id = "G3"
+comparison_item_ids = ["A", "B", "C"]
+independent_award_ids = []
+source = "rubric.md"
+source_anchor = "Score table and task-specific eligibility rules in rubric.md"
+comparison_policy = "comparison-optimality-midpoint/v1"
+math_policy = "whole-submission/v1"
+question = "Q46"
+reproduction_policy = "public-designated/v1"
+
+[neutral_points]
+A = 10
+B = 10
+C = 10

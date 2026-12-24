@@ -1,0 +1,188 @@
+schema_version = "frontieropt-evaluation-spec/v1"
+spec_id = "Q27-whole-submission-v1-public-designated-v1"
+task_id = "accelerated_proximal_iterations"
+title = "Convergence of an Accelerated Proximal Iteration"
+rubric_version = "Q27-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+question = "Q27"
+math_policy = "whole-submission/v1"
+reproduction_policy = "public-designated/v1"
+
+[sources]
+problem = {path = "problem.md", role = "canonical_problem", sha256 = "ac671d5b817cba0366d20b2dc763f16f3e4b906a2845fa35088366de4dc06f94"}
+rubric = {path = "rubric.md", role = "expert_evaluation_policy", sha256 = "6014662cf1d18c68780ebe61cd8bd11422d7d6759e618cd94bb7efbb96cb6847"}
+
+[completion]
+all_of = ["REQ_BOTH_RULES", "REQ_RESIDUAL", "REQ_COSTS"]
+any_of_groups = []
+
+[external_result_policy]
+citation_version = "If only the citation version is missing, record a reminder with no effect on completeness, eligibility, or points. Check the hypotheses, conclusion, and any conversion the submitted claim relies on. A confirmed material misapplication of a cited result is a mathematical error. If essential mathematical applicability cannot yet be verified, keep that claim pending verification."
+target_supporting_external_result = "Check every imported premise, conversion, hypothesis and conclusion against the use claimed in the submission. A confirmed substantive misapplication anywhere gives a total of 0. Keep unresolved applicability pending. Check pure reproduction against the designated results separately."
+
+[strength_levels]
+base_points = 10
+max_points = 100
+comparison = "An eligible submission receives 10 base points plus its actual item scores, up to 100. Check an attained full-item optimum first, then a strict net improvement. Check the submitted result and any imported necessity or lower-bound theorem on their common class, information, parameter range, output and budgets. A completed comparison at parity gives 40 overall when the regular items are all at parity and no independent award is claimed. Preserve the explicit constants when comparing a sharp finite-iteration coefficient. The reference coefficient independent of the initial curvature applies only on its stated range."
+comparison_policy = "comparison-optimality-midpoint/v1"
+comparison_item_ids = ["A_FIXED", "B_FIXED", "C_FIXED", "A_ADAPTIVE", "B_ADAPTIVE", "C_ADAPTIVE"]
+independent_award_ids = []
+neutral_points = {A_FIXED = 5, B_FIXED = 5, C_FIXED = 5, A_ADAPTIVE = 5, B_ADAPTIVE = 5, C_ADAPTIVE = 5}
+
+[[requirements]]
+id = "REQ_BOTH_RULES"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Design the history-based accelerated proximal method for the stated full convex composite class, including extended-real g. Specify initialization, query and auxiliary/extrapolation updates. Analyze two separate runs: fixed supplied L>=Lf and the prescribed first-acceptable backtracking grid for every L0>0 and eta>1."
+source_section = "Problem lines 5, 7–13, 15–16. Rubric lines 5, 7, 9, 17–21."
+
+[[requirements]]
+id = "REQ_RESIDUAL"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "For both rules prove a global explicit objective-gap bound at every last accepted iterate k>=1, for every dimension, starting point and minimizer. Prove worst-case o(1/k) on the full composite class with curvature data and R fixed; state constants and curvature dependence. Prove adaptive search terminates and identify when its coefficient is independent of L0."
+source_section = "Problem lines 20. Rubric lines 5, 7, 9, 17–21, 23, 25–29."
+
+[[requirements]]
+id = "REQ_COSTS"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "For every positive tolerance give sufficient accepted-iteration budgets for each run and the same execution's gradient, prox and function-value calls, including rejected trials. Counts may follow from the executable schedule, with declared caching and each prox solve charged once. The a priori budget may depend on unobservable R."
+source_section = "Problem lines 22. Rubric lines 5, 7, 9, 17–21, 23, 25–29, 31, 37–44, 46, 48, 50."
+
+[[requirements]]
+id = "OPT_SCOPE"
+category = "optional_or_permitted"
+level = "optional"
+applicability = "all"
+statement = "A matching lower bound is optional. Counts may be inferred from an executable schedule, caching is allowed and the a priori bound may use R without an observable stopping test. See problem lines 22, 28 and rubric lines 29, 31, 33, 35, 52, 54."
+source_section = "Problem lines 26–28. Rubric lines 39–44. See the mathematical route and the source sections for the relevant requirements."
+
+[[gates]]
+id = "G1"
+title = "Validity within the problem and its allowed scope"
+statement = "Check the stated mathematical setting and the declared oracle, assumptions and access model against the mandatory requirements. Apply the rubric’s permitted restrictions and conditional routes."
+failure_consequence = "zero"
+source_section = "See the mandatory requirements and their paired problem and rubric anchors."
+
+[[gates]]
+id = "G2"
+title = "Correctness and mandatory completion"
+statement = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. Missing mandatory content and confirmed pure reproduction also give 0. An unfinished check leaves the affected item and total pending."
+failure_consequence = "zero"
+source_section = "Problem line 26. Rubric line 7. See the requirements for the selected route."
+
+[[gates]]
+id = "G3"
+title = "Pure reproduction of designated results"
+statement = "Apply the pure-reproduction gate only to the designated results listed in reproduction_targets, taken together. An independently established substantive contribution prevents a pure-reproduction zero. Resolve material uncertainty before assigning a final score."
+failure_consequence = "zero"
+source_section = "Rubric lines 9, 11, 13, 15, 17–21, 23, 25–29, 31, 54."
+
+[[reproduction_targets]]
+id = "REPRO_BECK_TEBOULLE_2009"
+reference_id = "BECK_TEBOULLE_2009"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "conditional"
+applicability_condition = "A substantive submitted claim may follow from a designated result in this source, alone or in combination with another designated result. An unresolved correspondence remains uncertain."
+target = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics. Attribute covered claims on the actual assumptions and outputs. Check all substantive claims against the designated set, including independent contributions and nonroutine transfers. Use the frozen text for evidence."
+location = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+source_section = "Rubric lines 9, 11, 13, 15, 17–21, 23, 25–29, 31, 54."
+
+[[strength_items]]
+id = "A_FIXED"
+dimension = "Fixed rule: Assumptions and curvature range"
+scores = [0, 5, 10, 15]
+max_points = 15
+item_kind = "comparison"
+tiers = "The fixed run with every supplied L at least L_f on the composite class, including extended-real g. 0 for an uncompensated loss in the scored quantity. 5 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 10 for strictly enlarged coverage or less prior information with matched guarantees and no new restriction. 15 for a proved necessary boundary for the attained guarantee against all comparable relaxations, or proof of reaching the prespecified maximal class when full coverage is the express criterion. Merely working on the reference class establishes parity."
+source_section = "Problem lines 26–28. Rubric line 39 (scored item A_FIXED). Rubric lines 29, 31, 35, 46, 48, 50, 52, 54 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references BECK_TEBOULLE_2009. Use the specified comparison scope and conversions in rubric.md, including line 39."
+neutral_points = 5
+
+[[strength_items]]
+id = "B_FIXED"
+dimension = "Fixed rule: Last-accepted-iterate residual"
+scores = [0, 5, 10, 15]
+max_points = 15
+item_kind = "comparison"
+tiers = "Uniform residual at the last accepted fixed-curvature iterate, including the explicit constants and the supplied curvature. 0 for an uncompensated loss in the scored quantity. 5 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 10 for a strict gain in the complete item on an identified nontrivial regime without deterioration elsewhere. 15 for an attained sharp limit for the complete stated quantity, with all applicable parameters, outputs, methods and budgets matched."
+source_section = "Problem lines 26–28. Rubric line 40 (scored item B_FIXED). Rubric lines 29, 31, 35, 46, 48, 50, 52, 54 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references BECK_TEBOULLE_2009. Use the specified comparison scope and conversions in rubric.md, including line 40."
+neutral_points = 5
+
+[[strength_items]]
+id = "C_FIXED"
+dimension = "Fixed rule: Work to accuracy"
+scores = [0, 5, 10, 15]
+max_points = 15
+item_kind = "comparison"
+tiers = "Accepted iterations and actual gradient, prox and function-value calls at matched accuracy in the fixed run. 0 for an uncompensated loss in the scored quantity. 5 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 10 for a strict net saving in the complete resource vector at the same guarantee. 15 for an attained minimum over admissible implementations or a proved optimal tradeoff for the complete cost vector."
+source_section = "Problem lines 26–28. Rubric line 41 (scored item C_FIXED). Rubric lines 29, 31, 35, 46, 48, 50, 52, 54 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references BECK_TEBOULLE_2009. Use the specified comparison scope and conversions in rubric.md, including line 41."
+neutral_points = 5
+
+[[strength_items]]
+id = "A_ADAPTIVE"
+dimension = "Adaptive rule: Assumptions and curvature range"
+scores = [0, 5, 10, 15]
+max_points = 15
+item_kind = "comparison"
+tiers = "The adaptive run starting at arbitrary positive L_0. Compare the domain where a coefficient independent of L_0 is actually justified. 0 for an uncompensated loss in the scored quantity. 5 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 10 for strictly enlarged coverage or less prior information with matched guarantees and no new restriction. 15 for a proved necessary boundary for the attained guarantee against all comparable relaxations, or proof of reaching the prespecified maximal class when full coverage is the express criterion. Merely working on the reference class establishes parity."
+source_section = "Problem lines 26–28. Rubric line 42 (scored item A_ADAPTIVE). Rubric lines 29, 31, 35, 46, 48, 50, 52, 54 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references BECK_TEBOULLE_2009. Use the specified comparison scope and conversions in rubric.md, including line 42."
+neutral_points = 5
+
+[[strength_items]]
+id = "B_ADAPTIVE"
+dimension = "Adaptive rule: Last-accepted-iterate residual"
+scores = [0, 5, 10, 15]
+max_points = 15
+item_kind = "comparison"
+tiers = "Uniform residual of the last accepted adaptive iterate, including L_0, L_f and eta where required. 0 for an uncompensated loss in the scored quantity. 5 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 10 for a strict gain in the complete item on an identified nontrivial regime without deterioration elsewhere. 15 for an attained sharp limit for the complete stated quantity, with all applicable parameters, outputs, methods and budgets matched."
+source_section = "Problem lines 26–28. Rubric line 43 (scored item B_ADAPTIVE). Rubric lines 29, 31, 35, 46, 48, 50, 52, 54 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references BECK_TEBOULLE_2009. Use the specified comparison scope and conversions in rubric.md, including line 43."
+neutral_points = 5
+
+[[strength_items]]
+id = "C_ADAPTIVE"
+dimension = "Adaptive rule: Work to accuracy"
+scores = [0, 5, 10, 15]
+max_points = 15
+item_kind = "comparison"
+tiers = "Accepted steps and calls to accuracy in the backtracking run, including all failed trials. Credit lawful reuse on both sides. 0 for an uncompensated loss in the scored quantity. 5 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 10 for a strict net saving in the complete resource vector at the same guarantee. 15 for an attained minimum over admissible implementations or a proved optimal tradeoff for the complete cost vector."
+source_section = "Problem lines 26–28. Rubric line 44 (scored item C_ADAPTIVE). Rubric lines 29, 31, 35, 46, 48, 50, 52, 54 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references BECK_TEBOULLE_2009. Use the specified comparison scope and conversions in rubric.md, including line 44."
+neutral_points = 5
+
+[review]
+edition = "whole-submission/v1"
+source_manifest = "sources.toml"
+upstream_status = "reviewed"
+status = "local-release-candidate"
+
+[correctness]
+policy = "whole-submission/v1"
+scope = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. This includes optional claims, examples, comparisons, cited results, cost estimates and alternative proofs, even if another argument establishes every required conclusion."
+as_written = "Judge the submission as written. Do not supply a new assumption, change a witness or domain, weaken a conclusion, or fill an essential proof step. A harmless local typo has a unique correction forced by the submitted text and changes no mathematical reasoning."
+unresolved = "A missing optional result or an explicitly unused conjecture does not fail correctness. Unresolved verification keeps the dependent total pending unless a zero condition has been established."
+
+[[references]]
+id = "BECK_TEBOULLE_2009"
+title = "Beck and Teboulle, A Fast Iterative Shrinkage-Thresholding Algorithm for Linear Inverse Problems, SIAM Journal on Imaging Sciences 2 (2009), 183–202"
+roles = ["reproduction", "strength"]
+source_anchor = "The sole designated publication, particularly §§2–4 and Theorem 4.4, covers both curvature regimes; direct algebraic conversions are included for reproduction. Strength uses the last accepted output and explicit conversions including unrestricted L0."
+source_section = "Rubric lines 9, 11, 13, 15, 17–21, 23, 25–29, 31, 54."
+url = "https://doi.org/10.1137/080716542"
+comparison_scope = "Sections 2–4 and Theorem 4.4, applicable to fixed and adaptive curvature, with the rubric's explicit output and work conversions."
+path = "../references/a0f599ca99521db86f8cdae55c030043f2ca5a5ba37ca08eb15467d26ff78c93.txt"
+sha256 = "a0f599ca99521db86f8cdae55c030043f2ca5a5ba37ca08eb15467d26ff78c93"
+source_kind = "publication_text"
+edition = "Text from the designated publisher/author PDF."
+reproduction_scope = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+public_at_freeze = true
+public_sources = ["https://doi.org/10.1137/080716542"]

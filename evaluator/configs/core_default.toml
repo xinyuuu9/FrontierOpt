@@ -1,0 +1,14 @@
+protocol_version = "frontieropt-correctness-completeness/v1"
+
+[budgets]
+annotation_seconds = 0
+annotation_repair_seconds = 0
+math_seconds = 0
+completeness_seconds = 0
+hard_timeout_seconds = 0
+
+[execution]
+max_parallel_module_checkers = 4
+max_annotation_repairs = 1
+early_stop_on_math_error = true
+early_stop_on_mandatory_requirement_missing = true

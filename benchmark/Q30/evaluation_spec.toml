@@ -1,0 +1,239 @@
+schema_version = "frontieropt-evaluation-spec/v1"
+spec_id = "Q30-whole-submission-v1-public-designated-v1"
+task_id = "stochastic_bilevel_finite_time_stationarity"
+title = "Finite-Time Stationarity in Stochastic Bilevel Optimization"
+rubric_version = "Q30-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+question = "Q30"
+math_policy = "whole-submission/v1"
+reproduction_policy = "public-designated/v1"
+
+[sources]
+problem = {path = "problem.md", role = "canonical_problem", sha256 = "90b16aa190c522edffea6bf9b5805ed9ca0a92a44997948ad1405d3bea4758f7"}
+rubric = {path = "rubric.md", role = "expert_evaluation_policy", sha256 = "bfdd42961485f18c2cd12125d3767c90f32e96f0faacd00e51f11bd5404acbc4"}
+
+[completion]
+all_of = ["REQ_MODEL", "REQ_IMPLEMENTATION", "REQ_OUTPUT_AND_WORK"]
+any_of_groups = []
+
+[external_result_policy]
+citation_version = "If only the citation version is missing, record a reminder with no effect on completeness, eligibility, or points. Check the hypotheses, conclusion, and any conversion the submitted claim relies on. A confirmed material misapplication of a cited result is a mathematical error. If essential mathematical applicability cannot yet be verified, keep that claim pending verification."
+target_supporting_external_result = "Check every imported premise, conversion, hypothesis and conclusion against the use claimed in the submission. A confirmed substantive misapplication anywhere gives a total of 0. Keep unresolved applicability pending. Check pure reproduction against the designated results separately."
+
+[strength_levels]
+base_points = 10
+max_points = 100
+comparison = "An eligible submission receives 10 base points plus its actual item scores, up to 100. Check an attained full-item optimum first, then a strict net improvement. Check the submitted result and any imported necessity or lower-bound theorem on their common class, information, parameter range, output and budgets. A completed comparison at parity gives 40 overall when the regular items are all at parity and no independent award is claimed. Retain the compared powers and logarithms for ordinary comparisons. Only a full-dimension optimality or necessity certificate may use an explicitly justified gap of at most logarithmic order."
+comparison_policy = "comparison-optimality-midpoint/v1"
+comparison_item_ids = ["A", "B", "C"]
+independent_award_ids = []
+neutral_points = {A = 10, B = 10, C = 10}
+
+[[requirements]]
+id = "REQ_MODEL"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "State regularity, statistical and initialization assumptions for the expectation bilevel problem, with possibly nonconvex outer objective, uniformly strongly convex lower objective and bounded-below composite objective. Use the stipulated conditionally unbiased single-point gradient, HVP and mixed-JVP oracle; finite sums are a special case."
+source_section = "Problem lines 3–5, 7. Rubric lines 5–8, 14, 34, 36, 38."
+
+[[requirements]]
+id = "REQ_IMPLEMENTATION"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Specify an executable algorithm and parameters, distinguishing single-point from reused-sample queries. If the same sample is evaluated at different points, declare this extra information and count every evaluation."
+source_section = "Problem lines 7, 9. Rubric lines 5–8, 14, 34, 36, 38."
+
+[[requirements]]
+id = "REQ_OUTPUT_AND_WORK"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "For the point actually returned prove expected squared outer gradient norm at most epsilon, with a finite-time query bound depending explicitly on noise, problem constants and initial quantities. Account for every query type, additional operations and peak storage."
+source_section = "Problem lines 9. Rubric lines 5–8, 14, 18–22, 24, 26, 28, 30, 32, 34, 36, 38."
+
+[[requirements]]
+id = "OPT_SCOPE"
+category = "optional_or_permitted"
+level = "optional"
+applicability = "all"
+statement = "Reusing a sample at different points is an optional extension of the oracle and must be disclosed and costed when used. An optimality certificate is optional. See problem lines 7, 9, 11, 13, 15 and rubric lines 5–8, 10, 12, 14, 18–22, 24, 26, 28, 30, 32, 34, 36, 38."
+source_section = "Problem lines 13–15. Rubric lines 20–22. See the mathematical route and the source sections for the relevant requirements."
+
+[[gates]]
+id = "G1"
+title = "Validity within the problem and its allowed scope"
+statement = "Check the stated mathematical setting and the declared oracle, assumptions and access model against the mandatory requirements. Apply the rubric’s permitted restrictions and conditional routes."
+failure_consequence = "zero"
+source_section = "See the mandatory requirements and their paired problem and rubric anchors."
+
+[[gates]]
+id = "G2"
+title = "Correctness and mandatory completion"
+statement = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. Missing mandatory content and confirmed pure reproduction also give 0. An unfinished check leaves the affected item and total pending."
+failure_consequence = "zero"
+source_section = "Problem line 13. Rubric line 14. See the requirements for the selected route."
+
+[[gates]]
+id = "G3"
+title = "Pure reproduction of designated results"
+statement = "Apply the pure-reproduction gate only to the designated results listed in reproduction_targets, taken together. An independently established substantive contribution prevents a pure-reproduction zero. Resolve material uncertainty before assigning a final score."
+failure_consequence = "zero"
+source_section = "Rubric lines 5–8, 10, 14."
+
+[[reproduction_targets]]
+id = "REPRO_DAGREOU_SOBA_V4"
+reference_id = "DAGREOU_SOBA_V4"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "conditional"
+applicability_condition = "A substantive submitted claim may follow from a designated result in this source, alone or in combination with another designated result. An unresolved correspondence remains uncertain."
+target = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics. Attribute covered claims on the actual assumptions and outputs. Check all substantive claims against the designated set, including independent contributions and nonroutine transfers. Use the frozen text for evidence."
+location = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+source_section = "Rubric lines 5, 10, 14."
+
+[[reproduction_targets]]
+id = "REPRO_CHEN_MASOBA_2024"
+reference_id = "CHEN_MASOBA_2024"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "conditional"
+applicability_condition = "A substantive submitted claim may follow from a designated result in this source, alone or in combination with another designated result. An unresolved correspondence remains uncertain."
+target = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics. Attribute covered claims on the actual assumptions and outputs. Check all substantive claims against the designated set, including independent contributions and nonroutine transfers. Use the frozen text for evidence."
+location = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+source_section = "Rubric lines 6, 10, 14."
+
+[[reproduction_targets]]
+id = "REPRO_CHEN_HVP_V4"
+reference_id = "CHEN_HVP_V4"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "conditional"
+applicability_condition = "A substantive submitted claim may follow from a designated result in this source, alone or in combination with another designated result. An unresolved correspondence remains uncertain."
+target = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics. Attribute covered claims on the actual assumptions and outputs. Check all substantive claims against the designated set, including independent contributions and nonroutine transfers. Use the frozen text for evidence."
+location = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+source_section = "Rubric lines 7, 10, 14."
+
+[[reproduction_targets]]
+id = "REPRO_CHU_SPABA_V2"
+reference_id = "CHU_SPABA_V2"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "conditional"
+applicability_condition = "A substantive submitted claim may follow from a designated result in this source, alone or in combination with another designated result. An unresolved correspondence remains uncertain."
+target = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics. Attribute covered claims on the actual assumptions and outputs. Check all substantive claims against the designated set, including independent contributions and nonroutine transfers. Use the frozen text for evidence."
+location = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+source_section = "Rubric lines 8, 10, 14."
+
+[[strength_items]]
+id = "A"
+dimension = "Assumptions"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = "Applicable regularity, noise, prior information and whether the oracle permits same-sample evaluations at different points. 0 for an uncompensated loss in the scored quantity. 10 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20 for strictly enlarged coverage or less prior information with matched guarantees and no new restriction. 30 for a proved necessary boundary for the attained guarantee against all comparable relaxations, or proof of reaching the prespecified maximal class when full coverage is the express criterion. Merely working on the reference class establishes parity. Retain the compared powers and logarithms for ordinary comparisons. Only a full-dimension optimality or necessity certificate may use an explicitly justified gap of at most logarithmic order."
+source_section = "Problem lines 13–15. Rubric line 20 (scored item A). Rubric lines 14, 16, 24, 26, 28, 30, 32, 34, 36, 38 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references DAGREOU_SOBA_V4, CHEN_MASOBA_2024, CHEN_HVP_V4, CHU_SPABA_V2. Use the specified comparison scope and conversions in rubric.md, including line 20."
+neutral_points = 10
+
+[[strength_items]]
+id = "B"
+dimension = "Theoretical bounds"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = "Finite-time guarantee for the expected squared gradient at the implementable output and the total queries needed. Use the basic or extended-model comparator on its actual domain. 0 for an uncompensated loss in the scored quantity. 10 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20 for a strict gain in the complete item on an identified nontrivial regime without deterioration elsewhere. 30 for an attained sharp limit for the complete stated quantity, with all applicable parameters, outputs, methods and budgets matched. Retain the compared powers and logarithms for ordinary comparisons. Only a full-dimension optimality or necessity certificate may use an explicitly justified gap of at most logarithmic order."
+source_section = "Problem lines 13–15. Rubric line 21 (scored item B). Rubric lines 14, 16, 24, 26, 28, 30, 32, 34, 36, 38 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references DAGREOU_SOBA_V4, CHEN_MASOBA_2024, CHEN_HVP_V4, CHU_SPABA_V2. Use the specified comparison scope and conversions in rubric.md, including line 21."
+neutral_points = 10
+
+[[strength_items]]
+id = "C"
+dimension = "Algorithmic overhead"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = "Separate fresh samples from individual point/block/product evaluations. Include substitute work, batch handling and peak storage. 0 for an uncompensated loss in the scored quantity. 10 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20 for a strict net saving in the complete resource vector at the same guarantee. 30 for an attained minimum over admissible implementations or a proved optimal tradeoff for the complete cost vector. Retain the compared powers and logarithms for ordinary comparisons. Only a full-dimension optimality or necessity certificate may use an explicitly justified gap of at most logarithmic order."
+source_section = "Problem lines 13–15. Rubric line 22 (scored item C). Rubric lines 14, 16, 24, 26, 28, 30, 32, 34, 36, 38 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references DAGREOU_SOBA_V4, CHEN_MASOBA_2024, CHEN_HVP_V4, CHU_SPABA_V2. Use the specified comparison scope and conversions in rubric.md, including line 22."
+neutral_points = 10
+
+[review]
+edition = "whole-submission/v1"
+source_manifest = "sources.toml"
+upstream_status = "reviewed"
+status = "local-release-candidate"
+
+[correctness]
+policy = "whole-submission/v1"
+scope = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. This includes optional claims, examples, comparisons, cited results, cost estimates and alternative proofs, even if another argument establishes every required conclusion."
+as_written = "Judge the submission as written. Do not supply a new assumption, change a witness or domain, weaken a conclusion, or fill an essential proof step. A harmless local typo has a unique correction forced by the submitted text and changes no mathematical reasoning."
+unresolved = "A missing optional result or an explicitly unused conjecture does not fail correctness. Unresolved verification keeps the dependent total pending unless a zero condition has been established."
+
+[[references]]
+id = "DAGREOU_SOBA_V4"
+title = "Dagréou et al., A Framework for Bilevel Optimization that Enables Stochastic and Global Variance Reduction Algorithms, arXiv:2201.13409v4"
+roles = ["reproduction", "strength"]
+source_anchor = "Entire paper for reproduction. SOBA Theorem 1, §2.1 and Appendices C.7 and D; transfer from uniform finite-sum sampling to general expectations requires checking unbiasedness and direction moments."
+source_section = "Rubric lines 5, 10, 14."
+url = "https://arxiv.org/abs/2201.13409v4"
+comparison_scope = "SOBA, Theorem 1, §2.1 and Appendices C.7 and D, directly in the finite-sum model; substantiate any transfer."
+path = "../references/7960063a1b54533ed06c04555ac1ac0bd70fc845f6832b33afe9d00bfaab27fa.txt"
+sha256 = "7960063a1b54533ed06c04555ac1ac0bd70fc845f6832b33afe9d00bfaab27fa"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2201.13409v4; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2201.13409v4"
+reproduction_scope = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2201.13409v4"]
+
+[[references]]
+id = "CHEN_MASOBA_2024"
+title = "Chen, Xiao and Balasubramanian, Optimal Algorithms for Stochastic Bilevel Optimization under Relaxed Smoothness Conditions, JMLR 25(151), 2024"
+roles = ["reproduction", "strength"]
+source_anchor = "Entire paper for reproduction; MA-SOBA Algorithm 1, Assumptions 1–2 and Theorem 3 with compatible residual, output and stochastic assumptions."
+source_section = "Rubric lines 6, 10, 14."
+url = "https://www.jmlr.org/papers/volume25/23-1323/23-1323.pdf"
+comparison_scope = "MA-SOBA, Algorithm 1, Assumptions 1–2 and Theorem 3 with its sampling assumptions and projected residual conversion."
+path = "../references/083961ca26e0d759a222c2cc7d6a44cf932190c57ba4c2ccce21b2e7ec8c6fff.txt"
+sha256 = "083961ca26e0d759a222c2cc7d6a44cf932190c57ba4c2ccce21b2e7ec8c6fff"
+source_kind = "publication_text"
+edition = "Text from the designated publisher/author PDF."
+reproduction_scope = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+public_at_freeze = true
+public_sources = ["https://www.jmlr.org/papers/volume25/23-1323/23-1323.pdf"]
+
+[[references]]
+id = "CHEN_HVP_V4"
+title = "Chen, Ji and Zhang, On the Condition Number Dependency in Bilevel Optimization, arXiv:2511.22331v4"
+roles = ["reproduction", "strength"]
+source_anchor = "Entire paper for reproduction; stochastic HVP lower bound only on a compatible oracle, probability, initialization, parameter and dimension regime, after converting the tolerance."
+source_section = "Rubric lines 7, 10, 14."
+url = "https://arxiv.org/abs/2511.22331v4"
+comparison_scope = "The applicable stochastic HVP lower bound at its stated oracle, probability, parameter, initialization and dimension restrictions after accuracy conversion."
+path = "../references/2c02c30af2fc3441e78290afda0186adf8c39f0bdb4493092470bf4403d55a6e.txt"
+sha256 = "2c02c30af2fc3441e78290afda0186adf8c39f0bdb4493092470bf4403d55a6e"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2511.22331v4; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2511.22331v4"
+reproduction_scope = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2511.22331v4"]
+
+[[references]]
+id = "CHU_SPABA_V2"
+title = "Chu et al., SPABA: A Single-Loop and Probabilistic Stochastic Bilevel Algorithm Achieving Optimal Sample Complexity, arXiv:2405.18777v2"
+roles = ["reproduction", "strength"]
+source_anchor = "Entire paper for reproduction; SPABA Theorem 3.9, Remark 3.10 and Appendix G apply only to extended same-sample access under the stated smoothness and variance assumptions."
+source_section = "Rubric lines 8, 10, 14."
+url = "https://arxiv.org/abs/2405.18777v2"
+comparison_scope = "SPABA, Theorem 3.9, Remark 3.10 and Appendix G, only with the extended paired-sample oracle."
+path = "../references/b3dc797d13fcf85d6f8e6f7ba66aa9a90e1ba64b187c1635d3c931e79454fdd3.txt"
+sha256 = "b3dc797d13fcf85d6f8e6f7ba66aa9a90e1ba64b187c1635d3c931e79454fdd3"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2405.18777v2; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2405.18777v2"
+reproduction_scope = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2405.18777v2"]

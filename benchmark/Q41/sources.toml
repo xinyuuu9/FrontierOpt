@@ -1,0 +1,33 @@
+task_id = "resilient_decentralized_proximal_sketches"
+spec_id = "Q41-whole-submission-v1-public-designated-v1"
+title = "Resilient decentralized stochastic proximal optimization"
+question = "Q41"
+rubric_version = "Q41-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "38ba25c83c9374ae1204c2b2e7bc42a59811743b77b7b0ba52f597862116d3c4"
+rubric_path = "rubric.md"
+rubric_sha256 = "8afc04ba4aa021b4def68f2479eb9d085537394616a768e755383ba51b5bdf17"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "ee2f26208a00fff5c4ff9ceec21bc48fe8e3c8179dfb72c488209a6ece68b658"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "19c431a88564fceaab8e7502d21239dde596b2f59b7a03fa96a30dc79437250b"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "REDSEGA"
+title = "Hu et al., RED-SEGA: Resilient Decentralized Stochastic Proximal Optimization with Gradient Sketching over Time-Varying Networks, arXiv:2607.10791v1"
+roles = ["reproduction", "strength"]
+source_anchor = "Pure reproduction is checked only against v1 Algorithm 2, Theorem 2, Corollary 1 and supporting analysis. The strength baseline applies the September 12 model corrections to both regimes; do not add the independent correction as an additional reproduction source."
+source_section = "Rubric lines 7, 13."
+url = "https://arxiv.org/abs/2607.10791v1"
+comparison_scope = "The two v1 regimes as normalized by the September 12 revision, including the corrected sketch, penalty metric, memory error and reliable-edge assumptions. The independent repair is outside the reproduction set."
+path = "../references/272f0ee26a0adc9dfbec5b5347d320f68798d4d0d06edb4dbe5ac3134aa94782.txt"
+sha256 = "272f0ee26a0adc9dfbec5b5347d320f68798d4d0d06edb4dbe5ac3134aa94782"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2607.10791v1; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2607.10791v1"
+reproduction_scope = "Only v1 Algorithm 2, Theorem 2, Corollary 1 and their supporting analysis."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2607.10791v1"]

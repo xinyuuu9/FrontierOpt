@@ -1,0 +1,33 @@
+task_id = "matrix_optimizer_ergodic_stationarity"
+spec_id = "Q44-whole-submission-v1-public-designated-v1"
+title = "Ergodic Stationarity of an Idealized Matrix Optimizer"
+question = "Q44"
+rubric_version = "Q44-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "edb220a5518e9fb57fdb16b82fff907b38393d9e1b001843516ce7b7c81bbad5"
+rubric_path = "rubric.md"
+rubric_sha256 = "cb28e345d5912020e6b49c22278549abe51ee7556d974788c234b950b352bb89"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "3ca57cb15e0fcd67badfe57bc9bd8a0fdac49a709a983f2a70c219669c2ed670"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "8a331c776ec5a9f97ab113e635cdd2dad5fcc369839c732d5a12f42f490f1cb7"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "SPECTRAL"
+title = "Xiaodong Wu, Wenyi Yu, Chao Zhang and Philip Woodland, Spectral Allocation: Why Muon Outperforms Adam, and How to Improve Muon, arXiv:2608.25990v1 (2026-08-26)"
+roles = ["reproduction", "strength"]
+source_anchor = "Only Wu et al. v1. Appendix F.1 Eqs. (10)–(15), Assumptions F.1–F.3, Theorem F.4 Eq. (19), Corollary F.5 and Remark F.6, and Appendix F.4 Eqs. (22)–(41) fix the model, bound, tuning and proof comparison. Other Muon papers are outside the reproduction set."
+source_section = "Rubric lines 18, 20–26, 28, 30, 42, 44–45, 69, 71, 73."
+url = "https://arxiv.org/abs/2608.25990v1"
+comparison_scope = "The table in rubric §2 pins Appendix F.1 Eqs. (10)–(15), Assumptions F.1–F.3, Theorem F.4, Corollary F.5, Remark F.6 and Appendix F.4 Eqs. (22)–(41)."
+path = "../references/48f96acf92ec86bb6a8547445fea05b6022889373c442679a74963ac0e8a98cd.txt"
+sha256 = "48f96acf92ec86bb6a8547445fea05b6022889373c442679a74963ac0e8a98cd"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2608.25990v1; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2608.25990v1"
+reproduction_scope = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2608.25990v1"]

@@ -1,0 +1,14 @@
+{
+  "reviewer": "test-expert",
+  "authorization": "Resolve the bounds score disagreement as 0; preserve the original assessments.",
+  "reviewed_at": "2026-11-17T06:00:00+00:00",
+  "source_path": "/example/original/conclusion_strength.toml",
+  "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "decisions": [
+    {
+      "item_id": "bounds",
+      "score": 0,
+      "basis": "Under the same budget the assessed bound is worse; savings in another resource cannot earn this item a middle tier."
+    }
+  ]
+}

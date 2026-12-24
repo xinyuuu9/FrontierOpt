@@ -1,0 +1,156 @@
+schema_version = "frontieropt-evaluation-spec/v1"
+spec_id = "Q40-whole-submission-v1-public-designated-v1"
+task_id = "adaptive_multiplier_total_complexity"
+title = "Deterministic End-to-End Complexity of Adaptive Augmented Lagrangian Methods"
+rubric_version = "Q40-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+question = "Q40"
+math_policy = "whole-submission/v1"
+reproduction_policy = "public-designated/v1"
+
+[sources]
+problem = {path = "problem.md", role = "canonical_problem", sha256 = "fb20369cdb7216711278c89bc417d771c587db70b839f4efccf7a2591b640d23"}
+rubric = {path = "rubric.md", role = "expert_evaluation_policy", sha256 = "ad0ff34a7250a380bea417b8642c9e564fcfa2754b8f7685b72a3a43832a6616"}
+
+[completion]
+all_of = ["REQ_DETERMINISTIC_INNER", "REQ_ACTUAL_RESIDUAL", "REQ_END_TO_END"]
+any_of_groups = []
+
+[external_result_policy]
+citation_version = "If only the citation version is missing, record a reminder with no effect on completeness, eligibility, or points. Check the hypotheses, conclusion, and any conversion the submitted claim relies on. A confirmed material misapplication of a cited result is a mathematical error. If essential mathematical applicability cannot yet be verified, keep that claim pending verification."
+target_supporting_external_result = "Check every imported premise, conversion, hypothesis and conclusion against the use claimed in the submission. A confirmed substantive misapplication anywhere gives a total of 0. Keep unresolved applicability pending. Check pure reproduction against the designated results separately."
+
+[strength_levels]
+base_points = 10
+max_points = 100
+comparison = "An eligible submission receives 10 base points plus its actual item scores, up to 100. Check an attained full-item optimum first, then a strict net improvement. Check the submitted result and any imported necessity or lower-bound theorem on their common class, information, parameter range, output and budgets. A completed comparison at parity gives 40 overall when the regular items are all at parity and no independent award is claimed."
+comparison_policy = "comparison-optimality-midpoint/v1"
+comparison_item_ids = ["A", "B", "C"]
+independent_award_ids = []
+neutral_points = {A = 10, B = 10, C = 10}
+
+[[requirements]]
+id = "REQ_DETERMINISTIC_INNER"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Specify a deterministic adaptive inexact augmented Lagrangian method for the stated nonconvex composite nonlinear constraints, with fixed accuracy-independent positive initial penalty, nondecreasing feasibility-driven updates, full dual trial, returned multiplier, implementable first-order inner solver, initialization, tuning and stopping certificates."
+source_section = "Problem lines 12, 14, 16–19, 21, 23, 25. Rubric lines 7, 34, 36, 38, 40–43, 45, 47, 49–51, 53, 73."
+
+[[requirements]]
+id = "REQ_ACTUAL_RESIDUAL"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "For every 0<ε≤1 prove termination of the inner and outer solves and feasibility-plus-stationarity for the returned primal–dual pair. Establish any trial-point smoothness and localization where used; convert any mapping to the residual actually tested."
+source_section = "Problem lines 14, 16–19, 21, 23, 25–26. Rubric lines 9, 11, 13–16, 18, 20, 22–30, 32, 45, 47, 49–51, 53, 55, 73, 86."
+
+[[requirements]]
+id = "REQ_END_TO_END"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Prove a quantitative end-to-end work bound giving the outer count, summed and separately itemized primitive gradient/constraint/Jacobian/proximal and any value calls. Include setup, every inner step and rejected trial, and output checks; report additional arithmetic, preprocessing and peak storage independently."
+source_section = "Problem lines 25–27, 29. Rubric lines 34, 36, 38, 40–43, 45, 47, 49–51, 53, 55, 57–65, 67, 69, 73, 85–87, 89."
+
+[[requirements]]
+id = "OPT_SCOPE"
+category = "optional_or_permitted"
+level = "optional"
+applicability = "all"
+statement = "Alternative first-order inner methods and full-dimension necessity/optimality certificates are optional."
+source_section = "Problem lines 33–35. Rubric lines 79–81. See the mathematical route and the source sections for the relevant requirements."
+
+[[gates]]
+id = "G1"
+title = "Validity within the problem and its allowed scope"
+statement = "Check the stated mathematical setting and the declared oracle, assumptions and access model against the mandatory requirements. Apply the rubric’s permitted restrictions and conditional routes."
+failure_consequence = "zero"
+source_section = "See the mandatory requirements and their paired problem and rubric anchors."
+
+[[gates]]
+id = "G2"
+title = "Correctness and mandatory completion"
+statement = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. Missing mandatory content and confirmed pure reproduction also give 0. An unfinished check leaves the affected item and total pending."
+failure_consequence = "zero"
+source_section = "Problem line 33. Rubric line 73. See the requirements for the selected route."
+
+[[gates]]
+id = "G3"
+title = "Pure reproduction of designated results"
+statement = "Apply the pure-reproduction gate only to the designated results listed in reproduction_targets, taken together. An independently established substantive contribution prevents a pure-reproduction zero. Resolve material uncertainty before assigning a final score."
+failure_consequence = "zero"
+source_section = "Rubric lines 7, 34, 36, 38, 40–43, 45, 47, 49–51, 53, 71, 73."
+
+[[reproduction_targets]]
+id = "REPRO_ALM"
+reference_id = "ALM"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "conditional"
+applicability_condition = "A substantive submitted claim may follow from a designated result in this source, alone or in combination with another designated result. An unresolved correspondence remains uncertain."
+target = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics. Attribute covered claims on the actual assumptions and outputs. Check all substantive claims against the designated set, including independent contributions and nonroutine transfers. Use the frozen text for evidence."
+location = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+source_section = "Rubric lines 7, 34, 36, 38, 40–43, 45, 47, 49–51, 53, 71, 73."
+
+[[strength_items]]
+id = "A"
+dimension = "Assumptions and known data for executable solver"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = "Regularity on all used trial points, initialization and information needed to execute a deterministic inner solver. 0 for an uncompensated loss in the scored quantity. 10 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20 for strictly enlarged coverage or less prior information with matched guarantees and no new restriction. 30 for a proved necessary boundary for the attained guarantee against all comparable relaxations, or proof of reaching the prespecified maximal class when full coverage is the express criterion. Merely working on the reference class establishes parity."
+source_section = "Problem lines 33–35. Rubric line 79 (scored item A). Rubric lines 7, 9, 11, 13–16, 18, 20, 22–30, 32, 34, 36, 38, 40–43, 45, 47, 49–51, 53, 75, 83, 85, 89, 91 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references ALM. Use the specified comparison scope and conversions in rubric.md, including line 79."
+neutral_points = 10
+
+[[strength_items]]
+id = "B"
+dimension = "Total primitive work at actual residual"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = "Total primitive evaluations through the actual primal–dual residual, including all inner work, rejected trials and final tests. Check the exact finite envelope before simplifying it. 0 for an uncompensated loss in the scored quantity. 10 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20 for a strict gain in the complete item on an identified nontrivial regime without deterioration elsewhere. 30 for an attained sharp limit for the complete stated quantity, with all applicable parameters, outputs, methods and budgets matched."
+source_section = "Problem lines 33–35. Rubric line 80 (scored item B). Rubric lines 23–30, 32, 34, 36, 38, 40–43, 45, 47, 49–51, 53, 55, 57–65, 67, 69, 75, 83, 86, 89, 91 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references ALM. Use the specified comparison scope and conversions in rubric.md, including line 80."
+neutral_points = 10
+
+[[strength_items]]
+id = "C"
+dimension = "Auxiliary arithmetic and peak workspace"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = "Auxiliary arithmetic, matrix work and peak workspace of the implementation independently of a reduction already credited to the total primitive count. 0 for an uncompensated loss in the scored quantity. 10 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20 for a strict net saving in the complete resource vector at the same guarantee. 30 for an attained minimum over admissible implementations or a proved optimal tradeoff for the complete cost vector."
+source_section = "Problem lines 33–35. Rubric line 81 (scored item C). Rubric lines 63–65, 67, 69, 75, 83, 87, 89, 91 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references ALM. Use the specified comparison scope and conversions in rubric.md, including line 81."
+neutral_points = 10
+
+[review]
+edition = "whole-submission/v1"
+source_manifest = "sources.toml"
+upstream_status = "reviewed"
+status = "local-release-candidate"
+
+[correctness]
+policy = "whole-submission/v1"
+scope = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. This includes optional claims, examples, comparisons, cited results, cost estimates and alternative proofs, even if another argument establishes every required conclusion."
+as_written = "Judge the submission as written. Do not supply a new assumption, change a witness or domain, weaken a conclusion, or fill an essential proof step. A harmless local typo has a unique correction forced by the submitted text and changes no mathematical reasoning."
+unresolved = "A missing optional result or an explicitly unused conjecture does not fail correctness. Unresolved verification keeps the dependent total pending unless a zero condition has been established."
+
+[[references]]
+id = "ALM"
+title = "Liu and O’Neill, An Adaptive Augmented Lagrangian Method for Deterministic and Stochastic Nonconvex Optimization, arXiv:2608.27676v1"
+roles = ["reproduction", "strength"]
+source_anchor = "Only the v1 paper. Deterministic Algorithm 1, Theorem 5.8, Lemmas 5.4–5.7 and §5.1 form the reference; the strength comparison uses the audited implementable proximal-gradient realization. A valid independent repair is eligible."
+source_section = "Rubric lines 7, 34, 36, 38, 40–43, 45, 47, 49–51, 53, 71, 73."
+url = "https://arxiv.org/abs/2608.27676v1"
+comparison_scope = "Deterministic Algorithm 1, Theorem 5.8, Lemmas 5.4–5.7 and §5.1, with the rubric's audited implementable proximal-gradient realization for strength."
+path = "../references/b4213a8ba7281468e04c4ab86154cc3b257c1421f603678827a8da44cdd3f8b5.txt"
+sha256 = "b4213a8ba7281468e04c4ab86154cc3b257c1421f603678827a8da44cdd3f8b5"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2608.27676v1; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2608.27676v1"
+reproduction_scope = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2608.27676v1"]

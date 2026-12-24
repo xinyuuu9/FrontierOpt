@@ -1,0 +1,188 @@
+schema_version = "frontieropt-evaluation-spec/v1"
+spec_id = "Q04-whole-submission-v1-public-designated-v1"
+task_id = "fixed_penalty_augmented_lagrangian"
+title = "Fixed-Penalty Augmented Lagrangian Methods"
+rubric_version = "Q04-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+question = "Q04"
+math_policy = "whole-submission/v1"
+reproduction_policy = "public-designated/v1"
+
+[sources]
+problem = {path = "problem.md", role = "canonical_problem", sha256 = "e0c802c718a84ac147ab43e2bd8587ecf76e95ad9292ce215c000152a0db63e0"}
+rubric = {path = "rubric.md", role = "expert_evaluation_policy", sha256 = "3a92a1325481d2fb9d6c85baa6b0894288df0546f62eee5fe6b35625376aaabe"}
+
+[completion]
+all_of = ["REQ_DET_UPDATE_BOUND", "REQ_DET_GUARANTEE", "REQ_STOCH_UPDATE_BOUND", "REQ_STOCH_GUARANTEE", "REQ_BOTH_PARTS"]
+any_of_groups = []
+
+[external_result_policy]
+citation_version = "If only the citation version is missing, record a reminder with no effect on completeness, eligibility, or points. Check the hypotheses, conclusion, and any conversion the submitted claim relies on. A confirmed substantive misapplication gives a total of 0. If essential mathematical applicability cannot yet be verified, keep that claim pending verification."
+priority = "low"
+policy = "Check the relevant hypotheses, conclusion, conversions and attribution for each external result. A confirmed substantive error in any comparison gives a total of 0. A missing citation version alone is advisory."
+source_section = "problem.md Citation and applicability requirement; rubric.md §4"
+
+[strength_levels]
+scores = [0, 10, 20, 30]
+comparison = "Check full-item optimality first, including an attained limit that ties the fixed baseline. An existing theorem may supply necessity if its hypotheses, model, output, resource budgets and parameter range apply to the submitted result. Retain every parameter-dependent logarithm unless this item expressly allows a gap. Use the task-specific comparison domain for each item. For a completed comparison, equivalence, a proved tradeoff without dominance or an undetermined ordering earns 10 points. A strictly weaker result without compensation earns 0. An unfinished review leaves the affected item and total pending."
+comparison_policy = "comparison-optimality-midpoint/v1"
+incomplete = "After eligibility is established, award 10 points on the dimension when a completed comparison leaves the ordering undetermined. Record a proved tradeoff only when supported. Keep an item pending if its review is incomplete. Keep the final total pending while eligibility or a score needed to determine that total remains unresolved."
+rules = {0 = "Weaker than the fixed comparison without compensating benefit.", 10 = "Equivalent, a proved tradeoff without dominance, or no established ordering after a completed comparison.", 20 = "Proved net improvement under the item-specific criterion.", 30 = "An attained and proved limit covering the entire evaluated item."}
+
+[[requirements]]
+id = "REQ_DET_UPDATE_BOUND"
+category = "deterministic"
+level = "mandatory"
+applicability = "all"
+statement = "Use the classical update λ_{k+1}=λ_k+ρc(x_{k+1}) with a fixed ρ>0 chosen independently of the target accuracy and iteration horizon. Derive a uniform multiplier bound independent of both."
+evidence_expectation = "Explicit algorithm, assumptions, proof, and bound."
+source_section = "problem.md §1; rubric.md §2"
+
+[[requirements]]
+id = "REQ_DET_GUARANTEE"
+category = "deterministic"
+level = "mandatory"
+applicability = "all"
+statement = "For every ε∈(0,1), return an actual iterate (x_{k_*},λ_{k_*}) with R≤ε and prove quantitative iteration and total first-order-oracle bounds. The declared assumptions must leave a qualifying primal–dual point to be found."
+evidence_expectation = "Defined KKT residual, iterate guarantee, parameter-dependent bounds, and proof."
+source_section = "problem.md §2; rubric.md §2"
+
+[[requirements]]
+id = "REQ_STOCH_UPDATE_BOUND"
+category = "stochastic"
+level = "mandatory"
+applicability = "all"
+statement = "For stochastic objectives, retain deterministic constraints and the classical multiplier update with a fixed positive penalty. Choose the penalty independently of the target accuracy and iteration horizon. Prove a multiplier-sequence bound uniform in the iteration index and independent of that accuracy and horizon, and state its probabilistic meaning."
+evidence_expectation = "Algorithm, assumptions, probabilistic statement, and proof."
+source_section = "problem.md §3; rubric.md §2"
+
+[[requirements]]
+id = "REQ_STOCH_GUARANTEE"
+category = "stochastic"
+level = "mandatory"
+applicability = "all"
+statement = "Return an actual iterate (x_R,λ_R) satisfying E[R(x_R,λ_R)^2]≤ε² and prove quantitative expected iteration, stochastic-gradient, constraint-evaluation and Jacobian-evaluation counts. Count every sample-gradient evaluation, including evaluations that reuse a sample."
+evidence_expectation = "Expected iterate guarantee and complete cost accounting."
+source_section = "problem.md §3; rubric.md §2"
+
+[[requirements]]
+id = "REQ_BOTH_PARTS"
+category = "scope"
+level = "mandatory"
+applicability = "all"
+statement = "For each of the deterministic and stochastic parts, provide explicit updates, initialization, parameter choices, precise assumptions, and proofs. The assumptions in each part must leave a primal–dual point meeting the required residual tolerance to be found."
+evidence_expectation = "Complete algorithms and proofs for both settings. For each of the deterministic and stochastic parts, specify initialization and parameter choices under assumptions that still leave a qualifying primal–dual point to be found."
+source_section = "problem.md final paragraphs; rubric.md §2"
+
+[[requirements]]
+id = "REQ_EXTERNAL_USE"
+category = "citation"
+level = "mandatory"
+applicability = "conditional"
+applicability_condition = "Any submitted deterministic or stochastic result relies on an external theorem, lemma, algorithm or bound."
+statement = "For each external result needed by a mandatory proof, state its source, relevant hypotheses and conclusion, its applicability and any conversion. Identify the imported material. A missing version alone is advisory. Keep unverifiable essential applicability pending."
+evidence_expectation = "Per-result attribution and applicability explanation."
+source_section = "problem.md Citation and applicability requirement"
+
+[[gates]]
+id = "G1"
+statement = "No confirmed substantive mathematical error or missing mandatory content, and all eligibility requirements are satisfied."
+source_section = "rubric.md §2"
+
+[[gates]]
+id = "G2"
+statement = "Verify the deterministic and stochastic results and every application of an external theorem. A confirmed substantive error in any comparison gives a total of 0."
+source_section = "problem.md Citation and applicability requirement; rubric.md §2, §4"
+
+[[gates]]
+id = "G3"
+statement = "Submission is not pure reproduction of the designated reference's substantive mathematical results. Before assigning a total score of zero for pure reproduction, identify the result in the designated v1 that covers each substantive submitted claim and record supporting evidence from both the submission and the reference."
+source_section = "problem.md Evaluation Rules; rubric.md §2"
+
+[[reproduction_targets]]
+id = "REPRO_1"
+reference_id = "REF_FIXED_PENALTY_AUGMENTED_LAGRANGIAN_1"
+target_role = "reference_result"
+target = "Deterministic Algorithm 2.1 and Theorems 2.10/2.12 establish uniform multiplier bounds and an actual iterate with R≤ε in O(ε^-2) iterations, first-order calls, and exact linear solves under Assumptions 2.1/2.3/2.5."
+location = "Algorithm 2.1; Theorems 2.10 and 2.12; Assumptions 2.1, 2.3, 2.5"
+check_policy = "claim_if_present"
+
+[[reproduction_targets]]
+id = "REPRO_2"
+reference_id = "REF_FIXED_PENALTY_AUGMENTED_LAGRANGIAN_1"
+target_role = "reference_result"
+target = "Compare each submitted stochastic claim with the applicable projected-SPIDER result. Theorem 3.6 assumes almost-sure containment in the regularity region through the horizon K. It gives an actual iterate with E[R²]≤ε² using O(ε^-3) stochastic-gradient evaluations and O(ε^-2) iterations, constraint/Jacobian evaluations, and exact linear solves. Corollary 3.8 uses a localization buffer, exact membership tests, and independent restarts. For fixed δ∈(0,1), an actual iterate from the successful attempt attains the same accuracy and complexity exponents in expectation. Each attempt has an almost-sure multiplier bound through the iterate that triggers exit. Expected work includes failed attempts. The factor 1/(1−δ) multiplies the per-attempt work bounds, giving O(K/(1−δ)) expected iterations, constraint/Jacobian evaluations, exact linear solves, and membership tests."
+location = "Theorem 3.6; Corollary 3.8; Assumptions 2.1, 2.3, 3.1"
+check_policy = "claim_if_present"
+
+[[reproduction_targets]]
+id = "REPRO_3"
+reference_id = "REF_FIXED_PENALTY_AUGMENTED_LAGRANGIAN_1"
+target_role = "reference_result"
+target = "Optional SOC variant adds constraint/Jacobian evaluations and a solve without changing exponents."
+location = "Corollary 4.2"
+check_policy = "claim_if_present"
+applicability = "conditional"
+applicability_condition = "The submission claims a result for the second-order correction variant or specializes such a result."
+
+[[reproduction_targets]]
+id = "REPRO_4"
+reference_id = "REF_FIXED_PENALTY_AUGMENTED_LAGRANGIAN_1"
+target_role = "reference_result"
+target = "Full-sequence convergence under compactness and the KL property."
+location = "Theorem 2.13"
+check_policy = "claim_if_present"
+applicability = "conditional"
+applicability_condition = "The submission claims full-sequence convergence using the KL property or specializes that result."
+
+[[reproduction_targets]]
+id = "REPRO_5"
+reference_id = "REF_FIXED_PENALTY_AUGMENTED_LAGRANGIAN_1"
+target_role = "scope"
+target = "Use initialization, paired SPIDER queries, failed attempts, membership tests, and solves as applicable to the result under comparison. Distinguish solve counts from arithmetic and storage costs. For the full-submission reproduction check, record which designated v1 result covers each substantive submitted claim and cite supporting evidence from both texts."
+location = "rubric.md §1 and reference source"
+check_policy = "context_only"
+applicability = "conditional"
+applicability_condition = "This entry supplies cost-accounting context for the applicable reference results. It has no independent mathematical result to match. Record it as not_applicable as a separate target."
+
+[[strength_items]]
+id = "STR_A"
+dimension = "A"
+statement = "20 for strict improvement. Retain every reference setting at its corresponding guarantee and admit a strictly broader setting or require less information. 30 for proved optimality. Establish the necessary and sufficient boundary of the evaluated conditions across the covered deterministic and stochastic settings. Check global deterministic and stochastic guarantees, buffered-local deterministic and safeguarded stochastic guarantees, and the direct stochastic guarantee under almost-sure containment of each step segment."
+source_section = "rubric.md §3"
+
+[[strength_items]]
+id = "STR_B"
+dimension = "B"
+statement = "20 for strict improvement. Strengthen multiplier control, probabilistic guarantee or complete complexity at the required outputs without worsening another principal guarantee. Distinguish moments from pathwise bounds. 30 for proved optimality. Attain the certified limit for the complete deterministic and stochastic guarantees and costs at the same residual, probabilistic meaning, parameters and budgets. Assess the returned deterministic residual, the expected squared stochastic residual at the actual returned iterate, multiplier control across the sequence and any loss of pathwise control."
+source_section = "rubric.md §3"
+
+[[strength_items]]
+id = "STR_C"
+dimension = "C"
+statement = "20 for strict improvement. Reduce peak single-step or amortized work by primitive, or peak storage, without an offset at matched accuracy. Include startup, inner solves and failed attempts. 30 for proved optimality. Certify the achievable frontier for peak work, amortized work and peak storage in the same actual units under the retained guarantees. For each principal primitive report both maximum work in one actual scheduled step (including setup or failed steps) and amortized work per step, plus peak live storage. At the same accuracy and common prescribed horizon $K$, divide total work by $K$. Use expected total work for a stochastic procedure and charge every failed attempt and restart needed to deliver a successful $K$-step attempt. Also report total work to the shared target when needed horizons differ. Grouping or renaming steps does not change the clock. For jointly scored costs, full credit requires one attainable cost vector and proof that every admissible method lowering a scored cost must increase at least one other component at the same guarantee and budgets. A tradeoff shown only against the baseline earns the neutral score."
+source_section = "rubric.md §3"
+
+[review]
+edition = "whole-submission/v1"
+source_manifest = "sources.toml"
+upstream_status = "reviewed"
+status = "local-release-candidate"
+
+[correctness]
+policy = "whole-submission/v1"
+scope = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. This includes optional claims, examples, comparisons, cited results, cost estimates and alternative proofs, even if another argument establishes every required conclusion."
+as_written = "Judge the submission as written. Do not supply a new assumption, change a witness or domain, weaken a conclusion, or fill an essential proof step. A harmless local typo has a unique correction forced by the submitted text and changes no mathematical reasoning."
+unresolved = "A missing optional result or an explicitly unused conjecture does not fail correctness. Unresolved verification keeps the dependent total pending unless a zero condition has been established."
+
+[[references]]
+id = "REF_FIXED_PENALTY_AUGMENTED_LAGRANGIAN_1"
+title = "A Fixed-Penalty Linearized Augmented Lagrangian Method with Classical Multiplier Updates"
+version = "arXiv:2608.19847v1"
+roles = ["reproduction", "strength"]
+source_section = "rubric.md §1"
+path = "../references/de8e3c7e743f5bbf26a73da1f345e25968b310b78030fff2235f225c3a6dfae4.txt"
+sha256 = "de8e3c7e743f5bbf26a73da1f345e25968b310b78030fff2235f225c3a6dfae4"
+url = "https://arxiv.org/abs/2608.19847v1"
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2608.19847v1"]

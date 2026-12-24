@@ -1,0 +1,156 @@
+schema_version = "frontieropt-evaluation-spec/v1"
+spec_id = "Q54-whole-submission-v1-public-designated-v1"
+task_id = "matrix_polynomial_relaxed_stationarity"
+title = "Relaxed Stationarity with Finite-Depth Matrix Updates"
+rubric_version = "Q54-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+question = "Q54"
+math_policy = "whole-submission/v1"
+reproduction_policy = "public-designated/v1"
+
+[sources]
+problem = {path = "problem.md", role = "canonical_problem", sha256 = "6bb225f99d96468ddb5d5c6983296b18c34bbe96d63191d22ffcde7b02bcbdfc"}
+rubric = {path = "rubric.md", role = "expert_evaluation_policy", sha256 = "fb4d946185c39ce1212a950d670352192852f55d293b72a2f32938c3b893d89d"}
+
+[completion]
+all_of = ["REQ_METHOD", "REQ_METRIC", "REQ_BUDGET", "REQ_COST"]
+any_of_groups = []
+
+[external_result_policy]
+citation_version = "If only the citation version is missing, record a reminder with no effect on completeness, eligibility, or points. Check the hypotheses, conclusion, and any conversion the submitted claim relies on. A confirmed material misapplication of a cited result is a mathematical error. If essential mathematical applicability cannot yet be verified, keep that claim pending verification."
+target_supporting_external_result = "Check every imported premise, conversion, hypothesis and conclusion against the use claimed in the submission. A confirmed substantive misapplication anywhere gives a total of 0. Keep unresolved applicability pending. Check pure reproduction against the designated results separately."
+
+[strength_levels]
+base_points = 10
+max_points = 100
+comparison = "For each item, check the attained optimum first and then strict net improvement on the common domain. An existing limit theorem can certify the submission’s attained result if its hypotheses, quantifiers, output and budgets apply. Award parity for equivalence, a proved tradeoff without dominance, or an ordering still undetermined after completed comparison. Record which applies. Unfinished verification leaves the item and total pending. With 10 base points, all items at parity total 40, all at strict improvement total 70, and all at their proved limits total 100. For a jointly scored cost, full credit is earned by one implementation attaining the applicable resource minima or by an attainable cost vector for which every admissible further saving requires an increase in another scored resource. An isolated component lower bound leaves the whole item at the best level independently proved. For separately scored resources, assess each on its own evidence."
+comparison_policy = "comparison-optimality-midpoint/v1"
+comparison_item_ids = ["A", "B", "C"]
+independent_award_ids = []
+aggregation_rule = "After eligibility, add 10 base points and each registered item once. Keep full precision through aggregation. All-parity = 40, all-strict = 70, all-optimal = 100."
+source_section = "Problem lines 57–59. Rubric line 75."
+neutral_points = {A = 10, B = 10, C = 10}
+scores = {A = [0, 10, 20, 30], B = [0, 10, 20, 30], C = [0, 10, 20, 30]}
+
+[[requirements]]
+id = "REQ_METHOD"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Give an executable method using the prescribed finite-depth matrix-polynomial direction, normalization, available information and an actual output rule. Specify initialization, tuning and feasibility, including both zero noise and positive noise, and justify any restricted nontrivial class."
+source_section = "Problem lines 3, 5–10, 12, 14, 16–19, 21, 23–27, 29, 31, 33–36, 38, 42, 44–46, 48, 50. Rubric lines 7, 9, 71."
+
+[[requirements]]
+id = "REQ_METRIC"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Prove for the actual returned matrix a finite-time bound on the expected rho-relaxed nuclear-gradient measure at most epsilon for every specified rho and epsilon > 0. Establish the link from intermediate measures to the required target. Identify the source, relevant hypotheses and conclusion of each imported result, and justify its application."
+source_section = "Problem lines 42, 44–46, 48–50. Rubric lines 7, 9, 71, 73, 85."
+
+[[requirements]]
+id = "REQ_BUDGET"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Derive certified sufficient iteration and stochastic-gradient call budgets with dependence on rho, epsilon, rank, Gamma, sigma, G_op, the initial gap and all other parameters used, for the stated tuning."
+source_section = "Problem lines 49. Rubric lines 71, 85."
+
+[[requirements]]
+id = "REQ_COST"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Report initialization, rejected trials, inner steps, gradient calls, per-round and total matrix-polynomial depth, matrix multiplications, dimensions, arithmetic, output construction and peak storage."
+source_section = "Problem lines 51. Rubric lines 71, 87."
+
+[[gates]]
+id = "G1"
+title = "Validity within the problem and its allowed scope"
+statement = "Check the stated mathematical setting and the declared oracle, assumptions and access model against the mandatory requirements. Apply the rubric’s permitted restrictions and conditional routes."
+failure_consequence = "zero"
+source_section = "See the mandatory requirements and their paired problem and rubric anchors."
+
+[[gates]]
+id = "G2"
+title = "Correctness and mandatory completion"
+statement = "Award the base score once all mandatory conclusions of the selected route have valid proofs and the designated reproduction check passes or is inapplicable. An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. Confirmed missing mandatory content or pure reproduction also gives a total of 0."
+failure_consequence = "zero"
+source_section = "Problem line 57. Rubric line 71. Apply the mandatory requirements for the selected route."
+
+[[gates]]
+id = "G3"
+title = "Pure reproduction of designated results"
+statement = "Apply the pure-reproduction gate only to the designated results listed in reproduction_targets, taken together. An independently established substantive contribution prevents a pure-reproduction zero. Resolve material uncertainty before assigning a final score."
+failure_consequence = "zero"
+source_section = "Rubric lines 7, 71, 73."
+
+[[reproduction_targets]]
+id = "REPRO_ARXIV_2608_26288V1"
+reference_id = "ARXIV_2608_26288V1"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "conditional"
+applicability_condition = "A substantive submitted claim may follow from a designated result in this source, alone or in combination with another designated result. An unresolved correspondence remains uncertain."
+target = "Theorem 5.3, Assumption 2.1, Definition 2.2, Algorithms 1–2, Lemmas 3.1 and 5.2, Theorem 5.1 and Appendix D.3 of v1. Attribute covered claims on the actual assumptions and outputs. Check all substantive claims against the designated set, including independent contributions and nonroutine transfers. Use the frozen text for evidence."
+location = "Theorem 5.3, Assumption 2.1, Definition 2.2, Algorithms 1–2, Lemmas 3.1 and 5.2, Theorem 5.1 and Appendix D.3 of v1."
+source_section = "Rubric lines 7, 71, 73."
+
+[[strength_items]]
+id = "A"
+dimension = "Assumptions and information"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = {0 = "Stronger requirements without offset", 10 = "Equivalent, or proved incomparable tradeoff", 20 = "Weaken assumptions at the same relaxed stationarity guarantee without imposing hidden smoothness.", 30 = "Establish a necessary boundary over the admissible nonsmooth-gradient model and permitted information."}
+source_section = "Rubric line 81 (scored item A). Problem lines 59. Rubric lines 77, 79–83, 89, 91."
+baseline_source = "Use the fixed mathematical reference and comparison domain in rubric.md and this item’s cited source sections."
+
+[[strength_items]]
+id = "B"
+dimension = "Stationarity and sample complexity"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = {0 = "Inferior guarantee or budget without offset", 10 = "Baseline-equivalent, or proved incomparable tradeoff", 20 = "Improve the complete gradient-query budget for the actual output at matched radius and accuracy, including the coarse and zero-noise cases.", 30 = "Match an attainable lower limit over the permitted methods for the same relaxed nuclear-gradient metric and all scored parameters."}
+source_section = "Rubric line 82 (scored item B). Problem lines 59. Rubric lines 77, 79–83, 85, 89, 91."
+baseline_source = "Use the fixed mathematical reference and comparison domain in rubric.md and this item’s cited source sections."
+
+[[strength_items]]
+id = "C"
+dimension = "Additional implementation cost"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = {0 = "Higher work/storage without offset", 10 = "Equivalent, or proved resource tradeoff", 20 = "At equal horizons save executed matrix products, output work or live memory with no offset.", 30 = "Prove an attained minimum or an optimal tradeoff over legal finite-depth implementations with the same guarantee."}
+source_section = "Rubric line 83 (scored item C). Problem lines 59. Rubric lines 77, 79–83, 87, 89, 91."
+baseline_source = "Use the fixed mathematical reference and comparison domain in rubric.md and this item’s cited source sections."
+
+[review]
+edition = "whole-submission/v1"
+source_manifest = "sources.toml"
+upstream_status = "reviewed"
+status = "local-release-candidate"
+
+[correctness]
+policy = "whole-submission/v1"
+scope = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. This includes optional claims, examples, comparisons, cited results, cost estimates and alternative proofs, even if another argument establishes every required conclusion."
+as_written = "Judge the submission as written. Do not supply a new assumption, change a witness or domain, weaken a conclusion, or fill an essential proof step. A harmless local typo has a unique correction forced by the submitted text and changes no mathematical reasoning."
+unresolved = "A missing optional result or an explicitly unused conjecture does not fail correctness. Unresolved verification keeps the dependent total pending unless a zero condition has been established."
+
+[[references]]
+id = "ARXIV_2608_26288V1"
+title = "Li and Tsuchiya, Muon with Finite Newton–Schulz: The Smoothing Benefit in Nonsmooth Nonconvex Optimization (arXiv:2608.26288v1)"
+roles = ["reproduction", "strength"]
+source_anchor = "Theorem 5.3, Assumption 2.1, Definition 2.2, Algorithms 1–2, Lemmas 3.1 and 5.2, Theorem 5.1 and Appendix D.3."
+source_section = "Rubric lines 7, 71, 73."
+url = "https://arxiv.org/abs/2608.26288v1"
+comparison_scope = "Theorem 5.3, Assumption 2.1, Definition 2.2, Algorithms 1–2, Lemmas 3.1 and 5.2, Theorem 5.1 and Appendix D.3 of v1."
+path = "../references/872c5e53cca1368bf3e07e1030847d99a288a9ce99e0ab42276d133467c7bee1.txt"
+sha256 = "872c5e53cca1368bf3e07e1030847d99a288a9ce99e0ab42276d133467c7bee1"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2608.26288v1; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2608.26288v1"
+reproduction_scope = "Theorem 5.3, Assumption 2.1, Definition 2.2, Algorithms 1–2, Lemmas 3.1 and 5.2, Theorem 5.1 and Appendix D.3 of v1."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2608.26288v1"]

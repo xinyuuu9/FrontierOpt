@@ -1,0 +1,364 @@
+revision = "whole-submission-v1-100-public-designated-v1"
+math_policy = "whole-submission/v1"
+maximum_score = 100
+reproduction_policy = "public-designated/v1"
+
+[[tasks]]
+question = "Q04"
+task_id = "fixed_penalty_augmented_lagrangian"
+path = "Q04/evaluation_spec.toml"
+sha256 = "30d47b4afc849c33f7a60a54fecfafd666bf86101c67a8d0dc3a90dfd374d4a8"
+source_manifest = "Q04/sources.toml"
+source_manifest_sha256 = "6f3ca9688a11404e5d8ea7087e47f46358bbf009244aac519cef4c9c3374dc4d"
+
+[[tasks]]
+question = "Q06"
+task_id = "first_order_decentralized_bilevel"
+path = "Q06/evaluation_spec.toml"
+sha256 = "87c36bc796d66433d5aa4d49a4c3f8f403927ace585c4ae5ba568582c68762c9"
+source_manifest = "Q06/sources.toml"
+source_manifest_sha256 = "feb083cf23f635e0ea98dd4b053721c842699d2fae51af18f2739e12f004d87c"
+
+[[tasks]]
+question = "Q07"
+task_id = "time_varying_strongly_convex"
+path = "Q07/evaluation_spec.toml"
+sha256 = "eb6fa7cfc7c90b7767f3e6105223dc9d17c0a97e351f1965e586635b638107b8"
+source_manifest = "Q07/sources.toml"
+source_manifest_sha256 = "9bfbedf14d66bc4653003153e34bd3ab60dee08ce4390f1f77c02f73da674d60"
+
+[[tasks]]
+question = "Q08"
+task_id = "activation_subspace_zeroth_order"
+path = "Q08/evaluation_spec.toml"
+sha256 = "ffef654f7428c086bbc2ad1f81bfdb733ac253a7eecd7c9c66197f988e87fcca"
+source_manifest = "Q08/sources.toml"
+source_manifest_sha256 = "c3825f1edb1e367bc30263aed548055d1cddbfbb9ba008aee4fe9d22ab0e35a7"
+
+[[tasks]]
+question = "Q09"
+task_id = "decentralized_muon"
+path = "Q09/evaluation_spec.toml"
+sha256 = "64d24bcd260bc20958dda48a71b427378d49cba98a1de67527cbe879721e98be"
+source_manifest = "Q09/sources.toml"
+source_manifest_sha256 = "ae2bc871bc8599ba39516f4edcb130608144f3481b76dc943a21d1267fc65e4a"
+
+[[tasks]]
+question = "Q12"
+task_id = "decentralized_primal_dual_consensus"
+path = "Q12/evaluation_spec.toml"
+sha256 = "5b9ec5b16d19de4c5c6a63500663bbfd0d9ace70c5772a238a0d313448c56325"
+source_manifest = "Q12/sources.toml"
+source_manifest_sha256 = "ae6a2abc9d9c06fb8f3bb052fe9256e15e1aa885cc83558758a1c2f70753c249"
+
+[[tasks]]
+question = "Q13"
+task_id = "decentralized_smooth_consensus"
+path = "Q13/evaluation_spec.toml"
+sha256 = "e6e51e3221729ff01a34f329996ce403858fcc985d613ce53537ec8e920c941c"
+source_manifest = "Q13/sources.toml"
+source_manifest_sha256 = "8f41ab84734e06e04286045bea99802adabae402a869b44acfa7c2dc66e81625"
+
+[[tasks]]
+question = "Q14"
+task_id = "decentralized_stochastic_nonconvex_learning"
+path = "Q14/evaluation_spec.toml"
+sha256 = "b11c118edf6581709fc113f0a5561abd5c0848c798b5ade405cb2295715e8479"
+source_manifest = "Q14/sources.toml"
+source_manifest_sha256 = "9be6eddb848dc065cc27456d4e382287e6542adb32545132a9906cf0c79dd482"
+
+[[tasks]]
+question = "Q15"
+task_id = "decentralized_stochastic_pl_final_iterate"
+path = "Q15/evaluation_spec.toml"
+sha256 = "d8c874322517befc915aa8365b1853774492f3b8c70a7d406e0337affd5a5020"
+source_manifest = "Q15/sources.toml"
+source_manifest_sha256 = "6412b40dbc8beff3c422003a5a4a3a3a893927500a9cbdf5990d90a14078711d"
+
+[[tasks]]
+question = "Q16"
+task_id = "federated_local_updates_full_participation"
+path = "Q16/evaluation_spec.toml"
+sha256 = "bd71f8b587f102093520d8cc80c13d9fbc5e925cf658fce7096c1a0e56bba766"
+source_manifest = "Q16/sources.toml"
+source_manifest_sha256 = "7f0b533cfce1f125783859c4ca21affb79d50eb796bcaab37c3b48f8d8b76520"
+
+[[tasks]]
+question = "Q19"
+task_id = "randomized_low_rank_subspace_optimization"
+path = "Q19/evaluation_spec.toml"
+sha256 = "09842237ae37d6755d82552e75b480e6ac522ce26ea5bef9986f7004db7259d4"
+source_manifest = "Q19/sources.toml"
+source_manifest_sha256 = "444ed37fc337cef58b2541c972972e3f088b0122c6c0914c12753a11a724c158"
+
+[[tasks]]
+question = "Q21"
+task_id = "global_gradient_clipping_nonconvex"
+path = "Q21/evaluation_spec.toml"
+sha256 = "5eddfce6b76e9b2b7aa397da16576204bafbd5f032e32c61a29f860f4c8b1ab4"
+source_manifest = "Q21/sources.toml"
+source_manifest_sha256 = "40b6e53f333779251a759c53cb54670866e6e67af44a7d304f13f1072a4a319f"
+
+[[tasks]]
+question = "Q22"
+task_id = "coordinate_gradient_clipping_strongly_convex"
+path = "Q22/evaluation_spec.toml"
+sha256 = "0d34a9c0cbbec4736178d961ff4dbeb55bb01d32e52940f20221205402809b80"
+source_manifest = "Q22/sources.toml"
+source_manifest_sha256 = "7090b57fc735a41994f19de8b8aff8339b82ce2e294df757e093d3f9ebdb435c"
+
+[[tasks]]
+question = "Q23"
+task_id = "adaptive_stochastic_projected_gradients"
+path = "Q23/evaluation_spec.toml"
+sha256 = "b54f80cdd825a1f0ce9d963f56fffdae6a86fae55b3f1682b426a807e6e38fae"
+source_manifest = "Q23/sources.toml"
+source_manifest_sha256 = "20d8e0d2b975ac3a022eb9d8f57dc5d9084276de45c74abbe8918bf6fd12d499"
+
+[[tasks]]
+question = "Q24"
+task_id = "decentralized_bilevel_transient_complexity"
+path = "Q24/evaluation_spec.toml"
+sha256 = "76429cc19b0725ef55d3a87656e4980ea4e626a7cff96b019f0749fe7e9f65ea"
+source_manifest = "Q24/sources.toml"
+source_manifest_sha256 = "60f8d3b741fe9300259f0dd4dcec485010fdf2c17660c5c4901f37ac3dbad033"
+
+[[tasks]]
+question = "Q25"
+task_id = "adaptive_deterministic_projected_gradients"
+path = "Q25/evaluation_spec.toml"
+sha256 = "e317f71d0ffcdf66722a81b223076f9b2627b19439b2b3f23077273c3ae47e89"
+source_manifest = "Q25/sources.toml"
+source_manifest_sha256 = "507d79a827cbfc7d6d0370ab40fb3731cb5515ab12dd0c30ff661f4eded5a53c"
+
+[[tasks]]
+question = "Q26"
+task_id = "finite_sum_bilevel_query_complexity"
+path = "Q26/evaluation_spec.toml"
+sha256 = "454cd579a0da0d0d445985d9097e34a2905ef0bd93dc1334361182de88e19670"
+source_manifest = "Q26/sources.toml"
+source_manifest_sha256 = "10c8ab72616b0cee653e42d39a00f49cf753fe6e29e4b42bc75d0aa362098190"
+
+[[tasks]]
+question = "Q27"
+task_id = "accelerated_proximal_iterations"
+path = "Q27/evaluation_spec.toml"
+sha256 = "3ccb574ea7880d1a48d28032ce9b77717746e34d2a0193d2802c813d6c8c2a81"
+source_manifest = "Q27/sources.toml"
+source_manifest_sha256 = "f8faf82030ac6c99d803c87a33e1deded76ea737fedfe51440b773091731cb17"
+
+[[tasks]]
+question = "Q28"
+task_id = "adaptive_bregman_first_hit"
+path = "Q28/evaluation_spec.toml"
+sha256 = "578c8cc257285d6568d9407422ef5aec92ac6b268c16e304bcd924c9f660b8d9"
+source_manifest = "Q28/sources.toml"
+source_manifest_sha256 = "ee9b61b0b8e3dc2f51dc31d03e5d92fa4958c212f4f91b43c3c4f1656f027ccd"
+
+[[tasks]]
+question = "Q29"
+task_id = "epoch_constrained_bregman_random_output"
+path = "Q29/evaluation_spec.toml"
+sha256 = "e480cb5b8aeae27f76f08848b946067eb511ee8d654902d642ddb6a90fbfaba6"
+source_manifest = "Q29/sources.toml"
+source_manifest_sha256 = "ff237c4bcdb9d6cc5d3ff8511f53f2958b21a40438da0bfb8fc3315b412f6ea4"
+
+[[tasks]]
+question = "Q30"
+task_id = "stochastic_bilevel_finite_time_stationarity"
+path = "Q30/evaluation_spec.toml"
+sha256 = "e51ba09667ea5e5e8067be5abd8e852cff6a92aed6cc474c367948ca07f97549"
+source_manifest = "Q30/sources.toml"
+source_manifest_sha256 = "f929d7a89f2df7770556b4d30770d9fb32d1ffc0a1a1fc3a84170053789a29d7"
+
+[[tasks]]
+question = "Q31"
+task_id = "inverse_hessian_iteration_counterexample"
+path = "Q31/evaluation_spec.toml"
+sha256 = "18645eec45f4ede2cdb2643aa09a5ae12e194fb2b01de62ac46d138be502bed4"
+source_manifest = "Q31/sources.toml"
+source_manifest_sha256 = "ac181d96b569bbdd718e833b22c19e804cc462d444e6e3a08663a05493525ee0"
+
+[[tasks]]
+question = "Q32"
+task_id = "fixed_penalty_deterministic_feasibility"
+path = "Q32/evaluation_spec.toml"
+sha256 = "2b04b366d273521ce427da4853a5b26b30588b0d10246fb23a2415d7407356fb"
+source_manifest = "Q32/sources.toml"
+source_manifest_sha256 = "72fe1c82bf4b992991dff80e0e056ca0a11343fdff0834b7788fa8a78c080022"
+
+[[tasks]]
+question = "Q33"
+task_id = "stochastic_fixed_penalty_localization"
+path = "Q33/evaluation_spec.toml"
+sha256 = "2fd9261aab2a22807ce860260a35429a7a48595b89c7e6fdcd93f967160bc8c8"
+source_manifest = "Q33/sources.toml"
+source_manifest_sha256 = "1a63d8f0adb1f407158236bd2e3063d5883d91859830576929003ecf5453272a"
+
+[[tasks]]
+question = "Q34"
+task_id = "bilevel_residual_stationarity_transfer"
+path = "Q34/evaluation_spec.toml"
+sha256 = "d7c95eeb2cd37a0b16092deec9a926d5f7e3b6a88089d716598fc37cdaf990d5"
+source_manifest = "Q34/sources.toml"
+source_manifest_sha256 = "b0517d7920062c0ce5a027e8b960489690fa9e825867eecf6c0bda6773ca4020"
+
+[[tasks]]
+question = "Q35"
+task_id = "single_loop_first_order_bilevel_stationarity"
+path = "Q35/evaluation_spec.toml"
+sha256 = "3717088b40905bfaf53a28a7483df4aee1c9dec602d749af156f6bbf0c3d4d0b"
+source_manifest = "Q35/sources.toml"
+source_manifest_sha256 = "0eb7010c99623204850bb9082623cfc2ac6b4854c8f06d866692042cf510953a"
+
+[[tasks]]
+question = "Q36"
+task_id = "matrix_learner_discounted_regret"
+path = "Q36/evaluation_spec.toml"
+sha256 = "995799772ea7dba2743dd0e247d0a5abf31ab491b85d7a5eac829f44fb359854"
+source_manifest = "Q36/sources.toml"
+source_manifest_sha256 = "3d62002178bd9e5293be95ff8cdb2cce53699053859db9823022081497f98910"
+
+[[tasks]]
+question = "Q37"
+task_id = "time_varying_strongly_convex_node_error"
+path = "Q37/evaluation_spec.toml"
+sha256 = "595f064b3c8dd28c146019c77a2481106f8f9eb8ce5d1a144406b5e419324ab8"
+source_manifest = "Q37/sources.toml"
+source_manifest_sha256 = "f574b3c3bf2440c889bf2ffab64c02ea2c78a20406c8220010d1ab93e1e14fff"
+
+[[tasks]]
+question = "Q38"
+task_id = "time_varying_convex_tracking_guarantees"
+path = "Q38/evaluation_spec.toml"
+sha256 = "96e3542e6efaa0607ced73be8b582b23ed98f36c0c3689e91c22a4518a45f1b5"
+source_manifest = "Q38/sources.toml"
+source_manifest_sha256 = "12db6e52197a86a480eaff2fd942cfe24d5c645dd9114ae404fd7b417ef07c0a"
+
+[[tasks]]
+question = "Q39"
+task_id = "adaptive_multiplier_outer_complexity"
+path = "Q39/evaluation_spec.toml"
+sha256 = "075004eea9008e02c6bf8ccdf3c0792931eb86fe42411fb378aba536327ccfd1"
+source_manifest = "Q39/sources.toml"
+source_manifest_sha256 = "79e0e635697982ca264436bb58a5bcadb7667cf2506d3931f0fb5eef50b66cf7"
+
+[[tasks]]
+question = "Q40"
+task_id = "adaptive_multiplier_total_complexity"
+path = "Q40/evaluation_spec.toml"
+sha256 = "ff7a99a1ce862901a126a0afd66bf64f094b80894702827d585579967cb1519f"
+source_manifest = "Q40/sources.toml"
+source_manifest_sha256 = "cc30f38ecbce78ef260e1910cf51c48fe722bab365855da78516529963c2c5ea"
+
+[[tasks]]
+question = "Q41"
+task_id = "resilient_decentralized_proximal_sketches"
+path = "Q41/evaluation_spec.toml"
+sha256 = "ee2f26208a00fff5c4ff9ceec21bc48fe8e3c8179dfb72c488209a6ece68b658"
+source_manifest = "Q41/sources.toml"
+source_manifest_sha256 = "9b074a6a7890a98c4fb7c1b7e8f11badf36747c7e177b03f64ddb5a241e7b622"
+
+[[tasks]]
+question = "Q42"
+task_id = "deterministic_simplex_oracle_complexity"
+path = "Q42/evaluation_spec.toml"
+sha256 = "0f1920ad864217787af3cf3dc6eac6a7d89d701e26a98f6cda7a6422a8a605c8"
+source_manifest = "Q42/sources.toml"
+source_manifest_sha256 = "d2fa91d6b61231b5dfeba95b6501f8d33be4a3086ab2319310462f218831e1a8"
+
+[[tasks]]
+question = "Q44"
+task_id = "matrix_optimizer_ergodic_stationarity"
+path = "Q44/evaluation_spec.toml"
+sha256 = "3ca57cb15e0fcd67badfe57bc9bd8a0fdac49a709a983f2a70c219669c2ed670"
+source_manifest = "Q44/sources.toml"
+source_manifest_sha256 = "cc54171b8688447ec3650fc888a18a2005ee6f7d2ca59a34873a08c5a9665367"
+
+[[tasks]]
+question = "Q45"
+task_id = "unified_accelerated_gradient_dynamics"
+path = "Q45/evaluation_spec.toml"
+sha256 = "fc7792d5252d5146cb9ff876ea07884096ed263631a9a5d31e637078f4df30dc"
+source_manifest = "Q45/sources.toml"
+source_manifest_sha256 = "b6fb508057dc5f5816afaaed7a63e564a4fe6f145df7d3a00624b36c4743df28"
+
+[[tasks]]
+question = "Q46"
+task_id = "static_network_tracking_node_accuracy"
+path = "Q46/evaluation_spec.toml"
+sha256 = "fe47448b2d99af692d23af685b91861a0792bb71727fa4c72406b18e6c06893d"
+source_manifest = "Q46/sources.toml"
+source_manifest_sha256 = "521dc584fa143677a8cc299d76c81accf6bcd7924703e6b8955fce0bfe4d9a01"
+
+[[tasks]]
+question = "Q47"
+task_id = "stochastic_bilinear_normalized_momentum"
+path = "Q47/evaluation_spec.toml"
+sha256 = "fe2940474af3b33ea89856a097a89aaa4f9ae78eb11f62eb45a3a86a0c83d5ed"
+source_manifest = "Q47/sources.toml"
+source_manifest_sha256 = "3bab8923b52fe13fd49ea0aee573558974ebf093ef694bb1a253998beb695701"
+
+[[tasks]]
+question = "Q48"
+task_id = "deterministic_bilevel_conditioning"
+path = "Q48/evaluation_spec.toml"
+sha256 = "d1c09c8c923f86175b7ea9c87d23d75c1c5537b5b20c00b1c8a31841182f6149"
+source_manifest = "Q48/sources.toml"
+source_manifest_sha256 = "f0ec0540bb8a3c444c034849de4ad4ef8914bf4ee60f5a154fe754a8e7f7289e"
+
+[[tasks]]
+question = "Q49"
+task_id = "stochastic_bilevel_finite_budget"
+path = "Q49/evaluation_spec.toml"
+sha256 = "9fa06517ffc25acae85719ddadda98b9ad917bb508be7f3a5fa421a194983b16"
+source_manifest = "Q49/sources.toml"
+source_manifest_sha256 = "9d237c31159c3c467d739bb524e6740d2cbeeac4e11e1830ce37aa4b0427cf01"
+
+[[tasks]]
+question = "Q50"
+task_id = "deterministic_bilinear_factor_optimization"
+path = "Q50/evaluation_spec.toml"
+sha256 = "762202bf0ddc5d4f2886d2ffae2d26628f24fdec2d703b9f18fc0f6df08ed969"
+source_manifest = "Q50/sources.toml"
+source_manifest_sha256 = "fba43c39a40cb88dffaf8d8d88768ced440e71468062d1da6ba30fd37acf4a91"
+
+[[tasks]]
+question = "Q51"
+task_id = "stochastic_bilinear_recursive_gradients"
+path = "Q51/evaluation_spec.toml"
+sha256 = "bd3c6c84181cf701d32b8571aa30ca1410c98ab4a29d357fbf1efcfba0ac903b"
+source_manifest = "Q51/sources.toml"
+source_manifest_sha256 = "58dfef3f2e5d2ac530f867daeb01a6e11fffd67c76241eee53a239a5e7bffc59"
+
+[[tasks]]
+question = "Q52"
+task_id = "multiobjective_bilevel_stationary_relaxation"
+path = "Q52/evaluation_spec.toml"
+sha256 = "583631f398f7a7e04a274fde738f3392fe5093c35a96d8c4a849ef4297785961"
+source_manifest = "Q52/sources.toml"
+source_manifest_sha256 = "b9eed931d29e192b5c9f69cebf0a11ba24e678067911728a9989246251b6ab91"
+
+[[tasks]]
+question = "Q53"
+task_id = "variable_parameter_gradient_guarantees"
+path = "Q53/evaluation_spec.toml"
+sha256 = "285c008f4e50fecc9fb30b5c630f01aacf634e5ab0b46b5c2f9942913efb2c40"
+source_manifest = "Q53/sources.toml"
+source_manifest_sha256 = "7d82393e733810b378f9fce73b193e3ddcd10f321c03763a7945db8d40487fe2"
+
+[[tasks]]
+question = "Q54"
+task_id = "matrix_polynomial_relaxed_stationarity"
+path = "Q54/evaluation_spec.toml"
+sha256 = "84ce92ce6830ed3cc4e0d12b4b48eba305d0504679572a5194b0225bb78b19e7"
+source_manifest = "Q54/sources.toml"
+source_manifest_sha256 = "601c46a115770dcf00d4a50d7806a7caaac5c1658fead927f3b29a8654e94759"
+
+[[tasks]]
+question = "Q55"
+task_id = "matrix_polynomial_smooth_stationarity"
+path = "Q55/evaluation_spec.toml"
+sha256 = "e39f7d8c79c351fae4b17da5b5d77326b1c127638e6e903e01f2ca6716f2223d"
+source_manifest = "Q55/sources.toml"
+source_manifest_sha256 = "766b0db1d5e7c5ec9eb18f65080607264a4f03303063453e7793a5a5f7126270"

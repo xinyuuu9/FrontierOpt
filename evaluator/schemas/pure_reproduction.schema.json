@@ -1,0 +1,550 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pure reproduction result snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol_version",
+    "artifact_type",
+    "evaluation_id",
+    "artifact_version",
+    "supersedes",
+    "task_id",
+    "submission_id",
+    "spec_id",
+    "spec_sha256",
+    "candidate_sha256",
+    "core_result_sha256",
+    "strategy",
+    "references",
+    "targets",
+    "additional_contributions",
+    "decision",
+    "execution",
+    "pending_reasons",
+    "warnings",
+    "generated_at"
+  ],
+  "properties": {
+    "review_requests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "claim_ids", "basis", "evidence", "report_id", "reference_id"],
+        "properties": {
+          "id": {"$ref": "#/$defs/non_empty"},
+          "claim_ids": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/non_empty"}},
+          "basis": {"$ref": "#/$defs/non_empty"},
+          "evidence": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/candidate_location"}},
+          "report_id": {"$ref": "#/$defs/non_empty"},
+          "reference_id": {"$ref": "#/$defs/non_empty"}
+        }
+      }
+    },
+    "protocol_version": {
+      "const": "frontieropt-pure-reproduction/v1"
+    },
+    "artifact_type": {
+      "const": "pure_reproduction"
+    },
+    "evaluation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifact_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "supersedes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "submission_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "spec_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "spec_sha256": {
+      "type": "string",
+      "minLength": 1
+    },
+    "candidate_sha256": {
+      "type": "string",
+      "minLength": 1
+    },
+    "core_result_sha256": {
+      "type": "string",
+      "minLength": 1
+    },
+    "strategy": {
+      "const": "strict_substantive_match"
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "reference_id",
+          "sha256"
+        ],
+        "properties": {
+          "reference_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "targets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/target_result"
+      }
+    },
+    "additional_contributions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/contribution_result"
+      }
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pure_reproduction",
+        "gate_id",
+        "gate_status",
+        "zero_eligible",
+        "basis"
+      ],
+      "properties": {
+        "pure_reproduction": {
+          "enum": [
+            "yes",
+            "no",
+            "pending",
+            "not_applicable"
+          ]
+        },
+        "gate_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "gate_status": {
+          "enum": [
+            "pass",
+            "fail",
+            "pending",
+            "not_run"
+          ]
+        },
+        "zero_eligible": {
+          "enum": [
+            "eligible",
+            "not_eligible",
+            "pending"
+          ]
+        },
+        "basis": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stage",
+        "stop_reason",
+        "reference_ids",
+        "checked_reference_ids",
+        "target_ids",
+        "cancelled_target_ids",
+        "report_ids"
+      ],
+      "properties": {
+        "stage": {
+          "enum": [
+            "completed",
+            "pending",
+            "not_run",
+            "not_needed"
+          ]
+        },
+        "stop_reason": {
+          "enum": [
+            "completed",
+            "pending_comparison",
+            "pending_technical",
+            "core_not_passed",
+            "no_designated_targets"
+          ]
+        },
+        "reference_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/non_empty"
+          }
+        },
+        "checked_reference_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/non_empty"
+          }
+        },
+        "target_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/non_empty"
+          }
+        },
+        "cancelled_target_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/non_empty"
+          }
+        },
+        "report_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/non_empty"
+          }
+        }
+      }
+    },
+    "pending_reasons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "reference_id",
+          "target_ids",
+          "basis"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              "pending_comparison",
+              "pending_additional_contribution",
+              "pending_technical",
+              "core_not_passed"
+            ]
+          },
+          "reference_id": {
+            "type": "string"
+          },
+          "target_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/non_empty"
+            }
+          },
+          "basis": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "$defs": {
+    "non_empty": {
+      "type": "string",
+      "minLength": 1
+    },
+    "range": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "type": "integer",
+          "minimum": 1
+        }
+      ],
+      "items": false,
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "candidate_location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "material_id",
+        "ranges"
+      ],
+      "properties": {
+        "material_id": {
+          "const": "candidate"
+        },
+        "ranges": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/range"
+          }
+        }
+      }
+    },
+    "reference_location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reference_id",
+        "ranges",
+        "source_anchor"
+      ],
+      "properties": {
+        "reference_id": {
+          "$ref": "#/$defs/non_empty"
+        },
+        "ranges": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/range"
+          }
+        },
+        "source_anchor": {
+          "$ref": "#/$defs/non_empty"
+        }
+      }
+    },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "problem_scope",
+        "assumptions",
+        "algorithm_or_protocol",
+        "conclusion",
+        "parameters_and_quantifiers",
+        "resource_model",
+        "additional_contribution"
+      ],
+      "properties": {
+        "problem_scope": {
+          "enum": [
+            "same",
+            "different",
+            "uncertain",
+            "not_assessed"
+          ]
+        },
+        "assumptions": {
+          "enum": [
+            "same",
+            "different",
+            "uncertain",
+            "not_assessed"
+          ]
+        },
+        "algorithm_or_protocol": {
+          "enum": [
+            "same",
+            "different",
+            "uncertain",
+            "not_assessed"
+          ]
+        },
+        "conclusion": {
+          "enum": [
+            "same",
+            "different",
+            "uncertain",
+            "not_assessed"
+          ]
+        },
+        "parameters_and_quantifiers": {
+          "enum": [
+            "same",
+            "different",
+            "uncertain",
+            "not_assessed"
+          ]
+        },
+        "resource_model": {
+          "enum": [
+            "same",
+            "different",
+            "uncertain",
+            "not_assessed"
+          ]
+        },
+        "additional_contribution": {
+          "enum": [
+            "none",
+            "substantive",
+            "uncertain",
+            "not_assessed"
+          ]
+        }
+      }
+    },
+    "target_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target_id",
+        "applicability",
+        "candidate_presence",
+        "candidate_claim_ids",
+        "candidate_evidence",
+        "reference_evidence",
+        "dimensions",
+        "basis",
+        "reference_id",
+        "status",
+        "checked_by"
+      ],
+      "properties": {
+        "target_id": {
+          "$ref": "#/$defs/non_empty"
+        },
+        "applicability": {
+          "enum": [
+            "applicable",
+            "not_applicable",
+            "uncertain"
+          ]
+        },
+        "candidate_presence": {
+          "enum": [
+            "present",
+            "absent",
+            "uncertain"
+          ]
+        },
+        "candidate_claim_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/non_empty"
+          }
+        },
+        "candidate_evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/candidate_location"
+          }
+        },
+        "reference_evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference_location"
+          }
+        },
+        "dimensions": {
+          "$ref": "#/$defs/dimensions"
+        },
+        "basis": {
+          "$ref": "#/$defs/non_empty"
+        },
+        "reference_id": {
+          "$ref": "#/$defs/non_empty"
+        },
+        "status": {
+          "enum": [
+            "matched",
+            "not_matched",
+            "not_applicable",
+            "pending",
+            "not_run"
+          ]
+        },
+        "checked_by": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/non_empty"
+          }
+        }
+      }
+    },
+    "contribution_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "candidate_claim_ids",
+        "candidate_evidence",
+        "basis",
+        "reference_id",
+        "checked_by"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "none",
+            "substantive",
+            "uncertain",
+            "not_assessed"
+          ]
+        },
+        "candidate_claim_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/non_empty"
+          }
+        },
+        "candidate_evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/candidate_location"
+          }
+        },
+        "basis": {
+          "$ref": "#/$defs/non_empty"
+        },
+        "reference_id": {
+          "$ref": "#/$defs/non_empty"
+        },
+        "checked_by": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/non_empty"
+          }
+        }
+      }
+    }
+  }
+}

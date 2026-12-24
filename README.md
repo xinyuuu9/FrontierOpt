@@ -1,33 +1,51 @@
 # FrontierOpt
 
-A research benchmark for AI in optimization theory with 63 public problems and their scoring criteria.
+FrontierOpt publishes **63 research problems in optimization theory**. Each statement includes public scoring criteria on a 100-point scale. **45 problems** also include judge materials based entirely on public papers. The other 18 publish the statement alone. See [what is available for each problem](benchmark/README.md#problems).
 
-Read the [project overview](https://xinyuuu9.github.io/FrontierOpt/), [browse the problems](https://xinyuuu9.github.io/FrontierOpt/#/problems), or compare eight model configurations on the [full benchmark leaderboard](https://xinyuuu9.github.io/FrontierOpt/#/leaderboard).
+[Problem index](benchmark/README.md) · [Scoring policy](evaluator/docs/Policy.md) · [Evaluator](evaluator/README.md) · [Historical results](results/README.md) · [简体中文](README.zh-CN.md)
 
-[Figure 1](https://xinyuuu9.github.io/FrontierOpt/#/overview?figure=1) follows a decentralized optimization problem from construction to grading. [Figure 2](https://xinyuuu9.github.io/FrontierOpt/#/overview?figure=2) breaks down the 63 problems by primary research area, research task and source. Both figures are available as full-size PDFs from the overview.
+## Which version am I reading?
 
-## Problem IDs
+| Edition | Correctness rule | Results |
+| --- | --- | --- |
+| Current · `whole-submission/v1` | One independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives zero. | [45 published specifications](benchmark/current.toml). No leaderboard has been computed for this edition. |
+| R1 · 9 December 2026 | The historical judge applied the required-conclusion rule. | [504 published scores](results.json) across eight configurations, including three non-submissions. [Version bindings](results/r1-versions.csv) |
 
-The paper, catalog and [scores](results.json) use consecutive IDs from Q01 to Q63. The [ID table](task-ids.csv) matches each previous ID to its current ID and problem title. The problems, scoring criteria and scores are unchanged.
+Both editions use **Q01–Q63** and display scores out of **100**. The [ID map](task-ids.csv) translates previous IDs. For instance, previous Q25 is now Q22. The historical scores are unchanged.
 
-Older links under `#/tasks/` still open the same problems. New links use `#/problems/`. For example, [previous Q49](https://xinyuuu9.github.io/FrontierOpt/#/tasks/Q49) and [current Q42](https://xinyuuu9.github.io/FrontierOpt/#/problems/Q42) both open the entropy geometry problem. When comparing against the [earlier score file](https://github.com/xinyuuu9/FrontierOpt/blob/de9a61807537a3a541651a226d5bf6a4bc216bf5/results.json), use the ID table to match rows.
+## What can earn credit?
 
-## Evaluation results
+A correct upper bound with an omitted optional lower bound can earn credit. A purported proof of that lower bound with a confirmed substantive mathematical error gives **zero for the entire submission**, even if the upper bound stands on its own. A uniquely correctable local typo that leaves the argument intact is harmless. Reviewers may verify calculations. They cannot introduce a new assumption, replace a witness or supply an essential missing argument.
 
-The 9 December 2026 scorecard records all 504 official scores. After review at 20:31 (UTC+8), GPT-6.2-astra and GPT-6.2-sol each scored 95/100 on Q22, and GPT-6.2-astra scored 76⅔/100 on Q60. The judge graded 501 submissions. DeepSeek-V4.1-Flash-1017 received zero for non-submission on Q52, and Intern-S2 received zero for non-submission on Q35 and Q53. Each model’s mean covers all 63 problems.
+Missing mandatory work and pure reproduction of the designated results also give zero. Under `public-designated/v1`, pure reproduction can use only results explicitly listed for this task that were public before this edition was frozen. An empty list skips the check. Strength baselines alone cannot justify a reproduction zero. Later publication of a result does not change an earlier decision. Incomplete verification leaves the decision pending unless a zero condition is already established. Eligible submissions earn 10 base points plus the registered item scores. The sum is capped by the item weights at 100. Add fractional tiers before rounding.
 
-The [public results file](results.json) gives the release cutoff, model settings, and a score out of 100 for each model and problem. A numeric zero counts in the mean. The `non_submissions` list identifies zeros explicitly recorded for missing final answers. Earlier snapshots used `null` for unresolved decisions and excluded those entries from the mean. The [scoring protocol](https://xinyuuu9.github.io/FrontierOpt/#/protocol) explains the proof checks, baseline comparisons, and ranking. Public rubrics and results use the same 100-point scale.
+## Start locally
 
-## Paper and citation
+Use Python 3.11 or later on Linux or macOS. From the repository root, run
 
-The accompanying FrontierOpt paper is not yet publicly available. If you report results on FrontierOpt, please cite this repository and include the commit you evaluated.
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install ./evaluator
+python scripts/verify_release.py
+frontieropt-eval demo --run-dir runs/demo
+frontieropt-eval validate-result runs/demo/evaluation_result.toml
+```
 
-## Reusing problems and scoring criteria
+The verifier checks IDs, source bindings, scoring tiers, aggregation and the historical snapshot. The offline demo uses a separate 3-point synthetic example and makes no model calls. [Run the full evaluator tests](evaluator/README.md) from `evaluator/`.
 
-The original FrontierOpt problem statements and public scoring criteria are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). You may copy, redistribute, translate, and otherwise adapt them for noncommercial purposes. When sharing them, credit The FrontierOpt authors, keep the copyright notice, link to the source and license, and indicate any changes.
+To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` at the repository root and open [the overview](http://127.0.0.1:8000/). The [original site snapshot](http://127.0.0.1:8000/results/2026-12-09/index.html#/protocol) uses its own catalog and protocol. Old `#/tasks/` links retain the previous numbering. New `#/problems/` links use the public IDs.
 
-**Example attribution for a translation**
+## Run a benchmark problem
 
-> Translated into Chinese from [FrontierOpt Q01](https://xinyuuu9.github.io/FrontierOpt/#/problems/Q01), © 2026 The FrontierOpt authors, licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+Give the solver **only** the corresponding `problem.md` in an isolated workspace. Published judge files can reveal baselines and proof details. Keep them out of the solver's context, tools and retrieval index.
 
-See the [full license](LICENSE) for the terms covering these materials. For commercial permissions or permission to reuse the website code, [contact the maintainers](https://github.com/xinyuuu9/FrontierOpt/issues).
+[Prepare a private task pack](benchmark/README.md#prepare-a-private-task-pack) using the [reference downloader](scripts/references/README.md). The 45 specifications contain 73 registrations for 49 distinct texts. The downloader uses versioned TeX when this matches the evaluated text. It checks both the source and final text hashes. No third-party papers are included.
+
+The public downloads reproduced 48 texts covering 44 complete tasks during release testing. Q27 includes public evaluation rules and a link to the paper. Its public reading copy differs from the registered input. Running Q27 requires an authorized matching file. The [live evaluation guide](evaluator/README.md#evaluate-a-submission-with-a-live-judge) explains the data sent to the judge and possible fees.
+
+## Reporting and reuse
+
+Report the repository revision, task ID, specification digest, scoring policy, judge model and effort, search setting and any unresolved cases. Distinguish R1 from the current edition when comparing results. The [archive](results/README.md) describes the three reviewed entries.
+
+Original statements and public scoring criteria use [CC BY-NC 4.0](LICENSE). The evaluator and scripts use a [noncommercial source license draft](evaluator/LICENSE). See [scope and attribution](LICENSING.md).

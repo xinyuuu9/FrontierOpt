@@ -1,0 +1,33 @@
+task_id = "fixed_penalty_deterministic_feasibility"
+spec_id = "Q32-whole-submission-v1-public-designated-v1"
+title = "Feasibility and stationarity for a fixed-penalty iteration"
+question = "Q32"
+rubric_version = "Q32-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "d43684601aefed36e0179cce0f8f2c6fc98bf4582bc93b2b0b7c3b098b0fd384"
+rubric_path = "rubric.md"
+rubric_sha256 = "f130ab99ac34486fb154832ee30848cf7232ad7381f75f551c2a5bd4047e8843"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "2b04b366d273521ce427da4853a5b26b30588b0d10246fb23a2415d7407356fb"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "555f7899b24feac9b7a98ace10b7a0c6597cdd69c60a09d13c21e9f2b46fbe33"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "LFW"
+title = "Benqi Liu, Kangkang Deng, Zichen Wang and Zaiwen Wen, A Fixed-Penalty Linearized Augmented Lagrangian Method with Classical Multiplier Updates, arXiv:2608.19847v1"
+roles = ["reproduction", "strength"]
+source_anchor = "The designated set is the v1 paper. The deterministic fixed-iteration comparison uses Algorithm 2.1, Theorem 2.12 and its supporting Assumptions 2.1, 2.3, 2.5, Proposition 2.4, Theorem 2.10 and Lemma 2.11. Later or stochastic convergence is outside the compared guarantee."
+source_section = "Rubric lines 5, 14."
+url = "https://arxiv.org/abs/2608.19847v1"
+comparison_scope = "Deterministic Algorithm 2.1, Theorem 2.12, Assumptions 2.1, 2.3, 2.5, Proposition 2.4, Theorem 2.10 and Lemma 2.11. Stochastic results and full-sequence convergence under extra assumptions are outside the strength comparison."
+path = "../references/de8e3c7e743f5bbf26a73da1f345e25968b310b78030fff2235f225c3a6dfae4.txt"
+sha256 = "de8e3c7e743f5bbf26a73da1f345e25968b310b78030fff2235f225c3a6dfae4"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2608.19847v1; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2608.19847v1"
+reproduction_scope = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2608.19847v1"]

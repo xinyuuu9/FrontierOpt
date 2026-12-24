@@ -1,0 +1,33 @@
+task_id = "coordinate_gradient_clipping_strongly_convex"
+spec_id = "Q22-whole-submission-v1-public-designated-v1"
+title = "Coordinate Gradient Clipping for Strongly Convex Optimization"
+question = "Q22"
+rubric_version = "Q22-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "ab2d7e8b3cc71046c822f2d6c2a15a84e134dfdd6e6bcda98b76b51be4a82414"
+rubric_path = "rubric.md"
+rubric_sha256 = "d5bd2e0f34ace285e73df6e81aa5ae7fa7c59a823ffc8ccd0e33ca6ff937515d"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "0d34a9c0cbbec4736178d961ff4dbeb55bb01d32e52940f20221205402809b80"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "da24d46787e6a985d8a6b0facf6bd913bb910fa1f14b4bc631dd224f9e5b3523"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "ZHANG_ADAM_V1"
+title = "Zhang et al., Why Adam Beats SGD for Attention Models, arXiv:1912.03194v1"
+roles = ["reproduction", "strength"]
+source_anchor = "Reproduction covers only applicable results of v1 and routine consequences. Theorem 3 and its proof (Appendix F) anchor upper comparisons with the rubric's corrected tuning and compact box; Theorem 4 and Appendix G anchor lower comparisons on the compatible class. Theorem 5 is supplemental."
+source_section = "Rubric lines 9, 11, 13–17, 19–20, 105, 107, 109, 111, 115–120, 122, 124, 126, 128, 130, 132."
+url = "https://arxiv.org/abs/1912.03194v1"
+comparison_scope = "Theorem 3, Algorithm 1, Appendix C and the Appendix F.2 proof with the rubric's projection and tuning normalization; Theorem 4 / Appendix G for lower bounds. Theorem 5 is supplemental."
+path = "../references/a666054059682e5fa4f021e84e26608a11b2661454de4585f49b15af2836e436.txt"
+sha256 = "a666054059682e5fa4f021e84e26608a11b2661454de4585f49b15af2836e436"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:1912.03194v1; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/1912.03194v1"
+reproduction_scope = "Only the applicable results of arXiv:1912.03194v1 and their routine consequences."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/1912.03194v1"]

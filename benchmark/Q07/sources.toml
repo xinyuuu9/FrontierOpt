@@ -1,0 +1,29 @@
+task_id = "time_varying_strongly_convex"
+spec_id = "Q07-whole-submission-v1-public-designated-v1"
+title = "Optimal First-Order Decentralized Strongly Convex Optimization over Time-Varying Networks"
+question = "Q07"
+rubric_version = "Q07-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "941bafd780020ebc121582d0b14fa48860a34783aac49924da94a0b4e99cad97"
+rubric_path = "rubric.md"
+rubric_sha256 = "9a0cff14777e6ef9b7e3f1555c234df4cd3899f6aa42e36f0ea34ef2086d9540"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "eb6fa7cfc7c90b7767f3e6105223dc9d17c0a97e351f1965e586635b638107b8"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "9a11830b929f7afc52f6604d1c1f379ded8b32ea2857a3832f545b3f5cfa214b"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "REF_TIME_VARYING_STRONGLY_CONVEX_1"
+role = "reproduction_and_strength"
+title = "Lower Bounds and Optimal Algorithms for Smooth and Strongly Convex Decentralized Optimization Over Time-Varying Networks"
+version = "arXiv:2106.04469v1"
+locations = ["Section 2.4", "Section 3.1", "Theorems 2 and 3", "Theorem 6", "Theorem 4 and its proof"]
+path = "../references/935880ea66cfda0b65fbbe974a3f851ac184dc79235d0e8be0012757592cccdb.txt"
+sha256 = "935880ea66cfda0b65fbbe974a3f851ac184dc79235d0e8be0012757592cccdb"
+roles = ["reproduction", "strength"]
+url = "https://arxiv.org/abs/2106.04469v1"
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2106.04469v1"]

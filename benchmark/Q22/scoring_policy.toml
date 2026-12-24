@@ -1,0 +1,20 @@
+schema_version = "frontieropt-scoring-policy/v1"
+task_id = "coordinate_gradient_clipping_strongly_convex"
+rubric_sha256 = "d5bd2e0f34ace285e73df6e81aa5ae7fa7c59a823ffc8ccd0e33ca6ff937515d"
+base_points = 10
+max_points = 100
+item_ids = ["A_S", "B_S", "C_S", "D_S"]
+reproduction_gate_id = "G3"
+comparison_item_ids = ["A_S", "B_S", "D_S"]
+independent_award_ids = ["C_S"]
+source = "rubric.md"
+source_anchor = "Score table and task-specific eligibility rules in rubric.md"
+comparison_policy = "comparison-optimality-midpoint/v1"
+math_policy = "whole-submission/v1"
+question = "Q22"
+reproduction_policy = "public-designated/v1"
+
+[neutral_points]
+A_S = 10
+B_S = 10
+D_S = 10

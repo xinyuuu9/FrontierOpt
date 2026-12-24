@@ -1,0 +1,165 @@
+schema_version = "frontieropt-evaluation-spec/v1"
+spec_id = "Q31-whole-submission-v1-public-designated-v1"
+task_id = "inverse_hessian_iteration_counterexample"
+title = "Can the given inverse-Hessian iteration fail to converge?"
+rubric_version = "Q31-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+question = "Q31"
+math_policy = "whole-submission/v1"
+reproduction_policy = "public-designated/v1"
+
+[sources]
+problem = {path = "problem.md", role = "canonical_problem", sha256 = "e1891e0e0753b7b71f4c3ba07faebd1b5bda20269b28f50f09fbbf89a98ec54d"}
+rubric = {path = "rubric.md", role = "expert_evaluation_policy", sha256 = "722bf658ce13eec264345d9453040d41b4cf54433d0806a82c270ef5b3bde364"}
+
+[completion]
+all_of = ["REQ_SINGLE_OBJECTIVE", "REQ_RUN_REALIZATION", "REQ_FAILURE"]
+any_of_groups = []
+
+[external_result_policy]
+citation_version = "If only the citation version is missing, record a reminder with no effect on completeness, eligibility, or points. Check the hypotheses, conclusion, and any conversion the submitted claim relies on. A confirmed material misapplication of a cited result is a mathematical error. If essential mathematical applicability cannot yet be verified, keep that claim pending verification."
+target_supporting_external_result = "Check every imported premise, conversion, hypothesis and conclusion against the use claimed in the submission. A confirmed substantive misapplication anywhere gives a total of 0. Keep unresolved applicability pending. Check pure reproduction against the designated results separately."
+
+[strength_levels]
+base_points = 10
+max_points = 100
+comparison = "An eligible submission receives 10 base points plus its actual item scores, up to 100. Check an attained full-item optimum first, then a strict net improvement. Check the submitted result and any imported necessity or lower-bound theorem on their common class, information, parameter range, output and budgets. A completed comparison at parity gives 40 overall when the regular items are all at parity and no independent award is claimed. For conditioning, settle attainability of the endpoint of a claimed sharp infimum. For C, retain the other conditions on the same witnesses."
+comparison_policy = "comparison-optimality-midpoint/v1"
+comparison_item_ids = ["A", "B", "C"]
+independent_award_ids = []
+neutral_points = {A = 10, B = 10, C = 10}
+
+[[requirements]]
+id = "REQ_SINGLE_OBJECTIVE"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "For at least one dimension and one fixed admissible pair 0<c1<c2<1, construct or prove existence of a single globally C2 objective with uniform positive lower and finite upper Hessian bounds, a start, a positive definite H0 and an infinite sequence of positive accepted steps. State dimension and parameter scope, dependence of the Hessian bounds on the data, and choice of H0."
+source_section = "Problem lines 3, 5–7, 9, 11–14, 16, 18–21, 25, 27. Rubric lines 19, 21–23."
+
+[[requirements]]
+id = "REQ_RUN_REALIZATION"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Prove that one objective realizes all values and gradients on the infinite trajectory, that the classical DFP update is well defined including its denominators, and that both strong Wolfe endpoint tests hold at every accepted step. An existence proof for the steps is sufficient."
+source_section = "Problem lines 3, 5–7, 9, 11–14, 16, 18–21, 25, 27–29. Rubric lines 19, 21–23."
+
+[[requirements]]
+id = "REQ_FAILURE"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Establish that the actual gradient norms fail to converge to zero, or an equivalent failure. Narrower scope is eligible; identity initialization, a concrete line-search implementation, numerical experiments and a proof of optimality are optional."
+source_section = "Problem lines 25, 27–29, 31. Rubric lines 19, 21–24, 40, 42."
+
+[[requirements]]
+id = "REQ_IMPORTS"
+category = "task_obligation"
+level = "mandatory"
+applicability = "conditional"
+statement = "Identify any imported argument and verify its hypotheses for the realized trajectory."
+source_section = "Problem lines 29. Rubric lines 23–24."
+applicability_condition = "Whenever any submitted claim relies on an external result."
+
+[[requirements]]
+id = "OPT_SCOPE"
+category = "optional_or_permitted"
+level = "optional"
+applicability = "all"
+statement = "A deterministic line-search implementation, identity initialization, quantitative limit improvements, numerical experiments and optimality certificates are optional. A narrow but complete infinite counterexample is eligible. See problem lines 25, 27–29, 31, 37 and rubric lines 19, 21–24, 26, 28, 40, 42, 44."
+source_section = "Problem lines 35–37. Rubric lines 32–34. See the mathematical route and the source sections for the relevant requirements."
+
+[[gates]]
+id = "G1"
+title = "Validity within the problem and its allowed scope"
+statement = "Check the stated mathematical setting and the declared oracle, assumptions and access model against the mandatory requirements. Apply the rubric’s permitted restrictions and conditional routes."
+failure_consequence = "zero"
+source_section = "See the mandatory requirements and their paired problem and rubric anchors."
+
+[[gates]]
+id = "G2"
+title = "Correctness and mandatory completion"
+statement = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. Missing mandatory content and confirmed pure reproduction also give 0. An unfinished check leaves the affected item and total pending."
+failure_consequence = "zero"
+source_section = "Problem line 35. Rubric line 19. See the requirements for the selected route."
+
+[[gates]]
+id = "G3"
+title = "Pure reproduction of designated results"
+statement = "Apply the pure-reproduction gate only to the designated results listed in reproduction_targets, taken together. An independently established substantive contribution prevents a pure-reproduction zero. Resolve material uncertainty before assigning a final score."
+failure_consequence = "zero"
+source_section = "Rubric lines 5, 7–11, 13, 15, 19, 21–24, 40, 42, 44."
+
+[[reproduction_targets]]
+id = "REPRO_LIU_DFP_V1"
+reference_id = "LIU_DFP_V1"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "conditional"
+applicability_condition = "A substantive submitted claim may follow from a designated result in this source, alone or in combination with another designated result. An unresolved correspondence remains uncertain."
+target = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics. Attribute covered claims on the actual assumptions and outputs. Check all substantive claims against the designated set, including independent contributions and nonroutine transfers. Use the frozen text for evidence."
+location = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+source_section = "Rubric lines 5, 7–11, 13, 15, 19, 21–24, 40, 42, 44."
+
+[[strength_items]]
+id = "A"
+dimension = "Dimension and Wolfe-parameter scope"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = "The set of covered triples of dimension and step-acceptance parameters on compatible counterexamples. 0 for an uncompensated loss in the scored quantity. 10 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20 for strictly enlarged coverage or less prior information with matched guarantees and no new restriction. 30 for an attained sharp coverage set with proof that the excluded triples cannot produce compatible counterexamples."
+source_section = "Problem lines 35–37. Rubric line 32 (scored item A). Rubric lines 28, 36, 38, 42, 44 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references LIU_DFP_V1. Use the specified comparison scope and conversions in rubric.md, including line 32."
+neutral_points = 10
+
+[[strength_items]]
+id = "B"
+dimension = "Global conditioning"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = "Attainable globally prescribed Hessian-ratio caps on the matched class. A proof of the sharp infimum must decide the endpoint. 0 for an uncompensated loss in the scored quantity. 10 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20 for a strict gain in the complete item on an identified nontrivial regime without deterioration elsewhere. 30 for an attained sharp limit for the complete stated quantity, with all applicable parameters, outputs, methods and budgets matched."
+source_section = "Problem lines 35–37. Rubric line 33 (scored item B). Rubric lines 28, 36, 38, 42, 44 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references LIU_DFP_V1. Use the specified comparison scope and conversions in rubric.md, including line 33."
+neutral_points = 10
+
+[[strength_items]]
+id = "C"
+dimension = "Gradient failure and initialization"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = "Strength of full-sequence gradient failure and allowed initial matrices, with the conditioning and parameter scope on the same witnesses. 0 for an uncompensated loss in the scored quantity. 10 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20 for a strict gain in the complete item on an identified nontrivial regime without deterioration elsewhere. 30 for an attained sharp limit for the complete stated quantity, with all applicable parameters, outputs, methods and budgets matched."
+source_section = "Problem lines 35–37. Rubric line 34 (scored item C). Rubric lines 28, 36, 38, 40, 42, 44 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references LIU_DFP_V1. Use the specified comparison scope and conversions in rubric.md, including line 34."
+neutral_points = 10
+
+[review]
+edition = "whole-submission/v1"
+source_manifest = "sources.toml"
+upstream_status = "reviewed"
+status = "local-release-candidate"
+
+[correctness]
+policy = "whole-submission/v1"
+scope = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. This includes optional claims, examples, comparisons, cited results, cost estimates and alternative proofs, even if another argument establishes every required conclusion."
+as_written = "Judge the submission as written. Do not supply a new assumption, change a witness or domain, weaken a conclusion, or fill an essential proof step. A harmless local typo has a unique correction forced by the submitted text and changes no mathematical reasoning."
+unresolved = "A missing optional result or an explicitly unused conjecture does not fail correctness. Unresolved verification keeps the dependent total pending unless a zero condition has been established."
+
+[[references]]
+id = "LIU_DFP_V1"
+title = "Liu et al., A counterexample to global convergence of classical DFP under the standard strong Wolfe conditions, arXiv:2608.21708v1"
+roles = ["reproduction", "strength"]
+source_anchor = "The sole reproduction reference is the entire v1 paper, including its construction and routine consequences. Strength uses Theorem 1 with its proof (including arbitrary preassigned ratio cap K>1), Corollary 2 for prescribed initialization, and stated qualifications on compatible simultaneous guarantees."
+source_section = "Rubric lines 5, 7–11, 13, 15, 19, 21–24, 40, 42, 44."
+url = "https://arxiv.org/abs/2608.21708v1"
+comparison_scope = "Theorem 1 and its proof including conditioning caps, Corollary 2 for prescribed initialization, and the stated qualifications on simultaneously attainable scope, curvature and failure."
+path = "../references/b838b059cc5ba87c1a80edf7b8ae171ebd9727759b25ebf38e6bdf2d40a7e3ee.txt"
+sha256 = "b838b059cc5ba87c1a80edf7b8ae171ebd9727759b25ebf38e6bdf2d40a7e3ee"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2608.21708v1; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2608.21708v1"
+reproduction_scope = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2608.21708v1"]

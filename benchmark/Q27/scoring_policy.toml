@@ -1,0 +1,23 @@
+schema_version = "frontieropt-scoring-policy/v1"
+task_id = "accelerated_proximal_iterations"
+rubric_sha256 = "6014662cf1d18c68780ebe61cd8bd11422d7d6759e618cd94bb7efbb96cb6847"
+base_points = 10
+max_points = 100
+item_ids = ["A_FIXED", "B_FIXED", "C_FIXED", "A_ADAPTIVE", "B_ADAPTIVE", "C_ADAPTIVE"]
+reproduction_gate_id = "G3"
+comparison_item_ids = ["A_FIXED", "B_FIXED", "C_FIXED", "A_ADAPTIVE", "B_ADAPTIVE", "C_ADAPTIVE"]
+independent_award_ids = []
+source = "rubric.md"
+source_anchor = "Score table and task-specific eligibility rules in rubric.md"
+comparison_policy = "comparison-optimality-midpoint/v1"
+math_policy = "whole-submission/v1"
+question = "Q27"
+reproduction_policy = "public-designated/v1"
+
+[neutral_points]
+A_FIXED = 5
+B_FIXED = 5
+C_FIXED = 5
+A_ADAPTIVE = 5
+B_ADAPTIVE = 5
+C_ADAPTIVE = 5

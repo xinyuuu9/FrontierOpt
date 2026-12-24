@@ -1,0 +1,20 @@
+schema_version = "frontieropt-scoring-policy/v1"
+task_id = "randomized_low_rank_subspace_optimization"
+rubric_sha256 = "d8d9a19ca524a48dde85b39affbf8dd24de01b37ac065f7cd526c265d07b0ff4"
+base_points = 10
+max_points = 100
+item_ids = ["A", "U", "L_MATCH", "C"]
+reproduction_gate_id = "G3"
+comparison_policy = "comparison-optimality-midpoint/v1"
+comparison_item_ids = ["A", "U", "C"]
+independent_award_ids = ["L_MATCH"]
+source = "rubric.md"
+source_anchor = "Score table and task-specific eligibility rules in rubric.md"
+math_policy = "whole-submission/v1"
+question = "Q19"
+reproduction_policy = "public-designated/v1"
+
+[neutral_points]
+A = 10
+U = 10
+C = 10

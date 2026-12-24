@@ -1,0 +1,45 @@
+FrontierOpt Evaluator Noncommercial License
+Draft 0.1
+
+Copyright (c) 2026 The FrontierOpt authors
+
+1. Scope
+
+This draft covers the original evaluator software, role prompts, skills,
+schemas, documentation, tests and synthetic examples in evaluator/,
+and the original preparation and verification software in scripts/
+(the "Materials"). It does not grant rights in the FrontierOpt benchmark
+collection, third-party works, separately supplied submissions, external
+services or models. Those materials and services have their own terms.
+
+2. Permission
+
+The authors grant you a worldwide, royalty-free, non-exclusive permission
+to run, copy, study, modify and redistribute the Materials, including
+modified versions, for noncommercial purposes, subject to section 3.
+Noncommercial means the use is not primarily intended for or directed
+toward commercial advantage or monetary compensation. Noncommercial
+research, teaching and independent reproduction of experiments are examples.
+
+3. Conditions
+
+When sharing the Materials or a modified version, include this license
+and the copyright notice, identify your changes, and keep these terms
+with the portions covered by this license. You may not grant commercial
+rights to the covered Materials under this license.
+
+4. Commercial use
+
+Commercial use, including use of the Materials to provide a paid evaluation
+service, requires separate permission from the rights holders. Contact the
+FrontierOpt maintainers through https://github.com/xinyuuu9/FrontierOpt/issues
+to request permission. Do not post private inputs or credentials.
+
+5. Disclaimer
+
+The Materials are provided as is, without any warranty, including warranties
+of accuracy, merchantability, fitness for a particular purpose and
+noninfringement. To the extent permitted by law, the authors and contributors
+are not liable for claims or damages arising from use of the Materials.
+Nothing in this license limits rights you have independently under applicable
+law. No rights to use the authors' names to imply endorsement are granted.

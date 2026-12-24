@@ -1,0 +1,41 @@
+task_id = "randomized_low_rank_subspace_optimization"
+spec_id = "Q19-whole-submission-v1-public-designated-v1"
+title = "Randomized Low-Rank Subspace Optimization"
+question = "Q19"
+rubric_version = "Q19-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "a0737074ffcb89508e9b6950895cc1d43e8c8a4da17d7701980e097db86e47c3"
+rubric_path = "rubric.md"
+rubric_sha256 = "d8d9a19ca524a48dde85b39affbf8dd24de01b37ac065f7cd526c265d07b0ff4"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "09842237ae37d6755d82552e75b480e6ac522ce26ea5bef9986f7004db7259d4"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "001b999604350c9dc091a5be897d660bc119cd94cea0f45705af8a977f05e8ed"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "GOLORE_ALG5_V2"
+title = "He et al. GoLore Algorithm 5, Theorems 8 and 14 and Corollary 15."
+path = "../references/701a424b4669fe0430f6a9cd48d43e861e25d63a1e331028023ad11d3c7bab7c.txt"
+sha256 = "701a424b4669fe0430f6a9cd48d43e861e25d63a1e331028023ad11d3c7bab7c"
+roles = ["strength"]
+source_kind = "original_paper_excerpt"
+source_paper_id = "HE_ET_AL_2410_11289_V2"
+source_anchor = "He et al., arXiv:2410.11289v2, Assumptions 1–3, Algorithm 5 and Appendix B.5. Rubric lines 9–25 apply the same tuning to the upper bound and its costs. Use for A, U and C."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2410.11289v2"]
+
+[[references]]
+id = "HE_ET_AL_2410_11289_V2"
+title = "Yutong He, Pengrui Li, Yipeng Hu, Chuyan Chen and Kun Yuan. Subspace Optimization for Large Language Models with Convergence Guarantees. arXiv:2410.11289v2."
+path = "../references/a4c3407ff4e537a21be90499ccce3c86640c0eb2ec7b2081933117560e547558.txt"
+sha256 = "a4c3407ff4e537a21be90499ccce3c86640c0eb2ec7b2081933117560e547558"
+roles = ["reproduction"]
+source_kind = "original_paper"
+url = "https://arxiv.org/abs/2410.11289v2"
+tex_url = "https://arxiv.org/src/2410.11289v2"
+source_anchor = "Complete published v2 manuscript including appendices and bibliography. Apply only results whose assumptions hold for the submitted claims."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2410.11289v2"]

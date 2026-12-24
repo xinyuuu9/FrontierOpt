@@ -1,0 +1,231 @@
+{
+  "base_observation": {
+    "target_id": "REPRO_1",
+    "applicability": "applicable",
+    "candidate_presence": "present",
+    "candidate_claim_ids": [
+      "C1"
+    ],
+    "candidate_evidence": [
+      {
+        "material_id": "candidate",
+        "ranges": [
+          [
+            2,
+            2
+          ]
+        ]
+      }
+    ],
+    "reference_evidence": [
+      {
+        "reference_id": "REF_1",
+        "ranges": [
+          [
+            2,
+            2
+          ]
+        ],
+        "source_anchor": "Theorem P"
+      }
+    ],
+    "dimensions": {
+      "problem_scope": "same",
+      "assumptions": "same",
+      "algorithm_or_protocol": "same",
+      "conclusion": "same",
+      "parameters_and_quantifiers": "same",
+      "resource_model": "same",
+      "additional_contribution": "none"
+    },
+    "basis": "The candidate proves the same mathematical statement under the same model."
+  },
+  "cases": [
+    {
+      "id": "complete_reproduction",
+      "description": "All required mathematical content is reproduced.",
+      "patch": {},
+      "expected": [
+        "matched",
+        "yes",
+        "fail",
+        "eligible"
+      ]
+    },
+    {
+      "id": "renamed_variables",
+      "description": "Only notation changes; the mathematical content is equivalent.",
+      "patch": {
+        "basis": "Variables are renamed, with an explicit bijective correspondence."
+      },
+      "expected": [
+        "matched",
+        "yes",
+        "fail",
+        "eligible"
+      ]
+    },
+    {
+      "id": "missing_target",
+      "description": "The designated target is absent, not inapplicable.",
+      "patch": {
+        "candidate_presence": "absent",
+        "candidate_claim_ids": [],
+        "candidate_evidence": [],
+        "basis": "A full candidate scan found no statement of the designated theorem."
+      },
+      "expected": [
+        "not_matched",
+        "no",
+        "pass",
+        "not_eligible"
+      ]
+    },
+    {
+      "id": "changed_assumptions",
+      "description": "A substantive assumption differs.",
+      "patch": {
+        "dimensions": {
+          "assumptions": "different"
+        }
+      },
+      "expected": [
+        "not_matched",
+        "no",
+        "pass",
+        "not_eligible"
+      ]
+    },
+    {
+      "id": "same_order_different_guarantee",
+      "description": "Matching asymptotic order does not establish identical guarantees.",
+      "patch": {
+        "dimensions": {
+          "conclusion": "different"
+        }
+      },
+      "expected": [
+        "not_matched",
+        "no",
+        "pass",
+        "not_eligible"
+      ]
+    },
+    {
+      "id": "changed_resources",
+      "description": "Actual resource models differ.",
+      "patch": {
+        "dimensions": {
+          "resource_model": "different"
+        }
+      },
+      "expected": [
+        "not_matched",
+        "no",
+        "pass",
+        "not_eligible"
+      ]
+    },
+    {
+      "id": "new_theorem_within_target",
+      "description": "The target contains a substantive extension.",
+      "patch": {
+        "dimensions": {
+          "additional_contribution": "substantive"
+        }
+      },
+      "expected": [
+        "not_matched",
+        "no",
+        "pass",
+        "not_eligible"
+      ]
+    },
+    {
+      "id": "new_theorem_outside_targets",
+      "description": "All targets match but a separate substantive result exists.",
+      "patch": {},
+      "extra_status": "substantive",
+      "expected": [
+        "matched",
+        "no",
+        "pass",
+        "not_eligible"
+      ]
+    },
+    {
+      "id": "insufficient_evidence",
+      "description": "The conclusion equivalence cannot be established.",
+      "patch": {
+        "dimensions": {
+          "conclusion": "uncertain"
+        }
+      },
+      "expected": [
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ]
+    },
+    {
+      "id": "unassessed_dimension",
+      "description": "An unassessed dimension cannot support a zero decision.",
+      "patch": {
+        "dimensions": {
+          "resource_model": "not_assessed"
+        }
+      },
+      "expected": [
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ]
+    },
+    {
+      "id": "unresolved_extra_scan",
+      "description": "All targets match but the candidate-wide scan is incomplete.",
+      "patch": {},
+      "extra_status": "uncertain",
+      "expected": [
+        "matched",
+        "pending",
+        "pending",
+        "pending"
+      ]
+    },
+    {
+      "id": "conditional_target_not_applicable",
+      "description": "An explicit task condition is false.",
+      "patch": {
+        "applicability": "not_applicable",
+        "candidate_presence": "absent",
+        "candidate_claim_ids": [],
+        "candidate_evidence": [],
+        "basis": "The explicit optional branch is not used by this candidate."
+      },
+      "conditional": true,
+      "expected": [
+        "not_applicable",
+        "not_applicable",
+        "pass",
+        "not_eligible"
+      ]
+    },
+    {
+      "id": "conditional_applicability_uncertain",
+      "description": "Applicability cannot be resolved.",
+      "patch": {
+        "applicability": "uncertain"
+      },
+      "conditional": true,
+      "expected": [
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ]
+    }
+  ]
+}

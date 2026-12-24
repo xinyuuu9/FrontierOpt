@@ -1,0 +1,33 @@
+task_id = "multiobjective_bilevel_stationary_relaxation"
+spec_id = "Q52-whole-submission-v1-public-designated-v1"
+title = "First-Order Methods for Multi-Objective Bilevel Stationary Relaxation"
+question = "Q52"
+rubric_version = "Q52-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "1c3395ee097af77049450e0ff05a55402236f29edf849f55dd9b959ac49cc88a"
+rubric_path = "rubric.md"
+rubric_sha256 = "5c2a60e332f8405129b8dc6282c429694cac066dc19e5133b74018ca2367cf66"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "583631f398f7a7e04a274fde738f3392fe5093c35a96d8c4a849ef4297785961"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "e5cc3cbb5704f3dffff6f55f34ee14467362dc3cf279c2989608b8409cc42981"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "ARXIV_2608_12704V4"
+title = "Jiang and Huang, Efficient Hessian-Free Methods for Multi-Objective Bilevel Optimization with a Nonconvex Lower-Level Objective (arXiv:2608.12704v4)"
+roles = ["reproduction", "strength"]
+source_anchor = "Only deterministic Algorithm 1, Assumptions 1–2, Definition 6, Theorem 7, Proposition 13 and deterministic Appendices B–C. Preserve the common output, relaxation level and growing-penalty trajectory condition. The v1 Theorem 1 is excluded."
+source_section = "Rubric lines 5, 7, 9, 11, 13, 25."
+url = "https://arxiv.org/abs/2608.12704v4"
+comparison_scope = "The same v4 deterministic Theorem 7 package with its one common output, prescribed or dynamic relaxation, and growing-penalty trajectory condition."
+path = "../references/f9131309158dd63a8b6179340f994212647bc134a7234742cbef2b6c098addf3.txt"
+sha256 = "f9131309158dd63a8b6179340f994212647bc134a7234742cbef2b6c098addf3"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2608.12704v4; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2608.12704v4"
+reproduction_scope = "Only v4's deterministic Algorithm 1, Assumptions 1–2, Definition 6, Theorem 7, Proposition 13 and deterministic analysis in Appendices B–C. V1 Theorem 1 is excluded."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2608.12704v4"]

@@ -1,0 +1,8 @@
+schema_version = "frontieropt-scoring-policy/v1"
+task_id = "quadratic"
+rubric_sha256 = "a8220acd29810335693d441605ed4199329441a38e2ea1d8d28142633f16d300"
+base_points = 1
+max_points = 3
+item_ids = ["positive", "sharp"]
+reproduction_gate_id = "G3"
+source_anchor = "rubric.md, lines 4–6"

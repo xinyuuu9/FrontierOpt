@@ -1,0 +1,189 @@
+schema_version = "frontieropt-evaluation-spec/v1"
+spec_id = "Q14-whole-submission-v1-public-designated-v1"
+task_id = "decentralized_stochastic_nonconvex_learning"
+title = "Joint Gradient Accuracy in Decentralized Stochastic Optimization"
+rubric_version = "Q14-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+question = "Q14"
+math_policy = "whole-submission/v1"
+reproduction_policy = "public-designated/v1"
+
+[sources]
+problem = {path = "problem.md", role = "canonical_problem", sha256 = "464af56d7869856ecbb360425b8c8556da2b39bde9b707b3ad5d19fbbbfcb643"}
+rubric = {path = "rubric.md", role = "expert_evaluation_policy", sha256 = "6b9bb65f68a80d1f5191d8d6b32b7b8c7708bfefbef45893bb0b9d73da5e70e5"}
+
+[completion]
+all_of = ["REQ_METHOD", "REQ_BOUND", "REQ_RESOURCES"]
+any_of_groups = []
+
+[external_result_policy]
+citation_version = "A missing version alone is a reminder with no loss of points when the result and its applicability can be verified. Check each imported premise and conversion. Check every imported premise, conversion, hypothesis and conclusion against the use claimed in the submission. A confirmed substantive misapplication anywhere gives a total of 0. Keep unresolved applicability pending. Keep unresolved verification pending."
+target_supporting_external_result = "Check every imported premise, conversion, hypothesis and conclusion against the use claimed in the submission. A confirmed substantive misapplication anywhere gives a total of 0. Keep unresolved applicability pending. Check pure reproduction against the designated results separately."
+missing_source_metadata = "A bibliographic detail alone does not establish a substantive mathematical failure."
+source_section = "Problem §3. Rubric §§1.1, 1.4."
+
+[strength_levels]
+scores = [0, 10, 20, 30]
+comparison_policy = "comparison-optimality-midpoint/v1"
+base_points = 10
+max_points = 100
+comparison = "Score A, B and C separately against the fixed SUDA Theorem 1 (35) guarantee. Compare at the same joint accuracy, use compatible algorithm, parameter and implementation choices, and retain complete dependence including logarithms and actual work. 10 base points are awarded after all eligibility checks pass."
+optimality = "First test the attained optimum for each comparison item, then a strict net gain, then parity or 0 for an uncompensated loss. A strict gain must improve a nondegenerate range and leave the full evaluated comparison no worse. At the same guarantee and other budgets, an implementation that attains the proved minimum cost earns full credit for that item. For a joint cost vector, attaining all applicable resource lower bounds in the same run suffices. An attained tradeoff also earns full credit if every admissible alternative that reduces one scored cost must increase another. A cited limit is admissible when its hypotheses, quantifiers and transfer are proved."
+incomplete = "Only a completed comparison receives a numerical tier. Retain verified items while an incomplete item and its dependent total remain pending."
+source_section = "Problem lines 123–127. Rubric lines 17–49."
+comparison_item_ids = ["A", "B", "C"]
+independent_award_ids = []
+aggregation_rule = "Award 10 base points after eligibility. Sum all ordinary comparisons at their proved tiers and add any registered independent award once. All ordinary comparisons at parity give 40 including the base. The maximum is 100."
+rules = {parity = "Award parity for proved equivalence, a verified tradeoff without dominance, or a comparison that is complete but yields no ordering. Record which applies. Keep the affected item and total pending while verification is incomplete.", higher_tiers = "First test the attained optimum for each comparison item, then a strict net gain, then parity or 0 for an uncompensated loss. A strict gain must improve a nondegenerate range and leave the full evaluated comparison no worse. At the same guarantee and other budgets, an implementation that attains the proved minimum cost earns full credit for that item. For a joint cost vector, attaining all applicable resource lower bounds in the same run suffices. An attained tradeoff also earns full credit if every admissible alternative that reduces one scored cost must increase another. A cited limit is admissible when its hypotheses, quantifiers and transfer are proved."}
+neutral_points = {A = 10, B = 10, C = 10}
+
+[[requirements]]
+id = "REQ_METHOD"
+category = "algorithm_and_scope"
+level = "mandatory"
+applicability = "all"
+statement = "Specify a new or existing decentralized stochastic first-order method with its local updates, initial states, outputs, parameter choices, required prior information and any extra assumptions. Identify the objective, local oracle and fixed network used by the proof. The default is a common initial point. State the coverage and setup for another initialization. Stronger explicit restrictions remain eligible within the declared task scope."
+source_section = "Problem §§2.1–2.2, 3 item 1 (lines 13–66, 117). Rubric §§1.1–1.2."
+
+[[requirements]]
+id = "REQ_BOUND"
+category = "theorem_and_proof"
+level = "mandatory"
+applicability = "all"
+statement = "Prove a uniform theorem for the declared objective, oracle and network class that implies both gradient terms in the same run: \\(\\mathcal G_K=K^{-1}\\sum_{k=0}^{K-1}(\\mathbb E\\|\\nabla f(\\bar x^k)\\|^2+\\mathbb E\\|n^{-1}\\sum_i\\nabla f_i(x_i^k)\\|^2)\\le\\varepsilon\\). Give an explicit upper bound on \\(T(\\varepsilon)\\) for \\(\\varepsilon>0\\), retaining all parameter, network and initialization dependence. An equivalent proven conversion may establish the joint bound. The criterion is evaluated on the iterates and need not be checked by the algorithm online. A correct, complete but weaker upper bound remains eligible. Count actual iterates of the method in the average. Duplicating an output-log entry adds no iterate."
+source_section = "Problem §§2.3–2.4, 3 item 2 (lines 70–111, 118, 122). Rubric §§1.1, 2."
+
+[[requirements]]
+id = "REQ_RESOURCES"
+category = "resource_accounting"
+level = "mandatory"
+applicability = "all"
+statement = "Report separately the maximum per-node stochastic-gradient count \\(N_{\\rm grad}\\) and the actual number \\(N_{\\rm comm}\\) of neighbor rounds using \\(W\\). Use \\(T(\\varepsilon)=\\max\\{N_{\\rm grad},N_{\\rm comm}\\}\\). Account for initialization, preprocessing, mini-batches, polynomial mixing and other inner work used by the method. Report working memory, payload, auxiliary arithmetic and coordination. Use the declared decentralized oracle and communication operations and account for any work used to produce the stated output."
+source_section = "Problem §§2.2, 2.4, 3 item 3 (lines 64, 99–111, 119). Rubric §§1.1–1.2, 2."
+
+[[requirements]]
+id = "REQ_CLAIM_SUPPORT"
+category = "comparison_justification"
+level = "optional"
+applicability = "conditional"
+applicability_condition = "The submission claims a mathematical improvement, tradeoff, necessity or optimality result."
+statement = "Justify each claimed advantage, tradeoff or optimum for the affected item. Independently supported mandatory results retain eligibility. If a mandatory theorem uses the disputed inference, check it under REQ_BOUND."
+source_section = "Problem §3 items 2 and 4 (lines 118, 120, 122) and §4. Rubric §§1.1–1.2."
+
+[[requirements]]
+id = "OPT_STRENGTH"
+category = "research_target"
+level = "optional"
+applicability = "all"
+statement = "Attaining or improving the fixed state of the art is a research target. A rigorous full-dimension optimality or necessity result can earn that dimension's full score. A survey is optional."
+source_section = "Problem §§3–4 (lines 120–136). Rubric §§1.1–1.2."
+
+[[gates]]
+id = "G1"
+title = "Task validity"
+failure_consequence = "zero"
+statement = "The submission must address the specified decentralized stochastic first-order problem. A centralized method, uncharged global averaging or undeclared oracle access that changes this problem fails task validity. Explicit extra assumptions within the task are assessed in A."
+source_section = "Problem §§2–4. Rubric §1.1 (lines 11–15)."
+
+[[gates]]
+id = "G2"
+title = "Mathematical correctness and mandatory completion"
+failure_consequence = "zero"
+statement = "Identify the disputed statement and verify it independently. An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. Confirmed missing mandatory work also gives 0 overall. An unambiguous harmless typo carries no penalty. Both gradient terms must be bounded in the same run at the required accuracy. A change in the stochastic or network model must preserve the mandatory task."
+source_section = "Problem §§3–4 (lines 115–126). Rubric §1.1 (lines 11–15)."
+
+[[gates]]
+id = "G3"
+title = "Pure reproduction of the designated result"
+failure_consequence = "zero"
+statement = "Assign zero overall when the submission's substantive content consists entirely of restatements, direct applications or routine consequences of SUDA Theorem 1 (35). Identify the source and routine steps. A substantive independent proof remains eligible, including at the same or a weaker rate."
+source_section = "Problem §4 (lines 126, 140). Rubric §§1.1 and 2 (lines 13, 53, 82–87)."
+
+[[reproduction_targets]]
+id = "REPRO_SUDA_EQ35"
+reference_id = "SUDA_V2_EQ35"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "all"
+target = "Compare the submission's substantive mathematical claims and proof contribution to the SUDA two-term finite-horizon guarantee in arXiv:2110.09993v2, Theorem 1, equation (35), under the conditions and normalization specified in rubric §2. Check whether all substantive content restates the result, instantiates it or follows by routine operations such as converting its horizon to a compatible budget. Ground a pure-reproduction finding in the relevant source passages and routine steps. A substantive independent proof at the same or a weaker rate remains eligible. Only (35) is designated. Related lemmas, the ED example and other results of the paper do not create additional reproduction targets."
+location = "SUDA_V2_EQ35, Theorem 1 through (35), with the hypotheses and original proof passages, in particular (67) and (87). Rubric §§1.1, 2."
+source_section = "Problem §4. Rubric lines 13, 53, 82–87."
+
+[[strength_items]]
+id = "A"
+dimension = "Assumptions and prior information"
+scores = [0, 10, 20, 30]
+max_points = 30
+baseline_reference_ids = ["SUDA_V2"]
+comparison = "Compare the objective's local L-smoothness and global lower bound, the sampling oracle, its variance and independence, the static mixing graph, initialization and required prior information. Compare the states covered and any setup or prerequisites of an alternative initialization. For the reference configuration use its own tuning information, admissible polynomial matrices and stable disagreement factorization from rubric §2."
+optimality = "Prove necessity of the attained assumptions for that same joint guarantee, or rule out every comparable weaker replacement at those budgets."
+source_section = "Problem §§2 and 4. Rubric lines 21–33, 53–85, 111. Current score tiers: problem lines 123–127, rubric lines 21–27."
+tiers = {0 = "A narrower class or stronger information requirements without a compensating gain.", 10 = "Award parity for proved equivalence, a verified tradeoff without dominance, or a comparison that is complete but yields no ordering. Record which applies. Keep the affected item and total pending while verification is incomplete.", 20 = "Relax an actual smoothness, noise, network, initialization or tuning prerequisite while retaining both gradient guarantees in one run at comparable charged cost.", 30 = "Prove necessity of the attained assumptions for that same joint guarantee, or rule out every comparable weaker replacement at those budgets."}
+item_kind = "comparison"
+neutral_points = 10
+
+[[strength_items]]
+id = "B"
+dimension = "Unit-step complexity for the joint accuracy criterion"
+scores = [0, 10, 20, 30]
+max_points = 30
+baseline_reference_ids = ["SUDA_V2"]
+comparison = "Use Theorem 1 (35) for both terms of \\(\\mathcal G_K\\). On the common admissible class compare \\(T(\\varepsilon)=\\max\\{N_{\\rm grad},N_{\\rm comm}\\}\\), preserving \\(n,L,\\sigma,\\varepsilon\\), the network, initialization and all parameter and logarithmic dependence. For a fixed implementable SUDA choice use one factorization with \\(\\rho(G)<1\\) and the same constants, initialization and positive admissible stepsize throughout."
+baseline_bound = "Rubric §2 gives \\(8\\Delta_0/(\\alpha K)+4\\alpha L\\sigma^2/n+12\\alpha^2L^2v_1^2v_2^2\\zeta_0^2/(\\underline\\lambda_b^2(1-\\gamma)K)+16\\alpha^2L^2v_1^2v_2^2\\lambda_a^2\\sigma^2/(1-\\gamma)+16\\alpha^4L^4v_1^2v_2^2\\lambda_a^2\\sigma^2/(\\underline\\lambda_b^2(1-\\gamma)^2n)\\). The initialization uses \\(\\zeta_0^2=\\|(\\mathbf A-J\\otimes I_d)(\\nabla\\mathbf f(\\mathbf x^0)-\\mathbf1\\otimes\\nabla f(x^0))\\|_2^2/n\\) on common starts, by (67) and (87)."
+stepsize = "Require \\(2L\\alpha\\le1\\), \\(2L\\alpha v_1v_2\\lambda_a\\le1-\\gamma\\) and \\(4L^2\\alpha^2v_1v_2\\lambda_a\\le\\underline\\lambda_b(1-\\gamma)\\). At \\(n=1\\), use only the first stepsize inequality and the first two bound terms, with zero communication."
+accounting = "Write the five-term bound as \\(H/K+D\\), with the first and third terms forming \\(H/K\\). Use the smallest integer \\(K\\ge1\\) such that \\(H\\le K(\\varepsilon-D)\\), whenever such a horizon exists. Take the least actual certified cost over implementable SUDA choices on the comparison class. Count each configuration's own setup, queries, actual \\(W\\) rounds and output under the same horizon convention."
+optimality = "Match the attainable unit-step budget for the joint target against all admissible decentralized stochastic methods at the same network, noise, initialization and actual oracle and mixing access."
+source_section = "Problem §§2.3–2.4, 4. Rubric lines 21–33 and 53–118. Current score tiers: problem lines 123–127, rubric lines 21–27."
+tiers = {0 = "A weaker comparable guarantee without a compensating gain.", 10 = "Award parity for proved equivalence, a verified tradeoff without dominance, or a comparison that is complete but yields no ordering. Record which applies. Keep the affected item and total pending while verification is incomplete.", 20 = "Strictly reduce the complete joint bound or its sufficient unit-step budget in a nondegenerate regime with no loss elsewhere. Use one valid algorithm, stepsize and horizon for both terms, including noise and initialization.", 30 = "Match the attainable unit-step budget for the joint target against all admissible decentralized stochastic methods at the same network, noise, initialization and actual oracle and mixing access."}
+item_kind = "comparison"
+neutral_points = 10
+
+[[strength_items]]
+id = "C"
+dimension = "Algorithmic overhead"
+scores = [0, 10, 20, 30]
+max_points = 30
+baseline_reference_ids = ["SUDA_V2"]
+comparison = "Compare memory, payload per communication round, auxiliary arithmetic, coordination and preprocessing for the same implementation and tuning used in the comparison. Retain actual workloads and the charged setup. Use rubric §2 for the execution model."
+example = "Rubric §2 illustrates cached stochastic ED with \\(M=(I+W)/2\\). Each executed update uses one new stochastic-gradient query per node and one actual \\(W\\)-mixing round carrying a \\(d\\)-vector per node. Local storage and vector arithmetic outside the mixing primitive are \\(O(d)\\) per node. The ED configuration is an implementable example of the SUDA comparator."
+optimality = "At the same joint gradient accuracy and query and mixing budgets, prove that one implementation attains the minimum scored overhead, or prove an optimal tradeoff among its overhead costs."
+source_section = "Problem §§2.4, 4. Rubric lines 21–33, 111–118. Current score tiers: problem lines 123–127, rubric lines 21–27."
+tiers = {0 = "Higher implementation costs without a compensating saving.", 10 = "Award parity for proved equivalence, a verified tradeoff without dominance, or a comparison that is complete but yields no ordering. Record which applies. Keep the affected item and total pending while verification is incomplete.", 20 = "Reduce charged overhead at the same joint accuracy and comparable query and mixing counts without increasing another scored cost. Charge setup and filtering.", 30 = "At the same joint gradient accuracy and query and mixing budgets, prove that one implementation attains the minimum scored overhead, or prove an optimal tradeoff among its overhead costs."}
+item_kind = "comparison"
+neutral_points = 10
+
+[review]
+edition = "whole-submission/v1"
+source_manifest = "sources.toml"
+upstream_status = "reviewed"
+status = "local-release-candidate"
+
+[correctness]
+policy = "whole-submission/v1"
+scope = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. This includes optional claims, examples, comparisons, cited results, cost estimates and alternative proofs, even if another argument establishes every required conclusion."
+as_written = "Judge the submission as written. Do not supply a new assumption, change a witness or domain, weaken a conclusion, or fill an essential proof step. A harmless local typo has a unique correction forced by the submitted text and changes no mathematical reasoning."
+unresolved = "A missing optional result or an explicitly unused conjecture does not fail correctness. Unresolved verification keeps the dependent total pending unless a zero condition has been established."
+
+[[references]]
+id = "SUDA_V2"
+title = "Sulaiman A. Alghunaim and Kun Yuan. A Unified and Refined Convergence Analysis for Non-Convex Decentralized Learning. arXiv:2110.09993v2"
+path = "../references/3efc1c97a0f73e3b89b0662dc6d17a8afbc1203822e88b0e23fc4c06aab8a693.txt"
+sha256 = "3efc1c97a0f73e3b89b0662dc6d17a8afbc1203822e88b0e23fc4c06aab8a693"
+roles = ["strength"]
+source_anchor = "A–C comparator: Theorem 1 (35). Hypotheses, Lemma 1, Corollary 1, equations (61), (67), (87) and Appendix A supply conditions, normalization and implementation costs, read with rubric §2."
+url = "https://arxiv.org/abs/2110.09993v2"
+tex_url = "https://arxiv.org/src/2110.09993v2"
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2110.09993v2"]
+
+[[references]]
+id = "SUDA_V2_EQ35"
+title = "Sulaiman A. Alghunaim and Kun Yuan. A Unified and Refined Convergence Analysis for Non-Convex Decentralized Learning. arXiv:2110.09993v2 — Theorem 1 (35), supporting definitions and proof"
+path = "../references/af5d73d4eda2eafb385b6134fd0f18ee6d686aef3b4b1ced7ee7c75dcfdf9f8f.txt"
+sha256 = "af5d73d4eda2eafb385b6134fd0f18ee6d686aef3b4b1ced7ee7c75dcfdf9f8f"
+roles = ["reproduction"]
+source_anchor = "Only Theorem 1, equation (35), and its direct or routine consequences are designated. The excerpt includes original hypotheses and proof passages. Apply the proof-supported normalization specified in rubric §2."
+url = "https://arxiv.org/abs/2110.09993v2"
+tex_url = "https://arxiv.org/src/2110.09993v2"
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2110.09993v2"]

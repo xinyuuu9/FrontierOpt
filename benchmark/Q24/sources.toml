@@ -1,0 +1,33 @@
+task_id = "decentralized_bilevel_transient_complexity"
+spec_id = "Q24-whole-submission-v1-public-designated-v1"
+title = "Decentralized Stochastic Bilevel Optimization"
+question = "Q24"
+rubric_version = "Q24-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "727c2a2e5f9434432f3955607f9162b5fbf04e07d5076e40ed88fc433f5e3da7"
+rubric_path = "rubric.md"
+rubric_sha256 = "781b571de443c79f232a5eb41ded4569a6364768040658c2313dfe905406358a"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "76429cc19b0725ef55d3a87656e4980ea4e626a7cff96b019f0749fe7e9f65ea"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "5bd0949b2350c85e2871a5ace21c445b62da608acabbe2cf2d5095fa3387e3ce"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "KONG_BILEVEL_V5"
+title = "Kong et al., Decentralized Bilevel Optimization: A Perspective from Transient Iteration Complexity, arXiv:2402.03167v5 (26 November 2025)"
+roles = ["reproduction", "strength"]
+source_anchor = "The whole fixed version includes both variants of Algorithm 1 and their analysis for reproduction. For strength use Assumptions 1–4; Theorem 1, (13), and Appendix A.7, especially (106), (108), (111); and Algorithm 1 D-SOBA-SO with compatible tuning for costs."
+source_section = "Rubric lines 19, 21, 23–26, 28."
+url = "https://arxiv.org/abs/2402.03167v5"
+comparison_scope = "A uses Assumptions 1–4. B uses Theorem 1, Eq. (13) and Appendix A.7 including (106), (108), (111). C uses the second-order-product implementation D-SOBA-SO with the compatible theorem and tuning."
+path = "../references/ba1d5d154bad9f3738df3badfb87c08afa903138db6c1c4c6fcb95d9e65adfdc.txt"
+sha256 = "ba1d5d154bad9f3738df3badfb87c08afa903138db6c1c4c6fcb95d9e65adfdc"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2402.03167v5; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2402.03167v5"
+reproduction_scope = "The fixed v5 paper, including both Algorithm 1 variants and their analysis. Its bibliography is outside the check."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2402.03167v5"]

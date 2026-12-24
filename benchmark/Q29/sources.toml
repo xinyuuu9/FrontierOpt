@@ -1,0 +1,33 @@
+task_id = "epoch_constrained_bregman_random_output"
+spec_id = "Q29-whole-submission-v1-public-designated-v1"
+title = "High-Probability Analysis of an Epoch-Constrained Bregman Variance-Reduced Method"
+question = "Q29"
+rubric_version = "Q29-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "7ab1a115ff53e2bb9a724ccaf197630ef151fec73ff44189f2eb2647d8565d0c"
+rubric_path = "rubric.md"
+rubric_sha256 = "627a286a750be767355af8908c95bae027e144c438fdc015081d53801bbeb753"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "e480cb5b8aeae27f76f08848b946067eb511ee8d654902d642ddb6a90fbfaba6"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "cb561ba6a1460897cd5091aca87fc7dd4cf4a5045df89e020a3bcccf15c027a8"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "ZHANG_BREGMAN_EPOCH_V4"
+title = "Junyu Zhang, Stochastic Bregman Proximal Gradient Method Revisited: Kernel Conditioning and Painless Variance Reduction, arXiv:2401.03155v4"
+roles = ["reproduction", "strength"]
+source_anchor = "Designated context and reproduction reference is Algorithm 1, Lemmas 3.2–3.7 and Theorem 3.8 of this version, for epoch-constrained random output. Benchmarking compares conditional expectation, failure probability and gradient complexity by order."
+source_section = "Rubric lines 7, 9, 11, 13–15, 17–18, 20–22, 24–25, 27–29, 31, 33, 58, 60, 62, 64."
+url = "https://arxiv.org/abs/2401.03155v4"
+comparison_scope = "Algorithm 1, Lemmas 3.2–3.7 and Theorem 3.8 in arXiv:2401.03155v4, for the epoch-constrained method and actual random output."
+path = "../references/4c8647f20bff9997985ff94dfa2aa41f23037a285cec58d84224a3f5af7e7c84.txt"
+sha256 = "4c8647f20bff9997985ff94dfa2aa41f23037a285cec58d84224a3f5af7e7c84"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2401.03155v4; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2401.03155v4"
+reproduction_scope = "Algorithm 1, Lemmas 3.2–3.7 and Theorem 3.8 in arXiv:2401.03155v4, for the epoch-constrained method and actual random output."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2401.03155v4"]

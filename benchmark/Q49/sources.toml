@@ -1,0 +1,67 @@
+task_id = "stochastic_bilevel_finite_budget"
+spec_id = "Q49-whole-submission-v1-public-designated-v1"
+title = "Decay rate and error floor under a finite query budget"
+question = "Q49"
+rubric_version = "Q49-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "89c695275d47b2094b1fe76d5347af76a53c8751bbba7cf6a1063a7239678496"
+rubric_path = "rubric.md"
+rubric_sha256 = "1628601511044269fd3453740eb5b9bcdd127024c9e398f9d238be61e78c2620"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "9fa06517ffc25acae85719ddadda98b9ad917bb508be7f3a5fa421a194983b16"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "00adce5d6d1245860c3416371e4220e386c59f0cb430317f34989394ec19f906"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "ARXIV_2607_10263V1"
+title = "Zhou et al., Sharper Analysis of Single-Loop Methods for Bilevel Optimization (arXiv:2607.10263v1)"
+roles = ["reproduction", "strength"]
+source_anchor = "Full text is designated. Algorithm 2, Lemma 5.12, Theorem 5.17/App. B.7 give the ITD T=T0+4K curve; Theorem 5.9 is the zero-floor HVP comparator."
+source_section = "Rubric lines 5–6, 10."
+url = "https://arxiv.org/abs/2607.10263v1"
+comparison_scope = "Algorithm 2, Lemma 5.12, Theorem 5.17 and Appendix B.7; Theorem 5.9 is the zero-floor HVP comparator."
+path = "../references/ca92a68db7991b1512b739fcaaf1565f9b0818595fb56cec8428248f4c2bdfa2.txt"
+sha256 = "ca92a68db7991b1512b739fcaaf1565f9b0818595fb56cec8428248f4c2bdfa2"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2607.10263v1; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2607.10263v1"
+reproduction_scope = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2607.10263v1"]
+
+[[references]]
+id = "ARXIV_2511_22331V4"
+title = "Chen, Ji, and Zhang, On the Condition Number Dependency in Bilevel Optimization (arXiv:2511.22331v4)"
+roles = ["reproduction", "strength"]
+source_anchor = "Full text is designated. Theorem F.1 is the gradient-only comparator for a family of target-tuned finite runs."
+source_section = "Rubric lines 7, 10."
+url = "https://arxiv.org/abs/2511.22331v4"
+comparison_scope = "Theorem F.1, gradient-only finite runs tuned to a target."
+path = "../references/2c02c30af2fc3441e78290afda0186adf8c39f0bdb4493092470bf4403d55a6e.txt"
+sha256 = "2c02c30af2fc3441e78290afda0186adf8c39f0bdb4493092470bf4403d55a6e"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2511.22331v4; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2511.22331v4"
+reproduction_scope = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2511.22331v4"]
+
+[[references]]
+id = "ARXIV_2205_14224V3"
+title = "Ji et al., Will Bilevel Optimizers Benefit from Loops (arXiv:2205.14224v3)"
+roles = ["reproduction", "strength"]
+source_anchor = "Full text is designated. Theorem 4 and Appendix M are protocol-specific lower-bound comparisons only on matching assumptions."
+source_section = "Rubric lines 8, 10."
+url = "https://arxiv.org/abs/2205.14224v3"
+comparison_scope = "Theorem 4 and Appendix M give lower-bound comparisons within the protocol and assumptions they cover."
+path = "../references/55a52cffecd0bb3f6f01bf1ceda96615811d30b9248095f6f4e40636c0580c40.txt"
+sha256 = "55a52cffecd0bb3f6f01bf1ceda96615811d30b9248095f6f4e40636c0580c40"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2205.14224v3; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2205.14224v3"
+reproduction_scope = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2205.14224v3"]

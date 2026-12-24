@@ -1,0 +1,33 @@
+task_id = "time_varying_strongly_convex_node_error"
+spec_id = "Q37-whole-submission-v1-public-designated-v1"
+title = "Strongly Convex Decentralized Stochastic Optimization over Time-Varying Networks"
+question = "Q37"
+rubric_version = "Q37-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "ba52b5b284be8d4c3d2a2a7952206bd2fef4de9889419f3f911989ccdaedadab"
+rubric_path = "rubric.md"
+rubric_sha256 = "01f421bf1c5c1bfd8213985399abddc6533568be4941254a982a9f2446686fdb"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "595f064b3c8dd28c146019c77a2481106f8f9eb8ce5d1a144406b5e419324ab8"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "bf966bfdffa888b8550ab15d2cb97ea4300032e9d8216ab99724a4f4584d26fb"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "SGT"
+title = "Sulaiman A. Alghunaim, Stochastic Gradient Tracking over Time-Varying Networks: One-Step Lyapunov Analysis, arXiv:2608.16271v1"
+roles = ["reproduction", "strength"]
+source_anchor = "Only Alghunaim v1. Theorem 1 is the strong-convexity comparator; the Lyapunov bound must be converted to node squared error, including the initialized tracking state and the possible 1/(ωδ) factor. Updates (7a)–(7b) set the resource comparison."
+source_section = "Rubric lines 5, 7, 9, 11, 17–21, 23, 25, 27, 29."
+url = "https://arxiv.org/abs/2608.16271v1"
+comparison_scope = "The strong-convexity result is Theorem 1 with initialized tracking state and conversion to mean node error; updates (7a)–(7b) give the cost comparator."
+path = "../references/8b3eefc235b8efbccfd6ef37a06dfa4e1c6bd58153fa78776700ffe831815118.txt"
+sha256 = "8b3eefc235b8efbccfd6ef37a06dfa4e1c6bd58153fa78776700ffe831815118"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2608.16271v1; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2608.16271v1"
+reproduction_scope = "The designated Alghunaim arXiv:2608.16271v1 reference and routine consequences applicable to the substantive submission."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2608.16271v1"]

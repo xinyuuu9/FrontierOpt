@@ -1,0 +1,20 @@
+schema_version = "frontieropt-scoring-policy/v1"
+task_id = "fixed_penalty_augmented_lagrangian"
+rubric_sha256 = "3a92a1325481d2fb9d6c85baa6b0894288df0546f62eee5fe6b35625376aaabe"
+base_points = 10
+max_points = 100
+item_ids = ["STR_A", "STR_B", "STR_C"]
+reproduction_gate_id = "G3"
+source = "rubric.md"
+source_anchor = "Score table and task-specific eligibility rules in rubric.md"
+comparison_policy = "comparison-optimality-midpoint/v1"
+comparison_item_ids = ["STR_A", "STR_B", "STR_C"]
+independent_award_ids = []
+math_policy = "whole-submission/v1"
+question = "Q04"
+reproduction_policy = "public-designated/v1"
+
+[neutral_points]
+STR_A = 10
+STR_B = 10
+STR_C = 10

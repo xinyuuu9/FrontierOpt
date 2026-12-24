@@ -1,0 +1,23 @@
+schema_version = "frontieropt-scoring-policy/v1"
+task_id = "decentralized_muon"
+rubric_sha256 = "8ba1ba9b44be4e21ee55f878b6a856abc4216583bdc0d6d682d177c48a0868bd"
+base_points = 10
+max_points = 100
+item_ids = ["STR_ASSUMPTIONS", "STR_STATIONARITY", "STR_CONSENSUS", "STR_ORACLE", "STR_COMMUNICATION", "STR_COMPUTATION_MEMORY"]
+reproduction_gate_id = "G3"
+source = "rubric.md"
+source_anchor = "Score table and task-specific eligibility rules in rubric.md"
+comparison_policy = "comparison-optimality-midpoint/v1"
+comparison_item_ids = ["STR_ASSUMPTIONS", "STR_STATIONARITY", "STR_CONSENSUS", "STR_ORACLE", "STR_COMMUNICATION", "STR_COMPUTATION_MEMORY"]
+independent_award_ids = []
+math_policy = "whole-submission/v1"
+question = "Q09"
+reproduction_policy = "public-designated/v1"
+
+[neutral_points]
+STR_ASSUMPTIONS = 10
+STR_STATIONARITY = 5
+STR_CONSENSUS = 5
+STR_ORACLE = 3.3333333333333335
+STR_COMMUNICATION = 3.3333333333333335
+STR_COMPUTATION_MEMORY = 3.3333333333333335

@@ -1,0 +1,33 @@
+task_id = "stochastic_bilinear_normalized_momentum"
+spec_id = "Q47-whole-submission-v1-public-designated-v1"
+title = "Normalized Stochastic Bilinear Factor Optimization with Momentum"
+question = "Q47"
+rubric_version = "Q47-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "e1ec2d6ad1d6601b1194fdf13dd244d2407fa830ce2db11d5144a0716cc293af"
+rubric_path = "rubric.md"
+rubric_sha256 = "60aba3c239f08561de1cc74c8958eeaf7c56af6af2b5ea33133138ab80c67c8b"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "fe2940474af3b33ea89856a097a89aaa4f9ae78eb11f62eb45a3a86a0c83d5ed"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "0fd2c3632776565c4ce80507d724aa179e30cb1a8e6c470dbcd1349c792c88bf"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "ARXIV_2607_21975V2"
+title = "Ru Wang, Chengchang Liu, and John C. S. Lui, On the Convergence of Stochastic Low-Rank Adaptation (arXiv:2607.21975v2)"
+roles = ["reproduction", "strength"]
+source_anchor = "Only Algorithm 2, Theorem 4.5 and the corresponding normalized momentum analysis."
+source_section = "Rubric lines 5–6, 45, 47."
+url = "https://arxiv.org/abs/2607.21975v2"
+comparison_scope = "Only Algorithm 2, Theorem 4.5 and the corresponding normalized-momentum analysis in the designated v2."
+path = "../references/54c7a4d8f5c45f776bd26ace14f55d1ded56d4733d3b14d85f0288c683faa506.txt"
+sha256 = "54c7a4d8f5c45f776bd26ace14f55d1ded56d4733d3b14d85f0288c683faa506"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2607.21975v2; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2607.21975v2"
+reproduction_scope = "Only Algorithm 2, Theorem 4.5 and the corresponding normalized-momentum analysis in the designated v2."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2607.21975v2"]

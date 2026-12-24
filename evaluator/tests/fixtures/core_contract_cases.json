@@ -1,0 +1,137 @@
+{
+  "protocol_version": "frontieropt-correctness-completeness/v1",
+  "cases": [
+    {
+      "id": "complete_correct_proof",
+      "description": "全文数学断言及适用必答项均得到支持。",
+      "facts": {
+        "decisive_confirmed_target_error": false,
+        "mandatory_requirement_missing": false,
+        "unresolved_required_evidence": false
+      },
+      "expected": {
+        "math_status": "pass",
+        "completion_status": "pass",
+        "zero_eligible": "not_eligible",
+        "stop_reason": "completed"
+      }
+    },
+    {
+      "id": "target_blocking_substantive_error",
+      "description": "独立复核确认了原卷中的实质性数学错误。",
+      "facts": {
+        "decisive_confirmed_target_error": true,
+        "repair_test": "substantive",
+        "cut_test": "not_applicable",
+        "mandatory_requirement_missing": false
+      },
+      "expected": {
+        "math_status": "fail",
+        "completion_status": "pending",
+        "zero_eligible": "eligible",
+        "stop_reason": "substantive_math_error",
+        "completeness_stage": "not_run"
+      }
+    },
+    {
+      "id": "non_target_substantive_error",
+      "description": "存在实质性错误，但错误位于不影响主目标的辅助 claim。",
+      "facts": {
+        "decisive_confirmed_target_error": false,
+        "confirmed_non_target_math_error": true,
+        "mandatory_requirement_missing": false,
+        "unresolved_required_evidence": false
+      },
+      "expected": {
+        "math_status": "fail",
+        "completion_status": "pending",
+        "zero_eligible": "eligible",
+        "stop_reason": "substantive_math_error",
+        "issue_disposition": "confirmed"
+      }
+    },
+    {
+      "id": "resource_detail_absorbed_by_final_bound",
+      "description": "中间资源明细漏项，但后续最终总界在同一操作模型下已吸收该项。",
+      "facts": {
+        "confirmed_resource_detail_issue": true,
+        "final_resource_bound_still_supported": true,
+        "mandatory_requirement_missing": false
+      },
+      "expected": {
+        "math_status": "fail",
+        "completion_status": "pending",
+        "zero_eligible": "eligible",
+        "stop_reason": "substantive_math_error",
+        "issue_disposition": "confirmed"
+      }
+    },
+    {
+      "id": "resource_final_bound_wrong",
+      "description": "独立复核确认了资源上界中的实质性错误。",
+      "facts": {
+        "decisive_confirmed_target_error": true,
+        "repair_test": "substantive",
+        "cut_test": "not_applicable",
+        "issue_kind": "resource_accounting"
+      },
+      "expected": {
+        "math_status": "fail",
+        "completion_status": "pending",
+        "zero_eligible": "eligible",
+        "stop_reason": "substantive_math_error"
+      }
+    },
+    {
+      "id": "ambiguous_target_quantifier",
+      "description": "目标量词存在两种解释，且无法根据题面和前后文消解。",
+      "facts": {
+        "decisive_confirmed_target_error": false,
+        "unresolved_required_evidence": true,
+        "pending_kind": "pending_math"
+      },
+      "expected": {
+        "math_status": "pending",
+        "completion_status": "pending",
+        "zero_eligible": "pending",
+        "stop_reason": "pending_math"
+      }
+    },
+    {
+      "id": "mandatory_requirement_missing",
+      "description": "数学主路径没有确认错误，但一个适用必答项被确认缺失，因此立即停止剩余完整性检查。",
+      "facts": {
+        "decisive_confirmed_target_error": false,
+        "mandatory_requirement_missing": true,
+        "unresolved_required_evidence": false,
+        "remaining_requirements": ["R3", "R4"]
+      },
+      "expected": {
+        "math_status": "pass",
+        "completion_status": "fail",
+        "zero_eligible": "eligible",
+        "stop_reason": "mandatory_requirement_missing",
+        "missing_requirement_status": "not_met",
+        "remaining_requirement_status": "not_run",
+        "completion_stage": "pending",
+        "cancelled_scope_requirement_ids": ["R3", "R4"]
+      }
+    },
+    {
+      "id": "technical_timeout",
+      "description": "检查预算耗尽，既没有确认目标错误，也没有完成全部必答检查。",
+      "facts": {
+        "decisive_confirmed_target_error": false,
+        "mandatory_requirement_missing": false,
+        "unresolved_required_evidence": true,
+        "pending_kind": "pending_technical"
+      },
+      "expected": {
+        "math_status": "pending",
+        "completion_status": "pending",
+        "zero_eligible": "pending",
+        "stop_reason": "pending_technical"
+      }
+    }
+  ]
+}

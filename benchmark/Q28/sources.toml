@@ -1,0 +1,33 @@
+task_id = "adaptive_bregman_first_hit"
+spec_id = "Q28-whole-submission-v1-public-designated-v1"
+title = "High-Probability First-Hit Complexity for Adaptive Stochastic Bregman Iterations"
+question = "Q28"
+rubric_version = "Q28-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "d36ac8e217c2b1c661163655816b6b1259173fde0f989ed4ab49c3777ade21e7"
+rubric_path = "rubric.md"
+rubric_sha256 = "7ae9aa53a55df3343cfb67ee14ea6e1c22a710e68ca7837bbae0bc82db82db1d"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "578c8cc257285d6568d9407422ef5aec92ac6b268c16e304bcd924c9f660b8d9"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "b0f0d4358abfe33f01f05f886976b7a6029d73419cc510c4eb15f256e5b20667"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "ZHANG_BREGMAN_FIRST_HIT_V4"
+title = "Junyu Zhang, Stochastic Bregman Proximal Gradient Method Revisited: Kernel Conditioning and Painless Variance Reduction, arXiv:2401.03155v4"
+roles = ["reproduction", "strength"]
+source_anchor = "Designated context and reproduction reference is §4.2, Lemmas 4.9–4.10 and Theorem 4.11 of this version, for the unconstrained first-hit exact dual mapping; the parameter recipe and constant 2.5 are not required."
+source_section = "Rubric lines 7, 9, 11–13, 15–17, 19–20, 22, 44, 46, 48, 50."
+url = "https://arxiv.org/abs/2401.03155v4"
+comparison_scope = "Section 4.2, Lemmas 4.9–4.10 and Theorem 4.11 in arXiv:2401.03155v4, for the unconstrained first-hit exact dual mapping."
+path = "../references/4c8647f20bff9997985ff94dfa2aa41f23037a285cec58d84224a3f5af7e7c84.txt"
+sha256 = "4c8647f20bff9997985ff94dfa2aa41f23037a285cec58d84224a3f5af7e7c84"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2401.03155v4; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2401.03155v4"
+reproduction_scope = "Section 4.2, Lemmas 4.9–4.10 and Theorem 4.11 in arXiv:2401.03155v4, for the unconstrained first-hit exact dual mapping."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2401.03155v4"]

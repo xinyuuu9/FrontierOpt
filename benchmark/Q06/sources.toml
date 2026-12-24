@@ -1,0 +1,28 @@
+task_id = "first_order_decentralized_bilevel"
+spec_id = "Q06-whole-submission-v1-public-designated-v1"
+title = "Stationarity and Resource Bounds for Nested Objectives on a Network"
+question = "Q06"
+rubric_version = "Q06-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "5a90dd3297a3754ed79d9016af546a35f48fb0d422090f923da2fa83168727ad"
+rubric_path = "rubric.md"
+rubric_sha256 = "0b2ac37c51f3e43e4134b0705a82148ac396f1be9cd05e6b6a5eed019901d660"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "87c36bc796d66433d5aa4d49a4c3f8f403927ace585c4ae5ba568582c68762c9"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "96698622e140573e3b34e0e3bc38e27fde78f35c16985352106343b1353b7669"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "REF_FIRST_ORDER_DECENTRALIZED_BILEVEL_1"
+title = "Fully First-Order Methods for Decentralized Bilevel Optimization"
+version = "arXiv:2410.19319v2"
+roles = ["reproduction", "strength"]
+rubric_section = "rubric.Reference Paper"
+path = "../references/0ab3a9b958560301190827d67b7e0762efdeb83764afa6f03b5a1ab3b81d09da.txt"
+sha256 = "0ab3a9b958560301190827d67b7e0762efdeb83764afa6f03b5a1ab3b81d09da"
+url = "https://arxiv.org/abs/2410.19319v2"
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2410.19319v2"]

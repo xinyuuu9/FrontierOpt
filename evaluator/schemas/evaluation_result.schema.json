@@ -1,0 +1,249 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "evaluation_result.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol_version",
+    "artifact_type",
+    "evaluation_id",
+    "task_id",
+    "submission_id",
+    "spec_id",
+    "spec_sha256",
+    "candidate_sha256",
+    "scoring_policy_sha256",
+    "max_score",
+    "decision",
+    "gates",
+    "items",
+    "sources",
+    "provenance",
+    "execution",
+    "generated_at"
+  ],
+  "properties": {
+    "math_policy": {"const": "whole-submission/v1"},
+    "protocol_version": {
+      "const": "frontieropt-evaluation-result/v1"
+    },
+    "artifact_type": {
+      "const": "evaluation_result"
+    },
+    "evaluation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "submission_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "spec_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "spec_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "candidate_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "external_source_required": {
+      "type": "boolean"
+    },
+    "scoring_policy_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "max_score": {
+      "type": "number",
+      "minimum": 0
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "basis"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "scored",
+            "pending"
+          ]
+        },
+        "score": {
+          "type": "number",
+          "minimum": 0
+        },
+        "basis": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "scored"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "score"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "score"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "math_status",
+        "completion_status",
+        "reproduction_status",
+        "task_validity"
+      ],
+      "properties": {
+        "math_status": {
+          "enum": [
+            "pass",
+            "fail",
+            "pending",
+            "not_run"
+          ]
+        },
+        "completion_status": {
+          "enum": [
+            "pass",
+            "fail",
+            "pending",
+            "not_run"
+          ]
+        },
+        "reproduction_status": {
+          "enum": [
+            "pass",
+            "fail",
+            "pending",
+            "not_run"
+          ]
+        },
+        "task_validity": {
+          "enum": [
+            "pass",
+            "fail",
+            "pending",
+            "not_run",
+            "not_applicable"
+          ]
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "item_id",
+          "status",
+          "basis"
+        ],
+        "properties": {
+          "item_id": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "scored",
+              "pending",
+              "not_run"
+            ]
+          },
+          "score": {
+            "type": "number",
+            "minimum": 0
+          },
+          "basis": {
+            "type": "string"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "scored"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "score"
+              ]
+            },
+            "else": {
+              "not": {
+                "required": [
+                  "score"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "path",
+          "sha256"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object"
+    },
+    "execution": {
+      "type": "object"
+    },
+    "generated_at": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

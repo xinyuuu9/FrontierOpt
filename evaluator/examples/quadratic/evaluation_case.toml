@@ -1,0 +1,5 @@
+task_id = "quadratic"
+submission_id = "square-completion"
+spec_path = "evaluation_spec.toml"
+spec_sha256 = "e6b3bcf8ee89f886e0e896dbfb550fb253585c813de33551eeb9d3bd12841f12"
+candidate_path = "candidate.md"

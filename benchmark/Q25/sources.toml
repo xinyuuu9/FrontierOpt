@@ -1,0 +1,33 @@
+task_id = "adaptive_deterministic_projected_gradients"
+spec_id = "Q25-whole-submission-v1-public-designated-v1"
+title = "Adaptive Projected Gradients with Exact Oracle Access"
+question = "Q25"
+rubric_version = "Q25-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "0c0548eef487eb5f3ac3fa89e7200dcb7f95573059f425912e6c042d1f0e8dc9"
+rubric_path = "rubric.md"
+rubric_sha256 = "864eb9e3ea68f60c66f3911097e838bcd05b94f804105be76bc08cc9e5ba2d24"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "e317f71d0ffcdf66722a81b223076f9b2627b19439b2b3f23077273c3ae47e89"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "54ec1e8f6f9f2e509cdbc978f10e921f390d3c3331a73c55a0d5a309f669232f"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "LAN_DETERMINISTIC_V2"
+title = "Lan, Li and Xu, Projected gradient methods for nonconvex and stochastic optimization: new complexities and auto-conditioned stepsizes, arXiv:2412.14291v2"
+roles = ["reproduction", "strength"]
+source_anchor = "Only Algorithm 2, Theorem 2 and their deterministic analysis are the fixed comparison and reproduction reference. Equations and the rubric's cost/output conversion refer to the deterministic branch."
+source_section = "Rubric lines 15, 44, 46, 50."
+url = "https://arxiv.org/abs/2412.14291v2"
+comparison_scope = "Algorithm 2, Theorem 2 and their deterministic analysis in arXiv:2412.14291v2."
+path = "../references/50fa8efe9c062b2db8941e8d1e38576da78201cb2c17b5dd512cb82a10f32af1.txt"
+sha256 = "50fa8efe9c062b2db8941e8d1e38576da78201cb2c17b5dd512cb82a10f32af1"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2412.14291v2; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2412.14291v2"
+reproduction_scope = "Algorithm 2, Theorem 2 and their deterministic analysis in arXiv:2412.14291v2."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2412.14291v2"]

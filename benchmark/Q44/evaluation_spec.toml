@@ -1,0 +1,174 @@
+schema_version = "frontieropt-evaluation-spec/v1"
+spec_id = "Q44-whole-submission-v1-public-designated-v1"
+task_id = "matrix_optimizer_ergodic_stationarity"
+title = "Ergodic Stationarity of an Idealized Matrix Optimizer"
+rubric_version = "Q44-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+question = "Q44"
+math_policy = "whole-submission/v1"
+reproduction_policy = "public-designated/v1"
+
+[sources]
+problem = {path = "problem.md", role = "canonical_problem", sha256 = "edb220a5518e9fb57fdb16b82fff907b38393d9e1b001843516ce7b7c81bbad5"}
+rubric = {path = "rubric.md", role = "expert_evaluation_policy", sha256 = "cb28e345d5912020e6b49c22278549abe51ee7556d974788c234b950b352bb89"}
+
+[completion]
+all_of = ["REQ_SPECTRAL_THEOREM", "REQ_TUNING_AND_ACCURACY", "REQ_ACTUAL_WORK"]
+any_of_groups = []
+
+[external_result_policy]
+citation_version = "If only the citation version is missing, record a reminder with no effect on completeness, eligibility, or points. Check the hypotheses, conclusion, and any conversion the submitted claim relies on. A confirmed material misapplication of a cited result is a mathematical error. If essential mathematical applicability cannot yet be verified, keep that claim pending verification."
+target_supporting_external_result = "Check every imported premise, conversion, hypothesis and conclusion against the use claimed in the submission. A confirmed substantive misapplication anywhere gives a total of 0. Keep unresolved applicability pending. Check pure reproduction against the designated results separately."
+
+[strength_levels]
+base_points = 10
+max_points = 100
+comparison = "For each item, check the attained optimum first and then strict net improvement on the common domain. An existing limit theorem can certify the submission’s attained result if its hypotheses, quantifiers, output and budgets apply. Award parity for equivalence, a proved tradeoff without dominance, or an ordering still undetermined after completed comparison. Record which applies. Unfinished verification leaves the item and total pending. With 10 base points, all items at parity total 40, all at strict improvement total 70, and all at their proved limits total 100. For a jointly scored cost, full credit is earned by one implementation attaining the applicable resource minima or by an attainable cost vector for which every admissible further saving requires an increase in another scored resource. An isolated component lower bound leaves the whole item at the best level independently proved. For separately scored resources, assess each on its own evidence."
+comparison_policy = "comparison-optimality-midpoint/v1"
+comparison_item_ids = ["A", "B", "C"]
+independent_award_ids = []
+aggregation_rule = "After eligibility, add 10 base points and each registered item once. Keep full precision through aggregation. All-parity = 40, all-strict = 70, all-optimal = 100."
+source_section = "Problem lines 51–57. Rubric line 101."
+neutral_points = {A = 10, B = 10, C = 10}
+scores = {A = [0, 10, 20, 30], B = [0, 10, 20, 30], C = [0, 10, 20, 30]}
+
+[[requirements]]
+id = "REQ_SPECTRAL_THEOREM"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "State and prove a complete nonasymptotic bound on the average expected nuclear norm of the true gradient for every positive integer T, for the specified exact full-rank update from zero buffer and conditional stochastic oracle, uniformly over permitted measurable spectral scalings. Track Δ,L,r,γ,η,μ,σ,B,T, necessary initialization terms and explicit applicability assumptions."
+source_section = "Problem lines 3, 5, 7–12, 14, 16–31, 35–39, 45. Rubric lines 5, 7, 9–10, 14, 34, 36, 38, 40."
+
+[[requirements]]
+id = "REQ_TUNING_AND_ACCURACY"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "State useful accuracy and parameter regimes, including residual noise and unattainable tolerances if any, and valid within-run constant parameters, with tuning priors disclosed; derive compatible iteration and batch-oracle complexities. Distinguish ergodic from last-iterate guarantees."
+source_section = "Problem lines 39, 41. Rubric lines 10–12, 69, 71, 73–81, 83, 85."
+
+[[requirements]]
+id = "REQ_ACTUAL_WORK"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Account for initialization, sampling, momentum, exact spectral transformations and output; charge one ideal transformation per update, actual arithmetic cost for an arithmetic implementation, and the number of individual gradients for explicit sample averages. When a mandatory conclusion depends on replacing the exact operation, prove sufficient approximation accuracy and charge its actual cost."
+source_section = "Problem lines 12, 41, 43, 45. Rubric lines 11–12, 85, 87–93, 95, 97."
+
+[[requirements]]
+id = "REQ_REFUTATION"
+category = "task_obligation"
+level = "optional"
+applicability = "conditional"
+statement = "Exhibit a valid counterexample specifying the failed claim and the precise correction. Refuting an additional strengthening does not discharge the obligation to analyze the fixed update."
+source_section = "Problem lines 45. Rubric lines 5, 9–12, 14."
+applicability_condition = "If refuting a proposed guarantee."
+
+[[requirements]]
+id = "REQ_EXTENSION"
+category = "task_obligation"
+level = "optional"
+applicability = "conditional"
+statement = "For a claimed extension define the iteration at repeated or zero singular values and prove its guarantee. Supply a separate error guarantee before substituting an approximation for the charged exact operation."
+source_section = "Problem lines 43, 47. Rubric lines 14, 40, 95, 97."
+applicability_condition = "If taking an optional extension or claiming a finite-precision replacement."
+
+[[requirements]]
+id = "OPT_SCOPE"
+category = "optional_or_permitted"
+level = "optional"
+applicability = "all"
+statement = "Rank deficiency, weaker oracles, approximate transformations and optimality are optional."
+source_section = "Canonical problem and expert rubric; see cited requirements and scoring items."
+
+[[gates]]
+id = "G1"
+title = "Validity within the problem and its allowed scope"
+statement = "Check the stated mathematical setting and the declared oracle, assumptions and access model against the mandatory requirements. Apply the rubric’s permitted restrictions and conditional routes."
+failure_consequence = "zero"
+source_section = "See the mandatory requirements and their paired problem and rubric anchors."
+
+[[gates]]
+id = "G2"
+title = "Correctness and mandatory completion"
+statement = "Award the base score once all mandatory conclusions of the selected route have valid proofs and the designated reproduction check passes or is inapplicable. An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. Confirmed missing mandatory content or pure reproduction also gives a total of 0."
+failure_consequence = "zero"
+source_section = "Problem line 51. Rubric line 5. Apply the mandatory requirements for the selected route."
+
+[[gates]]
+id = "G3"
+title = "Pure reproduction of designated results"
+statement = "Apply the pure-reproduction gate only to the designated results listed in reproduction_targets, taken together. An independently established substantive contribution prevents a pure-reproduction zero. Resolve material uncertainty before assigning a final score."
+failure_consequence = "zero"
+source_section = "Rubric lines 18, 20–26, 28, 30, 42, 44–45, 69, 71, 73."
+
+[[reproduction_targets]]
+id = "REPRO_SPECTRAL"
+reference_id = "SPECTRAL"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "conditional"
+applicability_condition = "A substantive submitted claim may follow from a designated result in this source, alone or in combination with another designated result. An unresolved correspondence remains uncertain."
+target = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics. Attribute covered claims on the actual assumptions and outputs. Check all substantive claims against the designated set, including independent contributions and nonroutine transfers. Use the frozen text for evidence."
+location = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+source_section = "Rubric lines 18, 20–26, 28, 30, 42, 44–45, 69, 71, 73."
+
+[[strength_items]]
+id = "A"
+dimension = "Strength of assumptions"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = {0 = "The same guarantee requires strictly stronger conditions than the baseline, with no offsetting advantage.", 10 = "The conditions are equivalent, or it is proved that neither set of conditions includes the other and that their scopes of applicability trade off.", 20 = "Weaken a loss, rank or conditional-oracle assumption on a strictly larger domain with the same guarantee for all permitted spectral scalings.", 30 = "Prove the admissibility boundary for the registered theorem, including weaker substitute conditions at the same information and budgets."}
+source_section = "Rubric line 107 (scored item A). Problem lines 53, 55, 57. Rubric lines 34, 36, 38, 40, 101, 103, 105–109, 111, 113, 115, 117, 119, 121."
+baseline_source = "Use the fixed mathematical reference and comparison domain in rubric.md and this item’s cited source sections."
+
+[[strength_items]]
+id = "B"
+dimension = "Ergodic stationarity bound"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = {0 = "Under conditions where both results apply and for the same nuclear norm guarantee, the full parameter dependence is weaker than the baseline’s.", 10 = "The bounds are equivalent, or it is proved that neither dominates the other across parameter ranges.", 20 = "Strictly sharpen the full bound on average expected true-gradient nuclear norm, including initialization and residual noise, with no offset in another parameter.", 30 = "Attain a matching worst-case limit on that metric for the registered exact update over the allowed tuning and spectral-scaling range."}
+source_section = "Rubric line 108 (scored item B). Problem lines 53, 55, 57. Rubric lines 42, 44–55, 57–61, 63–67, 69, 71, 73–81, 83, 101, 103, 105–109, 111, 113, 115, 117, 119, 121."
+baseline_source = "Use the fixed mathematical reference and comparison domain in rubric.md and this item’s cited source sections."
+
+[[strength_items]]
+id = "C"
+dimension = "Cost at target accuracy"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = {0 = "At the same accuracy and under compatible guarantees, the baseline dominates the full resource vector.", 10 = "Costs are equivalent, or a trade-off among samples, spectral transformations, arithmetic, or memory has been proved.", 20 = "At matched accuracy reduce batch calls, samples when priced, exact spectral work, arithmetic or storage without increasing another scored resource.", 30 = "Attain the lowest full cost or a proved optimal tradeoff among those resources under the same oracle and spectral computation model."}
+source_section = "Rubric line 109 (scored item C). Problem lines 53, 55, 57. Rubric lines 85, 87–93, 95, 97, 101, 103, 105–109, 111, 113, 115, 117, 119, 121."
+baseline_source = "Use the fixed mathematical reference and comparison domain in rubric.md and this item’s cited source sections."
+
+[review]
+edition = "whole-submission/v1"
+source_manifest = "sources.toml"
+upstream_status = "reviewed"
+status = "local-release-candidate"
+
+[correctness]
+policy = "whole-submission/v1"
+scope = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. This includes optional claims, examples, comparisons, cited results, cost estimates and alternative proofs, even if another argument establishes every required conclusion."
+as_written = "Judge the submission as written. Do not supply a new assumption, change a witness or domain, weaken a conclusion, or fill an essential proof step. A harmless local typo has a unique correction forced by the submitted text and changes no mathematical reasoning."
+unresolved = "A missing optional result or an explicitly unused conjecture does not fail correctness. Unresolved verification keeps the dependent total pending unless a zero condition has been established."
+
+[[references]]
+id = "SPECTRAL"
+title = "Xiaodong Wu, Wenyi Yu, Chao Zhang and Philip Woodland, Spectral Allocation: Why Muon Outperforms Adam, and How to Improve Muon, arXiv:2608.25990v1 (2026-08-26)"
+roles = ["reproduction", "strength"]
+source_anchor = "Only Wu et al. v1. Appendix F.1 Eqs. (10)–(15), Assumptions F.1–F.3, Theorem F.4 Eq. (19), Corollary F.5 and Remark F.6, and Appendix F.4 Eqs. (22)–(41) fix the model, bound, tuning and proof comparison. Other Muon papers are outside the reproduction set."
+source_section = "Rubric lines 18, 20–26, 28, 30, 42, 44–45, 69, 71, 73."
+url = "https://arxiv.org/abs/2608.25990v1"
+comparison_scope = "The table in rubric §2 pins Appendix F.1 Eqs. (10)–(15), Assumptions F.1–F.3, Theorem F.4, Corollary F.5, Remark F.6 and Appendix F.4 Eqs. (22)–(41)."
+path = "../references/48f96acf92ec86bb6a8547445fea05b6022889373c442679a74963ac0e8a98cd.txt"
+sha256 = "48f96acf92ec86bb6a8547445fea05b6022889373c442679a74963ac0e8a98cd"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2608.25990v1; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2608.25990v1"
+reproduction_scope = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2608.25990v1"]

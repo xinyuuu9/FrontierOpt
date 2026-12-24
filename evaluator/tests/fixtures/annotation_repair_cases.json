@@ -1,0 +1,45 @@
+{
+  "protocol_version": "frontieropt-correctness-completeness/v1",
+  "cases": [
+    {
+      "id": "local_claim_gap_repaired",
+      "trigger": "annotation_gap",
+      "outcome": "repaired",
+      "expected_math_status": "pass",
+      "expected_stop_reason": "completed",
+      "expected_roles": [
+        "annotation",
+        "module_checker",
+        "annotation_repair",
+        "module_checker",
+        "completeness_checker"
+      ]
+    },
+    {
+      "id": "target_gap_repair_unresolved",
+      "trigger": "annotation_gap",
+      "outcome": "unresolved",
+      "expected_math_status": "pending",
+      "expected_stop_reason": "pending_math",
+      "expected_roles": [
+        "annotation",
+        "module_checker",
+        "annotation_repair",
+        "completeness_checker"
+      ]
+    },
+    {
+      "id": "unmapped_ranges_adjacent_module_merge",
+      "trigger": "unmapped_ranges",
+      "outcome": "repaired",
+      "expected_math_status": "pass",
+      "expected_stop_reason": "completed",
+      "expected_roles": [
+        "annotation",
+        "annotation_repair",
+        "module_checker",
+        "completeness_checker"
+      ]
+    }
+  ]
+}

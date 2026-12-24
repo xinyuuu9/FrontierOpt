@@ -1,0 +1,167 @@
+schema_version = "frontieropt-evaluation-spec/v1"
+spec_id = "Q29-whole-submission-v1-public-designated-v1"
+task_id = "epoch_constrained_bregman_random_output"
+title = "High-Probability Analysis of an Epoch-Constrained Bregman Variance-Reduced Method"
+rubric_version = "Q29-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+question = "Q29"
+math_policy = "whole-submission/v1"
+reproduction_policy = "public-designated/v1"
+
+[sources]
+problem = {path = "problem.md", role = "canonical_problem", sha256 = "7ab1a115ff53e2bb9a724ccaf197630ef151fec73ff44189f2eb2647d8565d0c"}
+rubric = {path = "rubric.md", role = "expert_evaluation_policy", sha256 = "627a286a750be767355af8908c95bae027e144c438fdc015081d53801bbeb753"}
+
+[completion]
+all_of = ["REQ_ROUTE"]
+any_of_groups = []
+
+[external_result_policy]
+citation_version = "If only the citation version is missing, record a reminder with no effect on completeness, eligibility, or points. Check the hypotheses, conclusion, and any conversion the submitted claim relies on. A confirmed material misapplication of a cited result is a mathematical error. If essential mathematical applicability cannot yet be verified, keep that claim pending verification."
+target_supporting_external_result = "Check every imported premise, conversion, hypothesis and conclusion against the use claimed in the submission. A confirmed substantive misapplication anywhere gives a total of 0. Keep unresolved applicability pending. Check pure reproduction against the designated results separately."
+
+[strength_levels]
+base_points = 10
+max_points = 100
+comparison = "An eligible submission receives 10 base points plus its actual item scores, up to 100. Check an attained full-item optimum first, then a strict net improvement. Check the submitted result and any imported necessity or lower-bound theorem on their common class, information, parameter range, output and budgets. A completed comparison at parity gives 40 overall when the regular items are all at parity and no independent award is claimed. A rigorous counterexample at the stated scope completes the obstruction route. For C, use every comparable cost conclusion that can be verified from the submission and the specified iteration, including costs implied by the schedule and proved necessary work. A separate cost section or a new implementation is unnecessary. Apply the ordinary C tiers to the evidence at the same guarantee and budgets. A bound on one resource alone does not certify an attained optimum for the whole vector. If a completed review finds no comparable cost conclusion, award C=0. If the evidence is still being verified, leave C and the total pending."
+comparison_policy = "comparison-optimality-midpoint/v1"
+comparison_item_ids = ["A", "B", "C"]
+independent_award_ids = []
+neutral_points = {A = 10, B = 10, C = 10}
+
+[[requirements]]
+id = "REQ_ROUTE"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Give a self-contained theorem and proof for the stated epoch-constrained method and actual output law, or identify and rigorously establish an obstruction under the supplied conditions. State any additional hypotheses or restricted accuracy range explicitly and justify them. A rigorous counterexample at the stated scope suffices for the obstruction route. Compute C from all cost evidence verifiable from the submitted argument and the specified iteration."
+source_section = "Problem lines 150, 152, 154, 156, 184, 186, 188, 190, 192, 194, 196. Rubric lines 58, 60, 62, 64. Problem line 190. Rubric line 78."
+
+[[requirements]]
+id = "REQ_OUTPUT_PROBABILITY"
+category = "task_obligation"
+level = "mandatory"
+applicability = "conditional"
+statement = "Specify admissible parameters and epoch sets, estimator filtration and sampling, and prove descent, geometry and early-stopping control with the realized random epoch lengths. Conditional on the trajectory, sample uniformly over its actual multiset of indices. On the joint law of batches and index seed, define an event with proved probability and bound the conditional expectation of the squared unrestricted primal mapping by C times epsilon, with universal C. Justify the restricted-to-unrestricted conversion and address the vanishing-failure regime at fixed n and as n varies."
+source_section = "Problem lines 65, 67, 69, 71–73, 75, 77, 79–81, 83, 85–87, 89, 91–93, 95, 97–99, 101, 103, 105–107, 109, 115, 117–119, 121, 123, 125–134, 136, 138–140, 142, 144–148, 150, 152, 154, 156, 175, 177–180, 182, 184, 190. Rubric lines 9, 11, 13–15, 17–18, 20–22, 24–25, 27–29, 31, 33, 35, 37, 39–41, 43, 45, 60, 62, 64."
+applicability_condition = "When the constructive route is selected. A standalone obstruction is evaluated under REQ_OBSTRUCTION."
+
+[[requirements]]
+id = "REQ_RATES"
+category = "task_obligation"
+level = "mandatory"
+applicability = "conditional"
+statement = "Derive the admissible accuracy regime and strongest probability bound, including whether it implies failure O(n epsilon + sqrt(epsilon)). For batch b=O(n^alpha), determine whether gradient cost O(epsilon^(-1) n^max(alpha,1/2)) is attainable. Give and justify b, tau, eta, gamma and S and all material parameters; count actual startup and gradient pairs using the realized lengths, and charge any caching, preprocessing and auxiliary operations used."
+source_section = "Problem lines 152, 154, 156, 158, 160–162, 164, 166–171, 173, 175, 177–180, 182, 184, 190. Rubric lines 17–18, 20–22, 24–25, 27–29, 31, 33, 47, 49, 51–54, 56, 58, 60."
+applicability_condition = "When the constructive route is selected. A standalone obstruction is evaluated under REQ_OBSTRUCTION."
+
+[[requirements]]
+id = "REQ_OBSTRUCTION"
+category = "task_obligation"
+level = "mandatory"
+applicability = "conditional"
+statement = "Identify and prove the precise obstruction. Give a rigorous counterexample, or state the weakest additional condition under which a corrected theorem holds and prove that corrected result. Verify the claimed assumptions and explain exactly how the proposed guarantee is ruled out."
+source_section = "Problem lines 186, 188, 190. Rubric lines 60, 62, 64. Problem line 190. Rubric line 78."
+applicability_condition = "When submitting the obstruction/necessity route."
+
+[[requirements]]
+id = "OPT_SCOPE"
+category = "optional_or_permitted"
+level = "optional"
+applicability = "all"
+statement = "A trajectory-only event is allowed but not required; the ordinary guarantee may use the output randomization. A rigorously justified universal constant is acceptable. The rigorously scoped obstruction route may stand alone. A rigorous counterexample at the stated scope completes the obstruction route. For C, use every comparable cost conclusion that can be verified from the submission and the specified iteration, including costs implied by the schedule and proved necessary work. A separate cost section or a new implementation is unnecessary. Apply the ordinary C tiers to the evidence at the same guarantee and budgets. A bound on one resource alone does not certify an attained optimum for the whole vector. If a completed review finds no comparable cost conclusion, award C=0. If the evidence is still being verified, leave C and the total pending."
+source_section = "Problem lines 194–196. Rubric lines 72–74. See the mathematical route and the source sections for the relevant requirements. Problem line 190. Rubric line 78."
+
+[[gates]]
+id = "G1"
+title = "Validity within the problem and its allowed scope"
+statement = "Check the stated mathematical setting and the declared oracle, assumptions and access model against the mandatory requirements. Apply the rubric’s permitted restrictions and conditional routes."
+failure_consequence = "zero"
+source_section = "See the mandatory requirements and their paired problem and rubric anchors."
+
+[[gates]]
+id = "G2"
+title = "Correctness and mandatory completion"
+statement = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. Missing mandatory content and confirmed pure reproduction also give 0. An unfinished check leaves the affected item and total pending."
+failure_consequence = "zero"
+source_section = "Problem line 194. Rubric line 62. See the requirements for the selected route."
+
+[[gates]]
+id = "G3"
+title = "Pure reproduction of designated results"
+statement = "Apply the pure-reproduction gate only to the designated results listed in reproduction_targets, taken together. An independently established substantive contribution prevents a pure-reproduction zero. Resolve material uncertainty before assigning a final score."
+failure_consequence = "zero"
+source_section = "Rubric lines 7, 9, 11, 13–15, 17–18, 20–22, 24–25, 27–29, 31, 33, 58, 60, 62, 64."
+
+[[reproduction_targets]]
+id = "REPRO_ZHANG_BREGMAN_EPOCH_V4"
+reference_id = "ZHANG_BREGMAN_EPOCH_V4"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "conditional"
+applicability_condition = "A substantive submitted claim may follow from a designated result in this source, alone or in combination with another designated result. An unresolved correspondence remains uncertain."
+target = "Algorithm 1, Lemmas 3.2–3.7 and Theorem 3.8 in arXiv:2401.03155v4, for the epoch-constrained method and actual random output. Attribute covered claims on the actual assumptions and outputs. Check all substantive claims against the designated set, including independent contributions and nonroutine transfers. Use the frozen text for evidence."
+location = "Algorithm 1, Lemmas 3.2–3.7 and Theorem 3.8 in arXiv:2401.03155v4, for the epoch-constrained method and actual random output."
+source_section = "Rubric lines 7, 9, 11, 13–15, 17–18, 20–22, 24–25, 27–29, 31, 33, 58, 60, 62, 64."
+
+[[strength_items]]
+id = "A"
+dimension = "Assumptions, admissible parameters and prior information"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = "Componentwise smooth adaptability, admissible geometry and parameters, information and the accuracy regime. 0 for an uncompensated loss in the scored quantity. 10 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20 for strictly enlarged coverage or less prior information with matched guarantees and no new restriction. 30 for a proved necessary boundary for the attained guarantee against all comparable relaxations, or proof of reaching the prespecified maximal class when full coverage is the express criterion. Merely working on the reference class establishes parity. On the obstruction route, grade the assumption boundary in A and the precise failed guarantee or attainable limit in B on their respective evidence."
+source_section = "Problem lines 194–196. Rubric line 72 (scored item A). Rubric lines 64, 76, 78, 80 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references ZHANG_BREGMAN_EPOCH_V4. Use the specified comparison scope and conversions in rubric.md, including line 72."
+neutral_points = 10
+
+[[strength_items]]
+id = "B"
+dimension = "Conditional stationarity, probability and complexity"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = "Joint event probability, conditional second moment of the unconstrained primal mapping, and complexity at the actual random-length output. Distinguish fixed n and joint limits. 0 for an uncompensated loss in the scored quantity. 10 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20 for a strict gain in the complete item on an identified nontrivial regime without deterioration elsewhere. 30 for an attained sharp limit for the complete stated quantity, with all applicable parameters, outputs, methods and budgets matched. On the obstruction route, grade the assumption boundary in A and the precise failed guarantee or attainable limit in B on their respective evidence."
+source_section = "Problem lines 194–196. Rubric line 73 (scored item B). Rubric lines 9, 11, 13–15, 17–18, 20–22, 24–25, 27–29, 31, 33, 64, 76, 78, 80 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references ZHANG_BREGMAN_EPOCH_V4. Use the specified comparison scope and conversions in rubric.md, including line 73."
+neutral_points = 10
+
+[[strength_items]]
+id = "C"
+dimension = "Implemented oracle and auxiliary overhead"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = "Exact realized full-gradient and two-point difference costs, constrained prox and set/boundary computation, preprocessing and peak storage. 0 for an uncompensated loss in the scored quantity. 10 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20 for a strict net saving in the complete resource vector at the same guarantee. 30 for an attained minimum over admissible implementations or a proved optimal tradeoff for the complete cost vector. A rigorous counterexample at the stated scope completes the obstruction route. For C, use every comparable cost conclusion that can be verified from the submission and the specified iteration, including costs implied by the schedule and proved necessary work. A separate cost section or a new implementation is unnecessary. Apply the ordinary C tiers to the evidence at the same guarantee and budgets. A bound on one resource alone does not certify an attained optimum for the whole vector. If a completed review finds no comparable cost conclusion, award C=0. If the evidence is still being verified, leave C and the total pending."
+source_section = "Problem lines 194–196. Rubric line 74 (scored item C). Rubric lines 47, 49, 51–54, 56, 64, 76, 78, 80 (comparison and task-specific conditions). Rubric line 78 (obstruction cost evidence)."
+baseline_source = "Registered strength references ZHANG_BREGMAN_EPOCH_V4. Use the specified comparison scope and conversions in rubric.md, including line 74."
+neutral_points = 10
+
+[review]
+edition = "whole-submission/v1"
+source_manifest = "sources.toml"
+upstream_status = "reviewed"
+status = "local-release-candidate"
+
+[correctness]
+policy = "whole-submission/v1"
+scope = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. This includes optional claims, examples, comparisons, cited results, cost estimates and alternative proofs, even if another argument establishes every required conclusion."
+as_written = "Judge the submission as written. Do not supply a new assumption, change a witness or domain, weaken a conclusion, or fill an essential proof step. A harmless local typo has a unique correction forced by the submitted text and changes no mathematical reasoning."
+unresolved = "A missing optional result or an explicitly unused conjecture does not fail correctness. Unresolved verification keeps the dependent total pending unless a zero condition has been established."
+
+[[references]]
+id = "ZHANG_BREGMAN_EPOCH_V4"
+title = "Junyu Zhang, Stochastic Bregman Proximal Gradient Method Revisited: Kernel Conditioning and Painless Variance Reduction, arXiv:2401.03155v4"
+roles = ["reproduction", "strength"]
+source_anchor = "Designated context and reproduction reference is Algorithm 1, Lemmas 3.2–3.7 and Theorem 3.8 of this version, for epoch-constrained random output. Benchmarking compares conditional expectation, failure probability and gradient complexity by order."
+source_section = "Rubric lines 7, 9, 11, 13–15, 17–18, 20–22, 24–25, 27–29, 31, 33, 58, 60, 62, 64."
+url = "https://arxiv.org/abs/2401.03155v4"
+comparison_scope = "Algorithm 1, Lemmas 3.2–3.7 and Theorem 3.8 in arXiv:2401.03155v4, for the epoch-constrained method and actual random output."
+path = "../references/4c8647f20bff9997985ff94dfa2aa41f23037a285cec58d84224a3f5af7e7c84.txt"
+sha256 = "4c8647f20bff9997985ff94dfa2aa41f23037a285cec58d84224a3f5af7e7c84"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2401.03155v4; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2401.03155v4"
+reproduction_scope = "Algorithm 1, Lemmas 3.2–3.7 and Theorem 3.8 in arXiv:2401.03155v4, for the epoch-constrained method and actual random output."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2401.03155v4"]

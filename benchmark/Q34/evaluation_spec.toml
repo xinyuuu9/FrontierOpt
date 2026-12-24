@@ -1,0 +1,156 @@
+schema_version = "frontieropt-evaluation-spec/v1"
+spec_id = "Q34-whole-submission-v1-public-designated-v1"
+task_id = "bilevel_residual_stationarity_transfer"
+title = "Certifying the Outer Gradient from Primal and Dual Residuals"
+rubric_version = "Q34-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+question = "Q34"
+math_policy = "whole-submission/v1"
+reproduction_policy = "public-designated/v1"
+
+[sources]
+problem = {path = "problem.md", role = "canonical_problem", sha256 = "ed87008eaf488ef1ea424e427d674500891191a8f46762524000097532d9cbe2"}
+rubric = {path = "rubric.md", role = "expert_evaluation_policy", sha256 = "578ddef7e7d7b8b135d63292082166c566072e3fd0cf943c28e357de3ff3ca77"}
+
+[completion]
+all_of = ["REQ_SOLUTION_MAP", "REQ_SAME_POINT_TRANSFER", "REQ_TOLERANCES"]
+any_of_groups = []
+
+[external_result_policy]
+citation_version = "If only the citation version is missing, record a reminder with no effect on completeness, eligibility, or points. Check the hypotheses, conclusion, and any conversion the submitted claim relies on. A confirmed material misapplication of a cited result is a mathematical error. If essential mathematical applicability cannot yet be verified, keep that claim pending verification."
+target_supporting_external_result = "Check every imported premise, conversion, hypothesis and conclusion against the use claimed in the submission. A confirmed substantive misapplication anywhere gives a total of 0. Keep unresolved applicability pending. Check pure reproduction against the designated results separately."
+
+[strength_levels]
+base_points = 10
+max_points = 100
+comparison = "An eligible submission receives 10 base points plus its actual item scores, up to 100. Check an attained full-item optimum first, then a strict net improvement. Check the submitted result and any imported necessity or lower-bound theorem on their common class, information, parameter range, output and budgets. A completed comparison at parity gives 40 overall when the regular items are all at parity and no independent award is claimed."
+comparison_policy = "comparison-optimality-midpoint/v1"
+comparison_item_ids = ["A", "B", "C"]
+independent_award_ids = []
+neutral_points = {A = 10, B = 10, C = 10}
+
+[[requirements]]
+id = "REQ_SOLUTION_MAP"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Justify existence, uniqueness and required differentiability of the lower solution map; prove equivalence of the bilevel graph to the lower-gradient equality constraint, and derive the hyperobjective and Lagrangian derivatives."
+source_section = "Problem lines 3, 5, 7–11, 13, 15–18, 20, 22–25, 27, 29–33, 35, 39. Rubric lines 19, 25, 27, 29, 53, 55, 57, 59–62, 64, 66–68, 70–74, 76, 78."
+
+[[requirements]]
+id = "REQ_SAME_POINT_TRANSFER"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "At the same x prove a uniform finite quantitative transfer from the three unscaled residuals at (x,y,λ) to the original hypergradient norm. Track complete parameter and dimension dependence; genuinely allow nonzero infeasibility and inexact multiplier stationarity."
+source_section = "Problem lines 39–41, 43. Rubric lines 29–31, 33, 78, 80, 82–84, 86, 88–90, 92, 94–96, 98."
+
+[[requirements]]
+id = "REQ_TOLERANCES"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Derive sufficient possibly unequal tolerances for every ε>0 and state the exact and approximate implications, quantifiers and scope. Give a self-contained proof and identify imported hypotheses, conclusions and applicability."
+source_section = "Problem lines 41, 43, 45. Rubric lines 29–31, 33, 100, 102, 104–106, 108, 110–118, 120, 122–127, 129, 131–134, 136, 138–140, 142."
+
+[[requirements]]
+id = "OPT_SCOPE"
+category = "optional_or_permitted"
+level = "optional"
+applicability = "all"
+statement = "Optimality and necessity certificates are optional; no algorithm, query count or runtime comparison is required."
+source_section = "Problem lines 49–51. Rubric lines 41–43. See the mathematical route and the source sections for the relevant requirements."
+
+[[gates]]
+id = "G1"
+title = "Validity within the problem and its allowed scope"
+statement = "Check the stated mathematical setting and the declared oracle, assumptions and access model against the mandatory requirements. Apply the rubric’s permitted restrictions and conditional routes."
+failure_consequence = "zero"
+source_section = "See the mandatory requirements and their paired problem and rubric anchors."
+
+[[gates]]
+id = "G2"
+title = "Correctness and mandatory completion"
+statement = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. Missing mandatory content and confirmed pure reproduction also give 0. An unfinished check leaves the affected item and total pending."
+failure_consequence = "zero"
+source_section = "Problem line 49. Rubric line 25. See the requirements for the selected route."
+
+[[gates]]
+id = "G3"
+title = "Pure reproduction of designated results"
+statement = "Apply the pure-reproduction gate only to the designated results listed in reproduction_targets, taken together. An independently established substantive contribution prevents a pure-reproduction zero. Resolve material uncertainty before assigning a final score."
+failure_consequence = "zero"
+source_section = "Rubric lines 7, 9–11, 13, 15–17, 19, 21."
+
+[[reproduction_targets]]
+id = "REPRO_SGHA"
+reference_id = "SGHA"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "conditional"
+applicability_condition = "A substantive submitted claim may follow from a designated result in this source, alone or in combination with another designated result. An unresolved correspondence remains uncertain."
+target = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics. Attribute covered claims on the actual assumptions and outputs. Check all substantive claims against the designated set, including independent contributions and nonroutine transfers. Use the frozen text for evidence."
+location = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+source_section = "Rubric lines 7, 9–11, 13, 15–17, 19, 21."
+
+[[strength_items]]
+id = "A"
+dimension = "Solution-map assumptions and validity range"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = "The effective conditions and evaluation-point and multiplier range of the differentiable solution-map and transfer guarantee. 0 for an uncompensated loss in the scored quantity. 10 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20 for strictly enlarged coverage or less prior information with matched guarantees and no new restriction. 30 for a proved necessary boundary for the attained guarantee against all comparable relaxations, or proof of reaching the prespecified maximal class when full coverage is the express criterion. Merely working on the reference class establishes parity."
+source_section = "Problem lines 49–51. Rubric line 41 (scored item A). Rubric lines 19, 45, 47, 49, 53, 55, 57, 59–62, 64, 66–68, 70–74, 76 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references SGHA. Use the specified comparison scope and conversions in rubric.md, including line 41."
+neutral_points = 10
+
+[[strength_items]]
+id = "B"
+dimension = "Amplification of primal stationarity residuals"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = "The full pair of primal residual coefficients at the same point and the same unscaled residuals. Check any effect on infeasibility amplification. 0 for an uncompensated loss in the scored quantity. 10 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20 for a strict gain in the complete item on an identified nontrivial regime without deterioration elsewhere. 30 for an attained sharp limit for the complete stated quantity, with all applicable parameters, outputs, methods and budgets matched."
+source_section = "Problem lines 49–51. Rubric line 42 (scored item B). Rubric lines 45, 47, 49, 78, 80, 82–84, 86, 88–90, 92, 94–96, 98 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references SGHA. Use the specified comparison scope and conversions in rubric.md, including line 42."
+neutral_points = 10
+
+[[strength_items]]
+id = "C"
+dimension = "Amplification of lower infeasibility and tolerance conversion"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = "The full amplification of lower-level infeasibility and its unequal residual-budget conversion. Check the other residual coefficients on the same domain. 0 for an uncompensated loss in the scored quantity. 10 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20 for a strict gain in the complete item on an identified nontrivial regime without deterioration elsewhere. 30 for an attained sharp limit for the complete stated quantity, with all applicable parameters, outputs, methods and budgets matched."
+source_section = "Problem lines 49–51. Rubric line 43 (scored item C). Rubric lines 45, 47, 49, 100, 102, 104–106, 108, 110–118, 120, 122–127, 129, 131–134, 136, 138–140, 142 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references SGHA. Use the specified comparison scope and conversions in rubric.md, including line 43."
+neutral_points = 10
+
+[review]
+edition = "whole-submission/v1"
+source_manifest = "sources.toml"
+upstream_status = "reviewed"
+status = "local-release-candidate"
+
+[correctness]
+policy = "whole-submission/v1"
+scope = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. This includes optional claims, examples, comparisons, cited results, cost estimates and alternative proofs, even if another argument establishes every required conclusion."
+as_written = "Judge the submission as written. Do not supply a new assumption, change a witness or domain, weaken a conclusion, or fill an essential proof step. A harmless local typo has a unique correction forced by the submitted text and changes no mathematical reasoning."
+unresolved = "A missing optional result or an explicitly unused conjecture does not fail correctness. Unresolved verification keeps the dependent total pending unless a zero condition has been established."
+
+[[references]]
+id = "SGHA"
+title = "Zhihao Gu, Qilong Wu and Junchi Yang, SGHA: A Single-Loop Fully First-Order Algorithm for Nonconvex-Strongly-Convex Bilevel Optimization, arXiv:2608.23211v1"
+roles = ["reproduction", "strength"]
+source_anchor = "Only the supplied v1 manuscript, exact archived PDF. Theorem 2, Appendix A.2, Assumption 1, Definition 1 and §3.2 fix the static residual-transfer comparator; omit unused assumptions on f as in R19."
+source_section = "Rubric lines 7, 9–11, 13, 15–17, 19, 21."
+url = "https://arxiv.org/abs/2608.23211v1"
+comparison_scope = "Static stationarity transfer: Theorem 2 and Appendix A.2 under the applicable assumptions, Definition 1 and §3.2. Compare transfer coefficients, assumptions and validity range."
+path = "../references/05399babf0977e3e8cad26d626affe274859203747965e73c99ad90f1bb32a69.txt"
+sha256 = "05399babf0977e3e8cad26d626affe274859203747965e73c99ad90f1bb32a69"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2608.23211v1; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2608.23211v1"
+reproduction_scope = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2608.23211v1"]

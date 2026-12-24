@@ -1,0 +1,184 @@
+schema_version = "frontieropt-evaluation-spec/v1"
+spec_id = "Q22-whole-submission-v1-public-designated-v1"
+task_id = "coordinate_gradient_clipping_strongly_convex"
+title = "Coordinate Gradient Clipping for Strongly Convex Optimization"
+rubric_version = "Q22-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+question = "Q22"
+math_policy = "whole-submission/v1"
+reproduction_policy = "public-designated/v1"
+
+[sources]
+problem = {path = "problem.md", role = "canonical_problem", sha256 = "ab2d7e8b3cc71046c822f2d6c2a15a84e134dfdd6e6bcda98b76b51be4a82414"}
+rubric = {path = "rubric.md", role = "expert_evaluation_policy", sha256 = "d5bd2e0f34ace285e73df6e81aa5ae7fa7c59a823ffc8ccd0e33ca6ff937515d"}
+
+[completion]
+all_of = ["REQ_COORD_MODEL", "REQ_UPPER", "REQ_COST"]
+any_of_groups = []
+
+[external_result_policy]
+citation_version = "If only the citation version is missing, record a reminder with no effect on completeness, eligibility, or points. Check the hypotheses, conclusion, and any conversion the submitted claim relies on. A confirmed material misapplication of a cited result is a mathematical error. If essential mathematical applicability cannot yet be verified, keep that claim pending verification."
+target_supporting_external_result = "Check every imported premise, conversion, hypothesis and conclusion against the use claimed in the submission. A confirmed substantive misapplication anywhere gives a total of 0. Keep unresolved applicability pending. Check pure reproduction against the designated results separately."
+
+[strength_levels]
+base_points = 10
+max_points = 100
+comparison = "An eligible submission receives 10 base points plus its actual item scores, up to 100. Check an attained full-item optimum first, then a strict net improvement. Check the submitted result and any imported necessity or lower-bound theorem on their common class, information, parameter range, output and budgets. A completed comparison at parity gives 40 overall when the regular items are all at parity and no independent award is claimed. Theorem 4 can supply the 15 award after a valid transfer. Matching only its accuracy exponent need not settle the dependence on dimension, moment scales or strong convexity."
+comparison_policy = "comparison-optimality-midpoint/v1"
+comparison_item_ids = ["A_S", "B_S", "D_S"]
+independent_award_ids = ["C_S"]
+neutral_points = {A_S = 10, B_S = 10, D_S = 10}
+
+[[requirements]]
+id = "REQ_COORD_MODEL"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Cover arbitrary-dimensional strongly convex objectives on the supplied compact nondegenerate box, including unequal coordinate moment scales, dependent coordinates and the full heavy-tail range 1<alpha<=2. Oracle moments bound total coordinate gradients and conditional unbiasedness is required; queries and output stay feasible."
+source_section = "Problem lines 5, 7, 9, 11–13, 15, 17, 19–21, 23–27, 29, 31–34, 36, 46, 55, 59. Rubric lines 9, 11, 13–17, 19–20, 22, 24, 26–30, 107, 109."
+
+[[requirements]]
+id = "REQ_UPPER"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Specify the executable coordinate-clipping method, thresholds, stepsizes, inputs and output averaging. Prove conditional bias and clipped second-moment bounds, justify any projection and averaging, and derive a finite query bound to reach expected objective gap at most delta. Expose dependence on the scale vector norm, alpha, strong convexity, dimension, initialization and box."
+source_section = "Problem lines 29, 31–34, 36, 38, 40–42, 44, 46, 50–53. Rubric lines 22, 24, 26–34, 36, 38–42, 44, 46–51, 53, 55, 57, 59–63, 65, 67–71, 73–74, 107, 109."
+
+[[requirements]]
+id = "REQ_COST"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Explain the scale vector's role; report query costs and per-query and total non-oracle arithmetic, threshold and parameter storage including B, peak memory, averaging, projection and any pilot/estimation costs."
+source_section = "Problem lines 15, 50, 53–55. Rubric lines 91, 93, 95–101, 107, 109, 132."
+
+[[requirements]]
+id = "REQ_COMPARISON"
+category = "task_obligation"
+level = "mandatory"
+applicability = "conditional"
+statement = "Align classes, moments, outputs and accuracy when comparing global clipping; justify any claimed separation, optimality or optional worst-case query lower bound. A compatible one-dimensional family is allowed for the lower bound."
+source_section = "Problem lines 53, 55, 65. Rubric lines 115–120, 122, 124, 126, 128, 130, 132."
+applicability_condition = "Whenever a comparison with global clipping, a bound or an optional certificate is claimed, including C_S."
+
+[[requirements]]
+id = "REQ_IMPORT"
+category = "task_obligation"
+level = "mandatory"
+applicability = "conditional"
+statement = "State the source, assumptions, conclusion and applicability of each imported result."
+source_section = "Problem lines 57. Rubric lines 128, 132."
+applicability_condition = "Whenever any submitted claim relies on an external result."
+
+[[requirements]]
+id = "OPT_SCOPE"
+category = "optional_or_permitted"
+level = "optional"
+applicability = "all"
+statement = "The lower bound is optional. A compatible one-dimensional family may support an applicable lower bound. Award 0 below the reference level or in the absence of an applicable bound, 15 at that level, 22.5 for a strict net strengthening, and 30 for an attained and proved query limit. Check the scope of every offered comparison."
+source_section = "Problem lines 63–65. Rubric lines 117–120. See the mathematical route and the source sections for the relevant requirements."
+
+[[gates]]
+id = "G1"
+title = "Validity within the problem and its allowed scope"
+statement = "Check the stated mathematical setting and the declared oracle, assumptions and access model against the mandatory requirements. Apply the rubric’s permitted restrictions and conditional routes."
+failure_consequence = "zero"
+source_section = "See the mandatory requirements and their paired problem and rubric anchors."
+
+[[gates]]
+id = "G2"
+title = "Correctness and mandatory completion"
+statement = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. Missing mandatory content and confirmed pure reproduction also give 0. An unfinished check leaves the affected item and total pending."
+failure_consequence = "zero"
+source_section = "Problem line 63. Rubric line 109. See the requirements for the selected route."
+
+[[gates]]
+id = "G3"
+title = "Pure reproduction of designated results"
+statement = "Apply the pure-reproduction gate only to the designated results listed in reproduction_targets, taken together. An independently established substantive contribution prevents a pure-reproduction zero. Resolve material uncertainty before assigning a final score."
+failure_consequence = "zero"
+source_section = "Rubric lines 9, 11, 13–17, 19–20, 105, 107, 109, 111, 115–120, 122, 124, 126, 128, 130, 132."
+
+[[reproduction_targets]]
+id = "REPRO_ZHANG_ADAM_V1"
+reference_id = "ZHANG_ADAM_V1"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "conditional"
+applicability_condition = "A substantive submitted claim may follow from a designated result in this source, alone or in combination with another designated result. An unresolved correspondence remains uncertain."
+target = "Only the applicable results of arXiv:1912.03194v1 and their routine consequences. Attribute covered claims on the actual assumptions and outputs. Check all substantive claims against the designated set, including independent contributions and nonroutine transfers. Use the frozen text for evidence."
+location = "Only the applicable results of arXiv:1912.03194v1 and their routine consequences."
+source_section = "Rubric lines 9, 11, 13–17, 19–20, 105, 107, 109, 111, 115–120, 122, 124, 126, 128, 130, 132."
+
+[[strength_items]]
+id = "A_S"
+dimension = "Assumptions and prior information"
+scores = [0, 10, 15, 20]
+max_points = 20
+item_kind = "comparison"
+tiers = "Effective coordinate-moment and tuning assumptions for all dimensions, unequal scales and dependent coordinates on the supplied box. 0 for an uncompensated loss in the scored quantity. 10 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 15 for strictly enlarged coverage or less prior information with matched guarantees and no new restriction. 20 for a proved necessary boundary for the attained guarantee against all comparable relaxations, or proof of reaching the prespecified maximal class when full coverage is the express criterion. Merely working on the reference class establishes parity."
+source_section = "Problem lines 63–65. Rubric line 117 (scored item A_S). Rubric lines 107, 113, 132, 134 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references ZHANG_ADAM_V1. Use the specified comparison scope and conversions in rubric.md, including line 117."
+neutral_points = 10
+
+[[strength_items]]
+id = "B_S"
+dimension = "Upper-bound strength"
+scores = [0, 10, 15, 20]
+max_points = 20
+item_kind = "comparison"
+tiers = "The entire attained upper bound on the expected gap and target-query budget, with its dimension, moment and strong-convexity dependence. 0 for an uncompensated loss in the scored quantity. 10 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 15 for a strict gain in the complete item on an identified nontrivial regime without deterioration elsewhere. 20 for an attained sharp limit for the complete stated quantity, with all applicable parameters, outputs, methods and budgets matched."
+source_section = "Problem lines 63–65. Rubric line 118 (scored item B_S). Rubric lines 113, 132, 134 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references ZHANG_ADAM_V1. Use the specified comparison scope and conversions in rubric.md, including line 118."
+neutral_points = 10
+
+[[strength_items]]
+id = "C_S"
+dimension = "Worst-case query lower bound"
+scores = [0, 15, 22.5, 30]
+max_points = 30
+item_kind = "award"
+tiers = "Worst-case query lower bound over the allowed algorithms at the same output and accuracy. An applicable Theorem 4 transfer can establish the reference level. A new hard family alone does not strengthen it. 0 for no applicable lower bound or one below the fixed reference. 15 for a rigorously applicable lower bound at the Theorem 4 level. 22.5 for a strictly stronger quantitative lower bound without a compensating loss. 30 for a universal lower bound matched by an attainable upper bound throughout the scored class and parameter range."
+source_section = "Problem lines 63–65. Rubric line 119 (scored item C_S). Rubric lines 122, 124, 126, 128, 130, 132, 134 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references ZHANG_ADAM_V1. Use the specified comparison scope and conversions in rubric.md, including line 119."
+
+[[strength_items]]
+id = "D_S"
+dimension = "Additional overhead"
+scores = [0, 10, 15, 20]
+max_points = 20
+item_kind = "comparison"
+tiers = "Arithmetic for thresholds, clipping, projection, setup and output, with the input moment vector and all peak storage accounted for. 0 for an uncompensated loss in the scored quantity. 10 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 15 for a strict net saving in the complete resource vector at the same guarantee. 20 for an attained minimum over admissible implementations or a proved optimal tradeoff for the complete cost vector."
+source_section = "Problem lines 63–65. Rubric line 120 (scored item D_S). Rubric lines 113, 132, 134 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references ZHANG_ADAM_V1. Use the specified comparison scope and conversions in rubric.md, including line 120."
+neutral_points = 10
+
+[review]
+edition = "whole-submission/v1"
+source_manifest = "sources.toml"
+upstream_status = "reviewed"
+status = "local-release-candidate"
+
+[correctness]
+policy = "whole-submission/v1"
+scope = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. This includes optional claims, examples, comparisons, cited results, cost estimates and alternative proofs, even if another argument establishes every required conclusion."
+as_written = "Judge the submission as written. Do not supply a new assumption, change a witness or domain, weaken a conclusion, or fill an essential proof step. A harmless local typo has a unique correction forced by the submitted text and changes no mathematical reasoning."
+unresolved = "A missing optional result or an explicitly unused conjecture does not fail correctness. Unresolved verification keeps the dependent total pending unless a zero condition has been established."
+
+[[references]]
+id = "ZHANG_ADAM_V1"
+title = "Zhang et al., Why Adam Beats SGD for Attention Models, arXiv:1912.03194v1"
+roles = ["reproduction", "strength"]
+source_anchor = "Reproduction covers only applicable results of v1 and routine consequences. Theorem 3 and its proof (Appendix F) anchor upper comparisons with the rubric's corrected tuning and compact box; Theorem 4 and Appendix G anchor lower comparisons on the compatible class. Theorem 5 is supplemental."
+source_section = "Rubric lines 9, 11, 13–17, 19–20, 105, 107, 109, 111, 115–120, 122, 124, 126, 128, 130, 132."
+url = "https://arxiv.org/abs/1912.03194v1"
+comparison_scope = "Theorem 3, Algorithm 1, Appendix C and the Appendix F.2 proof with the rubric's projection and tuning normalization; Theorem 4 / Appendix G for lower bounds. Theorem 5 is supplemental."
+path = "../references/a666054059682e5fa4f021e84e26608a11b2661454de4585f49b15af2836e436.txt"
+sha256 = "a666054059682e5fa4f021e84e26608a11b2661454de4585f49b15af2836e436"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:1912.03194v1; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/1912.03194v1"
+reproduction_scope = "Only the applicable results of arXiv:1912.03194v1 and their routine consequences."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/1912.03194v1"]

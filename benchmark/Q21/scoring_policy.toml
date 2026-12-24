@@ -1,0 +1,20 @@
+schema_version = "frontieropt-scoring-policy/v1"
+task_id = "global_gradient_clipping_nonconvex"
+rubric_sha256 = "e9a200f951aa16d531d772b4cf2671583744ad4ea361f8fa7e3ee948a049c652"
+base_points = 10
+max_points = 100
+item_ids = ["A_N", "B_N", "C_N", "D_N"]
+reproduction_gate_id = "G3"
+comparison_item_ids = ["A_N", "B_N", "D_N"]
+independent_award_ids = ["C_N"]
+source = "rubric.md"
+source_anchor = "Score table and task-specific eligibility rules in rubric.md"
+comparison_policy = "comparison-optimality-midpoint/v1"
+math_policy = "whole-submission/v1"
+question = "Q21"
+reproduction_policy = "public-designated/v1"
+
+[neutral_points]
+A_N = 10
+B_N = 10
+D_N = 10

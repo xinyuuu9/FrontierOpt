@@ -277,16 +277,17 @@ h1,h2,h3{margin:0}
       <article class="project-summary">
         <h2>Project overview</h2>
         <p class="overview-copy">Can a language model identify what is worth proving and establish a stronger result? FrontierOpt poses 63 expert-selected research problems across eight areas of optimization theory. A typical task specifies a research objective and leaves the choice of algorithm and theorem to the model.</p>
-        <p class="overview-copy">The evaluator checks the proof, coverage of the required claims, and whether the submission goes beyond reproducing the designated references. It then compares assumptions, rates and computational costs with baselines fixed before evaluation. <a href="#/overview?figure=1">Figure 1</a> illustrates this process with a decentralized optimization problem. Of the 63 problems, 52 draw on papers and 11 come from internal research projects. <a href="#/overview?figure=2">Figure 2</a> shows the areas, research tasks and sources.</p>
+        <p class="overview-copy">The <a href="#/protocol">current protocol</a> gives zero for a confirmed substantive mathematical error anywhere in the submission, including optional work. The evaluator also checks completeness and pure reproduction. It then compares assumptions, rates and computational costs with baselines fixed before evaluation. <a href="#/overview?figure=1">Figure 1</a> illustrates this process with a decentralized optimization problem. Of the 63 problems, 52 draw on papers and 11 come from internal research projects. <a href="#/overview?figure=2">Figure 2</a> shows the areas, research tasks and sources.</p>
         <p class="overview-copy"><span id="overview-results"></span>On two bilevel problems, GPT-6.2-sol earned 70/100 overall and full credit for query complexity on each. The rubric scores the bound separately from the assumptions and implementation costs.</p>
+        <p class="overview-copy">All 63 statements are public. The <a href="benchmark/statements.csv" download>availability table</a> lists 45 problems with public judge materials and 18 with statements only.</p>
         <p class="project-links"><a class="primary-link" href="#/problems">Explore the 63 problems</a><a href="#/problems/Q30?s=s2">Stochastic bilevel task</a><a href="#/problems/Q48?s=s2">Deterministic bilevel task</a></p>
       </article>
       <figure class="score-figure">
-        <figcaption>Full benchmark evaluation</figcaption>
+        <figcaption>Historical leaderboard · 9 December 2026</figcaption>
         <p class="figure-meta">Mean score out of 100 across all 63 problems.</p>
         <ol id="score-plot" class="score-plot"></ol>
         <p class="figure-meta" id="overview-cutoff"></p>
-        <a href="#/leaderboard">View the leaderboard and individual scores →</a>
+        <a href="#/leaderboard">View the historical leaderboard and individual scores →</a>
       </figure>
     </div>
     <figure class="project-figure" id="figure-1" tabindex="-1" aria-labelledby="figure-1-title">
@@ -397,6 +398,7 @@ h1,h2,h3{margin:0}
       <a id="back-to-index" href="#/problems">← All problems</a>
       <div class="reader-actions">
         <a id="jump-scoring" href="#/problems">Jump to scoring</a>
+        <a id="problem-md" href="#/problems" download>Problem (Markdown)</a>
         <button id="copy-task" type="button">Copy link</button>
         <span id="copy-note" class="copy-note" aria-live="polite"></span>
       </div>
@@ -426,8 +428,8 @@ h1,h2,h3{margin:0}
   <section data-view="leaderboard" class="wrap" hidden aria-labelledby="lb-title">
     <div class="view-head">
       <p class="eyebrow"><span class="dot"></span>Leaderboard</p>
-      <h1 id="lb-title">Full benchmark evaluation</h1>
-      <p class="lede">The leaderboard ranks eight model configurations by their mean score out of 100 across the same 63 research problems. Each problem has equal weight.</p>
+      <h1 id="lb-title">Historical leaderboard · 9 December 2026</h1>
+      <p class="lede">These scores use the original required-conclusion rule. The figures below predate the whole-submission rule. The leaderboard ranks eight model configurations by their mean score out of 100 across the same 63 research problems. Each problem has equal weight.</p>
     </div>
     <p class="snapshot-note" id="snapshot-note" role="status">Loading results…</p>
     <table class="score-table" id="rankings">
@@ -436,7 +438,7 @@ h1,h2,h3{margin:0}
       <tbody id="ranking-rows"></tbody>
     </table>
     <p class="score-key"><span id="score-breakdown"></span>Above zero counts problems on which a submission earned credit.</p>
-    <p class="quiet-links"><a id="download-results" href="results.json?v=q63-v1" download="results.json">Download all results (JSON)</a><a href="task-ids.csv" download>Previous and current problem IDs (CSV)</a><a href="#/protocol">Read the scoring protocol</a></p>
+    <p class="quiet-links"><a id="download-results" href="results.json?v=q63-v1" download="results.json">Download all results (JSON)</a><a href="task-ids.csv" download>Previous and current problem IDs (CSV)</a><a href="results/2026-12-09/index.html#/protocol">Original scoring protocol</a><a href="results/2026-12-09/manifest.json">Snapshot and hashes</a><a href="#/protocol">Current scoring protocol</a></p>
     <section class="problem-scores" aria-labelledby="problem-results-title">
       <h2 id="problem-results-title">Scores by problem</h2>
       <label class="field-control">Model <select id="result-model"></select></label>
@@ -452,17 +454,17 @@ h1,h2,h3{margin:0}
     <div class="view-head">
       <p class="eyebrow"><span class="dot"></span>Protocol</p>
       <h1 id="protocol-title">How a result is counted</h1>
-      <p class="lede">Each problem has a published rubric and a maximum of 100 points. The leaderboard aggregates one decision per model and problem.</p>
+      <p class="lede">Current edition · whole-submission/v1 · 100 points per problem. The <a href="#/leaderboard">historical leaderboard</a> uses the <a href="results/2026-12-09/index.html#/protocol">original protocol</a>.</p>
     </div>
     <div class="protocol-grid">
       <section class="proto">
         <h3>From a task to a graded submission</h3>
         <p>Each configuration receives the public research objective and can consult the literature. Its written submission is frozen before grading. The agent and reasoning effort are listed with each model.</p>
-        <p>GPT-6.2-astra at maximum reasoning effort served as the automated judge for all eight configurations, including GPT-6.2-astra. The evaluator grades anonymized submissions against the frozen task and rubric and can check external sources when a comparison requires evidence.</p>
+        <p>The evaluator checks the written submission against the frozen problem, rubric and designated references. It can verify a cited theorem or a routine calculation. It cannot add a missing assumption, change a claim or supply a missing argument. See the <a href="benchmark/current.toml">problem index</a> and <a href="evaluator/README.md">evaluator guide</a>.</p>
       </section>
       <section class="proto">
         <h3>What earns credit</h3>
-        <p>The evaluator maps claims to the supporting proof, then checks correctness, completeness and pure reproduction. An error that invalidates a required conclusion, a missing mandatory result, or pure reproduction of the designated references gives a total of zero.</p>
+        <p>The evaluator maps claims to the supporting proof, then checks correctness, completeness and pure reproduction. A confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0, even in an optional claim. Missing mandatory content or pure reproduction also gives a total of 0. Reproduction is checked only against explicitly designated results already public when this edition was frozen. If none are designated, the check is skipped. A harmless local typo with a unique correction is exempt. Incomplete verification stays pending unless a zero has already been established.</p>
         <p>Passing those checks earns 10 base points. Up to 90 more come from the problem’s scoring dimensions and any separately weighted results.</p>
       </section>
       <section class="proto">
@@ -479,7 +481,7 @@ h1,h2,h3{margin:0}
         <ul>
           <li><b>Graded.</b> The evaluator issued a numeric score, including zero when the mathematical requirements failed.</li>
           <li><b>No submission.</b> The run recorded an explicit zero after the model failed to provide an eligible final answer. This counts in the mean.</li>
-          <li><b>Unresolved.</b> Earlier snapshots used a dash for a pending decision and excluded it from the mean. The final release has a numeric score for every model and problem.</li>
+          <li><b>Unresolved.</b> A pending review has no numerical score. The historical release has a numeric score for every model and problem.</li>
         </ul>
       </section>
       <section class="proto">
@@ -501,8 +503,8 @@ h1,h2,h3{margin:0}
     <p>You may share, translate, and adapt our original problem statements and public scoring criteria for noncommercial purposes under <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license">CC BY-NC 4.0</a>. Credit the authors, link to the source and license, and note any changes. <a href="https://github.com/xinyuuu9/FrontierOpt/blob/main/LICENSE">Full license</a></p>
   </div>
 </footer>
-<script defer src="catalog.js?v=q63-v1"></script>
+<script defer src="catalog.js?v=q63-strict-v1"></script>
 <script defer src="classification.js?v=q63-v1"></script>
-<script defer src="app.js?v=q63-v1"></script>
+<script defer src="app.js?v=q63-strict-v1"></script>
 </body>
 </html>

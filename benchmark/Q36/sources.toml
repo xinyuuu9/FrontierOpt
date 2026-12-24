@@ -1,0 +1,33 @@
+task_id = "matrix_learner_discounted_regret"
+spec_id = "Q36-whole-submission-v1-public-designated-v1"
+title = "Discounted Regret of Spectral-Map Matrix Learners"
+question = "Q36"
+rubric_version = "Q36-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "e19edc64abae22fc09c4a098dbc8717a008f76ce15dfed767a5723179cbd072a"
+rubric_path = "rubric.md"
+rubric_sha256 = "b0c1af6c5240415cfd080f91b86c6332cb2287af77db25913520f2b871f3d108"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "995799772ea7dba2743dd0e247d0a5abf31ab491b85d7a5eac829f44fb359854"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "c0252cc97882f7e5fb7542d62e97cb36abb848fcbdfd76adfb3313ea01f4cba3"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "MUON"
+title = "Li and Tsuchiya, Muon with Finite Newton–Schulz: The Smoothing Benefit in Nonsmooth Nonconvex Optimization, arXiv:2608.26288v1"
+roles = ["reproduction", "strength"]
+source_anchor = "Only arXiv:2608.26288v1, Assumption 4.1 and Theorem 4.2 with Lemmas 4.3–4.7 and Eqs. (10), (12)–(15). Compare pathwise R42.1 and expected R42.2; the conditional second moment suffices for the latter. Other Muon papers are background."
+source_section = "Rubric lines 7, 16, 18–25, 27, 29, 31–37, 39, 45, 47."
+url = "https://arxiv.org/abs/2608.26288v1"
+comparison_scope = "Theorem 4.2's pathwise and expected bounds with the conditional-moment clarification, R42.1 and R42.2, and actual resource comparison."
+path = "../references/872c5e53cca1368bf3e07e1030847d99a288a9ce99e0ab42276d133467c7bee1.txt"
+sha256 = "872c5e53cca1368bf3e07e1030847d99a288a9ce99e0ab42276d133467c7bee1"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2608.26288v1; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2608.26288v1"
+reproduction_scope = "Assumption 4.1 and Theorem 4.2 with Lemmas 4.3–4.7 and Eqs. (10), (12)–(15) in the designated v1."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2608.26288v1"]

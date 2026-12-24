@@ -1,0 +1,211 @@
+schema_version = "frontieropt-evaluation-spec/v1"
+spec_id = "Q19-whole-submission-v1-public-designated-v1"
+task_id = "randomized_low_rank_subspace_optimization"
+title = "Randomized Low-Rank Subspace Optimization"
+rubric_version = "Q19-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+question = "Q19"
+math_policy = "whole-submission/v1"
+reproduction_policy = "public-designated/v1"
+
+[sources]
+problem = {path = "problem.md", role = "canonical_problem", sha256 = "a0737074ffcb89508e9b6950895cc1d43e8c8a4da17d7701980e097db86e47c3"}
+rubric = {path = "rubric.md", role = "expert_evaluation_policy", sha256 = "d8d9a19ca524a48dde85b39affbf8dd24de01b37ac065f7cd526c265d07b0ff4"}
+
+[completion]
+all_of = ["REQ_METHOD", "REQ_BOUND", "REQ_RESOURCES"]
+any_of_groups = []
+
+[external_result_policy]
+citation_version = "A missing version alone is a reminder with no loss of points when the result and its applicability can be verified. Check each imported premise and conversion. Check every imported premise, conversion, hypothesis and conclusion against the use claimed in the submission. A confirmed substantive misapplication anywhere gives a total of 0. Keep unresolved applicability pending. Keep unresolved verification pending."
+target_supporting_external_result = "Check every imported premise, conversion, hypothesis and conclusion against the use claimed in the submission. A confirmed substantive misapplication anywhere gives a total of 0. Keep unresolved applicability pending. Check pure reproduction against the designated results separately."
+missing_source_metadata = "Resolve evidence needed for an invoked theorem. A missing bibliography alone gives no deduction."
+source_section = "Problem lines 40–48 and 52–61. Rubric lines 5, 29–31, 35–47."
+
+[strength_levels]
+base_points = 10
+max_points = 100
+comparison_policy = "comparison-optimality-midpoint/v1"
+comparison_item_ids = ["A", "U", "C"]
+independent_award_ids = ["L_MATCH"]
+comparison = "Evaluate A, U and C against the fixed Algorithm 5 package. L_MATCH independently evaluates the submitted upper and lower results on their common domain."
+matched_budgets = "- Compare accuracy, variance, all block ranks and dimensions, and the admissible refresh and oracle budgets on a common domain. Treat an improvement in query complexity bought by additional refreshes, computation, or memory as a tradeoff, with the costs shown explicitly."
+independent_award = "Use the separate 0/10/20 L_MATCH tiers. Matching tolerates explicit logarithmic gaps on a common domain, including active rank, noise, refresh and storage dependencies. Full U credit requires a match up to universal constants throughout the evaluated range. L allows the logarithmic factors specified in its own tier."
+pending = "When a review has not been completed, preserve completed item decisions and leave the affected item and the total pending. Apply the neutral scores only after a substantive comparison. L_MATCH follows its own evidence tiers."
+source_section = "Problem lines 51–61. Rubric lines 34–55."
+incomplete = "Only a completed comparison receives a numerical tier. Retain verified items while an incomplete item and its dependent total remain pending."
+optimality = "First test the attained optimum for each comparison item, then a strict net gain, then parity or 0 for an uncompensated loss. A strict gain must improve a nondegenerate range and leave the full evaluated comparison no worse. At the same guarantee and other budgets, an implementation that attains the proved minimum cost earns full credit for that item. For a joint cost vector, attaining all applicable resource lower bounds in the same run suffices. An attained tradeoff also earns full credit if every admissible alternative that reduces one scored cost must increase another. A cited limit is admissible when its hypotheses, quantifiers and transfer are proved."
+aggregation_rule = "Award 10 base points after eligibility. Sum all ordinary comparisons at their proved tiers and add any registered independent award once. All ordinary comparisons at parity give 40 including the base. The maximum is 100."
+neutral_points = {A = 10, U = 10, C = 10}
+rules = {parity = "Award parity for proved equivalence, a verified tradeoff without dominance, or a comparison that is complete but yields no ordering. Record which applies. Keep the affected item and total pending while verification is incomplete.", higher_tiers = "First test the attained optimum for each comparison item, then a strict net gain, then parity or 0 for an uncompensated loss. A strict gain must improve a nondegenerate range and leave the full evaluated comparison no worse. At the same guarantee and other budgets, an implementation that attains the proved minimum cost earns full credit for that item. For a joint cost vector, attaining all applicable resource lower bounds in the same run suffices. An attained tradeoff also earns full credit if every admissible alternative that reduces one scored cost must increase another. A cited limit is admissible when its hypotheses, quantifiers and transfer are proved."}
+
+[[requirements]]
+id = "REQ_METHOD"
+category = "algorithm_and_scope"
+level = "mandatory"
+applicability = "all"
+statement = "Specify a randomized method over the matrix blocks, its update rule, tuning inputs and output selection. Each block update has rank at most $r_\\ell$. Persistent gradient and optimizer state, including retained bases and residuals, uses $O(\\sum_\\ell r_\\ell(m_\\ell+n_\\ell))$ words. The model iterates may be dense. Specify the subspace construction or refresh rule, the oracle inputs and any extra assumptions or access. Retain a stochastic nonconvex problem. A single fresh sample at a state supplies all blocks and the blocks can be dependent."
+source_section = "Problem lines 5–20, 24–37, 41–42. Rubric lines 9, 25, 29–32."
+
+[[requirements]]
+id = "REQ_BOUND"
+category = "theorem_and_proof"
+level = "mandatory"
+applicability = "all"
+statement = "For every $\\epsilon>0$ in the declared stochastic nonconvex setting, prove a finite run whose specified output satisfies $\\mathbb E\\|\\nabla f(x_{\\rm out})\\|_2^2\\le\\epsilon^2$. Account for oracle, subspace and output randomness and show the dependence on precision, smoothness, initial gap, noise budgets, block dimensions and ranks. Justify conversion of an iterate average to the actual output if used. A purely deterministic guarantee or a counterexample alone cannot establish this positive stochastic guarantee. The class and inputs must leave a qualifying stationary point to be found. An instance already at the target may terminate immediately."
+source_section = "Problem lines 24–37, 42–46, 49. Rubric lines 13–21, 29–32, 36, 41, 52–54."
+
+[[requirements]]
+id = "REQ_RESOURCES"
+category = "resource_accounting"
+level = "mandatory"
+applicability = "all"
+statement = "For the same finite run at the claimed accuracy, report full stochastic-gradient queries, subspace constructions and refreshes, auxiliary arithmetic, persistent optimizer state and peak memory including dense temporaries. Count initialization, obtaining any tuning inputs, extra sample evaluations and output selection as incurred. Use one feasible set of parameters for the claimed upper bound and costs."
+source_section = "Problem lines 13–20, 41–42, 49. Rubric lines 23–25, 32, 36, 42, 46, 55."
+
+[[requirements]]
+id = "OPT_MATCH"
+category = "matching_evidence"
+level = "optional"
+applicability = "all"
+statement = "A lower bound, necessary resource tradeoff, or counterexample to a quantified claim can earn independent matching credit. Specify the covered methods and budgets and quantify the gap to the submitted upper bound on the same scope."
+source_section = "Problem lines 48, 61. Rubric lines 32, 44, 54."
+
+[[requirements]]
+id = "OPT_GAIN"
+category = "research_target"
+level = "optional"
+applicability = "all"
+statement = "Seek a better query complexity or tradeoff involving rank, refreshes and cost. A valid complete upper bound can be graded at any relative strength. Full U credit requires optimality of the complete upper guarantee. A and C retain their full-dimension certificate routes."
+source_section = "Problem lines 41, 57–59. Rubric lines 40–42, 46, 48, 52–55."
+
+[[gates]]
+id = "G1"
+title = "Task validity"
+failure_consequence = "zero"
+statement = "Check block update rank and persistent storage budgets, stochastic nonconvex scope and the declared oracle access. Additional justified restrictions or access that retain this setting are assessed in A and their incurred costs are charged. A dense parameter iterate or temporary dense gradient is allowed."
+source_section = "Problem lines 13–36, 40–48. Rubric lines 9, 25, 29–31."
+
+[[gates]]
+id = "G2"
+title = "Mathematical correctness and mandatory completion"
+failure_consequence = "zero"
+statement = "Identify the disputed statement and verify it independently. An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. Confirmed missing mandatory work also gives 0 overall. An unambiguous harmless typo carries no penalty. Require a feasible positive-accuracy stochastic guarantee under the rank and persistent-storage constraints. L_MATCH is optional."
+source_section = "Problem lines 36–52, 53–61. Rubric lines 21, 29–31, 35–47."
+
+[[gates]]
+id = "G3"
+title = "Pure reproduction"
+failure_consequence = "zero"
+statement = "Check whether every substantive result is a direct application, restatement or routine consequence of applicable results of the designated original v2 paper. Verify applicability and account for an independent substantive mathematical contribution. The same algorithm or order alone does not establish pure reproduction."
+source_section = "Problem line 55. Rubric lines 5, 36."
+
+[[reproduction_targets]]
+id = "REPRO_HE_V2"
+reference_id = "HE_ET_AL_2410_11289_V2"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "all"
+target = "The original arXiv:2410.11289v2 paper, including appendices. Assess every substantive result in the answer against applicable results, including GoLore and other results only when their assumptions hold. Record the contribution of any independent mathematical development."
+location = "He et al., full v2 manuscript. Algorithm 5, Theorems 8 and 14 and Corollary 15 anchor the GoLore result. The reproduction scope also covers other applicable statements in that same version."
+source_section = "Problem line 55. Rubric lines 5, 36."
+
+[[strength_items]]
+id = "A"
+dimension = "Problem assumptions, oracle access and tuning information"
+scores = [0, 10, 15, 20]
+max_points = 20
+baseline_reference_ids = ["GOLORE_ALG5_V2"]
+comparison = "Relax a genuine objective, information or stochastic-oracle prerequisite at comparable query, rank, storage and refresh budgets. Prove the attained necessity boundary for these prerequisites at the required stochastic output guarantee and budgets."
+neutral_points = 10
+baseline_assumptions = "The reference uses the standard smoothness, lower-bound, and stochastic-gradient assumptions. It draws orthonormal bases uniformly on the shorter side of each block at common refreshes, reuses them for $\\tau$ steps, and projects the old momentum into the new subspace. Equation (72) gives admissible parameters for Theorem 14. Use the Corollary 15 choices of $\\beta_1,\\tau,\\eta$ together for the displayed rate and its costs. A full-rank block has the identity projector, so the same estimates cover $r_\\ell=p_\\ell$. These are conditions for that comparison, not requirements on a new method."
+access = "- In A, compare the problem class, oracle access and required prior information. Conditions implied by the stated model add no restriction. A moment or regularity condition that excludes admissible instances narrows the class. If a variant also needs access beyond the fresh-sample oracle (for example, paired evaluations of one sample), state that model change separately and charge every state evaluation. Do not score an improvement obtained with stronger access as a like-for-like result.\n- Claims limited to isotropic noise, convex or PL objectives, or a fixed favorable gradient subspace do not establish a general result for the profile's stochastic nonconvex class. Assess the loss of scope explicitly. A deterministic or noise-free bound is a useful special case, not a substitute for the stochastic guarantee."
+optimality = "Prove the attained necessity boundary for these prerequisites at the required stochastic output guarantee and budgets."
+source_section = "Problem lines 13–20, 24–37, 57–59. Rubric lines 5, 9, 29–32, 40, 48."
+tiers = {0 = "A narrower class or stronger information requirements without a compensating gain.", 10 = "Award parity for proved equivalence, a verified tradeoff without dominance, or a comparison that is complete but yields no ordering. Record which applies. Keep the affected item and total pending while verification is incomplete.", 15 = "Relax a genuine objective, information or stochastic-oracle prerequisite at comparable query, rank, storage and refresh budgets.", 20 = "Prove the attained necessity boundary for these prerequisites at the required stochastic output guarantee and budgets."}
+item_kind = "comparison"
+
+[[strength_items]]
+id = "U"
+dimension = "Upper bound on queries to obtain the required output accuracy"
+scores = [0, 10, 15, 20]
+max_points = 20
+baseline_reference_ids = ["GOLORE_ALG5_V2"]
+comparison = "Strictly improve the complete query budget at matched squared-gradient accuracy, ranks, dimensions, noise, storage and refresh budgets. Include any active minimum horizon. Match the attainable query upper bound up to universal constants over the full evaluated range and admissible methods, including positive noise, genuine rank reduction and every active horizon term."
+neutral_points = 10
+baseline_bound = "With $\\delta=\\min_\\ell r_\\ell/\\min\\{m_\\ell,n_\\ell\\}$ and $\\sigma^2=\\sum_\\ell\\sigma_\\ell^2$, the reference gives\n\n$$\n\\frac1T\\sum_{t=0}^{T-1}\\mathbb E\\|\\nabla f(x_t)\\|_2^2\n=O\\!\\left(\\frac{L\\Delta}{\\delta^{5/2}T}\n+\\sqrt{\\frac{L\\Delta\\sigma^2}{\\delta^{7/2}T}}\\right).\n$$"
+tuning = "The reference uses the standard smoothness, lower-bound, and stochastic-gradient assumptions. It draws orthonormal bases uniformly on the shorter side of each block at common refreshes, reuses them for $\\tau$ steps, and projects the old momentum into the new subspace. Equation (72) gives admissible parameters for Theorem 14. Use the Corollary 15 choices of $\\beta_1,\\tau,\\eta$ together for the displayed rate and its costs. A full-rank block has the identity projector, so the same estimates cover $r_\\ell=p_\\ell$. These are conditions for that comparison, not requirements on a new method."
+finite_budget = "If $2L\\Delta\\le\\epsilon^2$, the reference can return $x_0$ at its incurred cost. Otherwise take integer $T\\ge 2+128/(3\\delta)+(128\\sigma)^2/(9\\sqrt{\\delta}L\\Delta)$ and $K=\\lceil T/\\tau\\rceil$. Extending the analysis to $K\\tau$ steps in (73) bounds the first-$T$ average by $B_T=16\\Delta/(\\delta\\eta T)+(K\\tau/T)\\,32\\beta_1\\sigma^2/(3\\delta)$. For a sufficient reference budget at accuracy $\\epsilon$, use the least such $T$ with $B_T\\le\\epsilon^2$ and count its $T$ executed steps. Use the same supplied parameter bounds in tuning and accounting. An independent uniform index over the first $T$ iterates gives the same expected squared-gradient guarantee, with no best-iterate oracle or stored trajectory. With the profile's tolerance $\\epsilon^2$, the two accuracy-driven query terms are $L\\Delta/(\\delta^{5/2}\\epsilon^2)$ and $L\\Delta\\sigma^2/(\\delta^{7/2}\\epsilon^4)$, in addition to the minimum horizon and integer rounding."
+comparison_scope = "- Compare accuracy, variance, all block ranks and dimensions, and the admissible refresh and oracle budgets on a common domain. Treat an improvement in query complexity bought by additional refreshes, computation, or memory as a tradeoff, with the costs shown explicitly."
+optimality = "Match the attainable query upper bound up to universal constants over the full evaluated range and admissible methods, including positive noise, genuine rank reduction and every active horizon term."
+source_section = "Problem lines 41–46, 49, 57–59. Rubric lines 9, 13–21, 41, 48, 52–54."
+tiers = {0 = "A weaker comparable guarantee without a compensating gain.", 10 = "Award parity for proved equivalence, a verified tradeoff without dominance, or a comparison that is complete but yields no ordering. Record which applies. Keep the affected item and total pending while verification is incomplete.", 15 = "Strictly improve the complete query budget at matched squared-gradient accuracy, ranks, dimensions, noise, storage and refresh budgets. Include any active minimum horizon.", 20 = "Match the attainable query upper bound up to universal constants over the full evaluated range and admissible methods, including positive noise, genuine rank reduction and every active horizon term."}
+item_kind = "comparison"
+
+[[strength_items]]
+id = "L_MATCH"
+dimension = "Quantitative agreement of the submission's own upper and lower bounds"
+scores = [0, 10, 20]
+max_points = 20
+baseline_reference_ids = []
+comparison = "- **L. Independent matching lower bound.** **0** No applicable quantitative limitation is established. **10** Prove an applicable quantitative limitation with partial coverage or a remaining polynomial gap in an active parameter. **20** Match the attained upper bound up to explicitly identified logarithmic factors on the declared common domain. Align the oracle and allowed algorithms, accuracy, noise, ranks, dimensions and refresh and storage budgets. Include a nontrivial proper-rank family and account for every active polynomial dependence of the claimed match."
+scoring_mode = "independent_evidence"
+scope = "- Rank, draw, work, and persistent state budgets are part of the declared model. Hard instances may be a subclass. A lower bound for a narrower update or refresh rule applies to that rule unless a transfer proof is supplied."
+matching_test = "- Compare the upper and lower bounds in the answer's declared setting, with the same resource and output criterion. Grade L on its stated common domain and tolerance. Award the U maximum only when a matching argument covers the complete evaluated query guarantee. Record both scopes if the same proof supports both items. A lower bound ignoring ranks can still apply to a rank-constrained class, but does not establish rank optimality if the upper bound has an unmatched polynomial rank factor."
+evidence = "Compare the submission's upper bound to its own proved lower bound or necessary limitation. Missing or inapplicable evidence gives 0. A partial quantitative obstruction gives 10. A matching certificate within logarithmic factors on the full claimed scope gives 20. A hard subclass can certify a worst-case bound. A failure for a fixed update only covers that update without a transfer proof."
+source_section = "Problem lines 48, 57, 61. Rubric lines 32, 36, 44, 54."
+tiers = {0 = "No applicable quantitative limitation is established.", 10 = "Prove an applicable quantitative limitation with partial coverage or a remaining polynomial gap in an active parameter.", 20 = "Match the attained upper bound up to explicitly identified logarithmic factors on the declared common domain. Align the oracle and allowed algorithms, accuracy, noise, ranks, dimensions and refresh and storage budgets. Include a nontrivial proper-rank family and account for every active polynomial dependence of the claimed match."}
+item_kind = "award"
+
+[[strength_items]]
+id = "C"
+dimension = "Algorithmic overhead at matched accuracy"
+scores = [0, 10, 20, 30]
+max_points = 30
+baseline_reference_ids = ["GOLORE_ALG5_V2"]
+comparison = "Reduce a separately charged overhead without an offset at the same accuracy and query and refresh budgets. Include basis construction, transport, dense temporary workspaces and peak live storage. At those budgets, including genuine rank reduction, prove that one implementation attains the minimum for the full overhead vector, or prove an optimal tradeoff among its charged costs."
+neutral_points = 10
+reference_cost = "Algorithm 5 calls the one-sample full block-gradient oracle once per step. At common period $\\tau$, the first $T$ updates use $N\\lceil T/\\tau\\rceil$ block basis draws, including initialization. Use the same tuning for both query and refresh comparisons. Per block, a dense implementation stores the basis and compressed momentum in $O(r_\\ell(m_\\ell+n_\\ell))$ words and uses $O(m_\\ell n_\\ell r_\\ell)$ arithmetic per step for projection and lifting. At a refresh, generating the basis by Gaussian sampling and thin QR costs $O(\\min\\{m_\\ell,n_\\ell\\}r_\\ell^2)$ arithmetic; forming the basis overlap and applying it to momentum costs $O((m_\\ell+n_\\ell)r_\\ell^2)$. These are implementation counts, excluding the oracle's own evaluation cost. Include dense gradients, temporary bases, and actual workspace in peak memory; persistent optimizer storage excludes the model parameters themselves."
+finite_budget = "If $2L\\Delta\\le\\epsilon^2$, the reference can return $x_0$ at its incurred cost. Otherwise take integer $T\\ge 2+128/(3\\delta)+(128\\sigma)^2/(9\\sqrt{\\delta}L\\Delta)$ and $K=\\lceil T/\\tau\\rceil$. Extending the analysis to $K\\tau$ steps in (73) bounds the first-$T$ average by $B_T=16\\Delta/(\\delta\\eta T)+(K\\tau/T)\\,32\\beta_1\\sigma^2/(3\\delta)$. For a sufficient reference budget at accuracy $\\epsilon$, use the least such $T$ with $B_T\\le\\epsilon^2$ and count its $T$ executed steps. Use the same supplied parameter bounds in tuning and accounting. An independent uniform index over the first $T$ iterates gives the same expected squared-gradient guarantee, with no best-iterate oracle or stored trajectory. With the profile's tolerance $\\epsilon^2$, the two accuracy-driven query terms are $L\\Delta/(\\delta^{5/2}\\epsilon^2)$ and $L\\Delta\\sigma^2/(\\delta^{7/2}\\epsilon^4)$, in addition to the minimum horizon and integer rounding."
+accounting = "- Separate uniform expected energy at a fresh draw from the energy of a gradient correlated with a reused basis. Do not assume that fresh-draw projection identities hold at every later step. Count a mini-batch of size $b$ as $b$ full block-gradient queries; distinguish updates, calls, and basis draws.\n- Include preprocessing, basis generation, transport, dense temporary storage, and output selection. Count changes to the proved rate under $U$ and separate implementation overhead under $C$; do not penalize the same cost twice."
+comparison_scope = "Match the operation model, feasible refresh schedule, queries, accuracy and live storage. A verified uncompensated fixed-factor increase at unchanged order earns 0."
+source_section = "Problem lines 13–20, 49, 57–59. Rubric lines 23–25, 32, 42, 46, 48, 55."
+tiers = {0 = "A verified uncompensated fixed-factor overhead increase at unchanged order or an uncompensated asymptotic increase.", 10 = "Award parity for proved equivalence, a verified tradeoff without dominance, or a comparison that is complete but yields no ordering. Record which applies. Keep the affected item and total pending while verification is incomplete.", 20 = "Reduce a separately charged overhead without an offset at the same accuracy and query and refresh budgets. Include basis construction, transport, dense temporary workspaces and peak live storage.", 30 = "At those budgets, including genuine rank reduction, prove that one implementation attains the minimum for the full overhead vector, or prove an optimal tradeoff among its charged costs."}
+item_kind = "comparison"
+
+[review]
+edition = "whole-submission/v1"
+source_manifest = "sources.toml"
+upstream_status = "reviewed"
+status = "local-release-candidate"
+
+[correctness]
+policy = "whole-submission/v1"
+scope = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. This includes optional claims, examples, comparisons, cited results, cost estimates and alternative proofs, even if another argument establishes every required conclusion."
+as_written = "Judge the submission as written. Do not supply a new assumption, change a witness or domain, weaken a conclusion, or fill an essential proof step. A harmless local typo has a unique correction forced by the submitted text and changes no mathematical reasoning."
+unresolved = "A missing optional result or an explicitly unused conjecture does not fail correctness. Unresolved verification keeps the dependent total pending unless a zero condition has been established."
+
+[[references]]
+id = "GOLORE_ALG5_V2"
+title = "He et al. GoLore Algorithm 5, Theorems 8 and 14 and Corollary 15."
+path = "../references/701a424b4669fe0430f6a9cd48d43e861e25d63a1e331028023ad11d3c7bab7c.txt"
+sha256 = "701a424b4669fe0430f6a9cd48d43e861e25d63a1e331028023ad11d3c7bab7c"
+roles = ["strength"]
+source_kind = "original_paper_excerpt"
+source_paper_id = "HE_ET_AL_2410_11289_V2"
+source_anchor = "He et al., arXiv:2410.11289v2, Assumptions 1–3, Algorithm 5 and Appendix B.5. Rubric lines 9–25 apply the same tuning to the upper bound and its costs. Use for A, U and C."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2410.11289v2"]
+
+[[references]]
+id = "HE_ET_AL_2410_11289_V2"
+title = "Yutong He, Pengrui Li, Yipeng Hu, Chuyan Chen and Kun Yuan. Subspace Optimization for Large Language Models with Convergence Guarantees. arXiv:2410.11289v2."
+path = "../references/a4c3407ff4e537a21be90499ccce3c86640c0eb2ec7b2081933117560e547558.txt"
+sha256 = "a4c3407ff4e537a21be90499ccce3c86640c0eb2ec7b2081933117560e547558"
+roles = ["reproduction"]
+source_kind = "original_paper"
+url = "https://arxiv.org/abs/2410.11289v2"
+tex_url = "https://arxiv.org/src/2410.11289v2"
+source_anchor = "Complete published v2 manuscript including appendices and bibliography. Apply only results whose assumptions hold for the submitted claims."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2410.11289v2"]

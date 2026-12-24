@@ -1,0 +1,33 @@
+task_id = "time_varying_convex_tracking_guarantees"
+spec_id = "Q38-whole-submission-v1-public-designated-v1"
+title = "Convex Decentralized Stochastic Optimization over Time-Varying Networks"
+question = "Q38"
+rubric_version = "Q38-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "7a6fbe94b61b72afa83c9718e55e7c2aefe631dd61b871e8aacf9c71e82e8ba4"
+rubric_path = "rubric.md"
+rubric_sha256 = "ec77cc8b5b195a8c37814277cca52b55b8a339d1aa70d32df205e6bed59fcb7e"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "96e3542e6efaa0607ced73be8b582b23ed98f36c0c3689e91c22a4518a45f1b5"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "0bdc2959c676c904e2ce95611dc735f3fc08926e3c03fa50ff759d19ae388696"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "SGT"
+title = "Sulaiman A. Alghunaim, Stochastic Gradient Tracking over Time-Varying Networks: One-Step Lyapunov Analysis, arXiv:2608.16271v1"
+roles = ["reproduction", "strength"]
+source_anchor = "The sole reproduction paper is arXiv:2608.16271v1. For strength use (7a)–(7b), convex Theorem 2 (35)–(36), Appendices B.7–B.8, and Corollary 3 only on its tuning domain."
+source_section = "Rubric lines 12, 18, 20, 22, 71, 73, 75, 142."
+url = "https://arxiv.org/abs/2608.16271v1"
+comparison_scope = "Updates (7a)–(7b), convex Theorem 2, inequalities (35)–(36), Appendices B.7–B.8, and Corollary 3 only on its tuning domain."
+path = "../references/8b3eefc235b8efbccfd6ef37a06dfa4e1c6bd58153fa78776700ffe831815118.txt"
+sha256 = "8b3eefc235b8efbccfd6ef37a06dfa4e1c6bd58153fa78776700ffe831815118"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2608.16271v1; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2608.16271v1"
+reproduction_scope = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2608.16271v1"]

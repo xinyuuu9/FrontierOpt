@@ -1,0 +1,242 @@
+schema_version = "frontieropt-evaluation-spec/v1"
+spec_id = "Q09-whole-submission-v1-public-designated-v1"
+task_id = "decentralized_muon"
+title = "Decentralized Matrix Optimization with Muon Updates"
+rubric_version = "Q09-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+question = "Q09"
+math_policy = "whole-submission/v1"
+reproduction_policy = "public-designated/v1"
+
+[sources]
+problem = {path = "problem.md", role = "canonical_problem", sha256 = "6b918e508aa0cd4f5115eacc6f40bcbfa5f02be682e073f3411e7776fb58bd89"}
+rubric = {path = "rubric.md", role = "expert_evaluation_policy", sha256 = "8ba1ba9b44be4e21ee55f878b6a856abc4216583bdc0d6d682d177c48a0868bd"}
+
+[completion]
+all_of = ["REQ_ASSUMPTIONS", "REQ_ACCESS", "REQ_MUON_UPDATE", "REQ_RESOURCE_BUDGETS", "REQ_BOUNDS", "REQ_VANISHING", "REQ_CONSENSUS", "REQ_DIMENSION", "REQ_JOINT_CERTIFICATE", "REQ_INPUTS", "REQ_PROOFS"]
+any_of_groups = []
+
+[external_result_policy]
+citation_version = "If only the citation version is missing, record a reminder with no effect on completeness, eligibility, or points. Check the hypotheses, conclusion, and any conversion the submitted claim relies on. A confirmed substantive misapplication gives a total of 0. If essential mathematical applicability cannot yet be verified, keep that claim pending verification."
+citation_priority = "low"
+policy = "Check the relevant hypotheses, conclusion, conversions and attribution for each external result. A confirmed substantive error in any comparison gives a total of 0. A missing citation version alone is advisory."
+
+[strength_levels]
+comparison_policy = "comparison-optimality-midpoint/v1"
+rules = "After the base score, grade A, B1, B2, C1, C2 and C3 separately in the units of rubric §2. All six parity scores sum to 30. All six maxima sum to 90. Use the aligned execution and the registered basic DeMuon comparison in §3."
+comparison = "First credit an attained and proved row-wide optimum, including a minimum cost or an optimal cost tradeoff. Otherwise credit a strict net gain over a nontrivial range with no offset on the matched domain. A constant-only change earns parity. A confirmed substantive error in an optional claim also gives a total of 0."
+incomplete = "Distinguish demonstrated equivalence, a proved tradeoff without dominance, and no ordering after completed comparison. Each earns the registered neutral score. Pending verification leaves the affected row and total pending."
+scores = {STR_ASSUMPTIONS = [0, 10, 20, 30], STR_STATIONARITY = [0, 5, 10, 15], STR_CONSENSUS = [0, 5, 10, 15], STR_ORACLE = [0, 3.3333333333333335, 6.666666666666667, 10], STR_COMMUNICATION = [0, 3.3333333333333335, 6.666666666666667, 10], STR_COMPUTATION_MEMORY = [0, 3.3333333333333335, 6.666666666666667, 10]}
+
+[[requirements]]
+id = "REQ_ASSUMPTIONS"
+category = "problem_class"
+level = "mandatory"
+applicability = "all"
+statement = "Handle the full stated class: nonconvex heterogeneous local objectives, average objective bounded below, spectral-to-nuclear smoothness, adaptive causal unbiased stochastic-gradient errors with an unconditional second-moment bound and arbitrary within-stage cross-agent dependence, and primitive doubly stochastic directed mixing with lambda<1."
+evidence_expectation = "State assumptions and use them in proofs."
+source_section = "problem.md §1; rubric.md §3"
+
+[[requirements]]
+id = "REQ_ACCESS"
+category = "oracle_network"
+level = "mandatory"
+applicability = "all"
+statement = "Each agent accesses only its local objective, uses causal local oracle information and directed-edge messages, starts from common initialization, and initially knows only incident mixing weights and may acquire further information by paid causal transmissions over permitted edges."
+evidence_expectation = "Complete algorithm specification respecting measurability and directed communication."
+source_section = "problem.md §2"
+
+[[requirements]]
+id = "REQ_MUON_UPDATE"
+category = "algorithm"
+level = "mandatory"
+applicability = "all"
+statement = "Preserve exact matrix-sign direction and satisfy the averaged update bar X^(k+1)=bar X^(k)-eta_k/N sum_i msgn(H_i^(k)). Use a shared strictly positive step size and construct each local first-order proxy from the information available at its agent."
+evidence_expectation = "Explicit construction and proof of the averaged identity."
+source_section = "problem.md §2"
+
+[[requirements]]
+id = "REQ_RESOURCE_BUDGETS"
+category = "resources"
+level = "mandatory"
+applicability = "all"
+statement = "Use O(1) oracle queries per agent and O(1) one-hop communication rounds per iteration, with all messages together carrying O(mn) scalars per directed edge per communication round, with constants independent of horizon, problem size, and network. Count initialization, inner work, waiting, and global aggregation in K and resource totals."
+evidence_expectation = "Report per-agent and total oracle counts, sequential rounds, per-edge and network message volume, and per-agent cumulative arithmetic and peak memory."
+source_section = "problem.md §2"
+
+[[requirements]]
+id = "REQ_BOUNDS"
+category = "convergence"
+level = "mandatory"
+applicability = "all"
+statement = "Derive explicit finite-time upper bounds for S_K=(1/K)sum_{k<K} E||bar g^(k)||_* and C_K=max_{k<K}||D^(k)||."
+evidence_expectation = "Display complete bounds with parameter dependence and validity thresholds."
+source_section = "problem.md §3"
+
+[[requirements]]
+id = "REQ_VANISHING"
+category = "convergence"
+level = "mandatory"
+applicability = "all"
+statement = "Give horizon-dependent parameter choices for which both S_K and C_K vanish as K tends to infinity, with convergence rates covering the entire stated class."
+evidence_expectation = "State tuning family and rates."
+source_section = "problem.md §3"
+
+[[requirements]]
+id = "REQ_CONSENSUS"
+category = "convergence"
+level = "mandatory"
+applicability = "all"
+statement = "The consensus bound must be deterministic and hold almost surely."
+evidence_expectation = "Proof establishes the required uniform almost-sure bound."
+source_section = "problem.md §3; rubric.md §1"
+
+[[requirements]]
+id = "REQ_DIMENSION"
+category = "convergence"
+level = "mandatory"
+applicability = "all"
+statement = "Neither upper bound may contain explicit dimension factors beyond noise and initialization quantities."
+evidence_expectation = "Inspect displayed bounds."
+source_section = "problem.md §3"
+
+[[requirements]]
+id = "REQ_JOINT_CERTIFICATE"
+category = "complexity"
+level = "mandatory"
+applicability = "all"
+statement = "From one admissible horizon-dependent tuning family and the finite-time bounds, derive a certified sufficient K_cert(epsilon_s,epsilon_c) for both target inequalities. Report the corresponding per-agent and total oracle counts, sequential rounds, per-edge and network message volume, and per-agent cumulative arithmetic and peak memory."
+evidence_expectation = "Verify the joint horizon at both accuracies and the query, communication, arithmetic and peak storage counts for the actual execution, including all initialization and internal operations."
+source_section = "problem.md §3"
+
+[[requirements]]
+id = "REQ_INPUTS"
+category = "tuning"
+level = "mandatory"
+applicability = "all"
+statement = "Distinguish scalar bounds declared as algorithm inputs from analysis-only quantities in certificates. Exact nonlocal function or gradient evaluations are unavailable. A sufficient certified horizon is required. An observable stopping rule is optional and must use admissible information if supplied."
+evidence_expectation = "Identify declared inputs and analysis-only terms."
+source_section = "problem.md §2-3"
+
+[[requirements]]
+id = "REQ_EXTERNAL_RESULTS"
+category = "provenance"
+level = "optional"
+applicability = "external_results"
+applicability_condition = "Whenever an external theorem, lemma, algorithm, bound, or lower-bound result is used in submission.tex."
+statement = "Identify source, relevant assumptions and conclusion, applicability and conversions, and distinguish imported material from the submission's proof."
+evidence_expectation = "Per-result citation applicability record."
+source_section = "problem.md §3"
+
+[[requirements]]
+id = "REQ_PROOFS"
+category = "proof"
+level = "mandatory"
+applicability = "all"
+statement = "Provide complete algorithm specifications and proofs. A standard lemma may be invoked by stating the relevant hypotheses and conclusion and justifying its applicability or conversion."
+evidence_expectation = "Give complete proofs of both guarantees and of their costs. A standard lemma may be invoked by stating the relevant hypotheses and conclusion and justifying its applicability or conversion."
+source_section = "problem.md §3"
+
+[[gates]]
+id = "G1"
+name = "mathematical_correctness_and_compliance"
+condition = "No confirmed substantive mathematical error or unmet mandatory requirement; correct complete algorithm and proofs cover the full class, both vanishing bounds, and all required costs. A confirmed substantive error in any comparison gives a total of 0."
+failure_effect = "total_score=0"
+rubric_section = "rubric.md §1"
+
+[[gates]]
+id = "G2"
+name = "external_result_applicability"
+condition = "Check the source, assumptions, conclusions, applicability and conversions of external results. An imported result used to establish the required joint guarantee or cost bound must be valid, or the submission must independently prove that result."
+failure_effect = "total_score=0 for a confirmed substantive misapplication anywhere"
+rubric_section = "problem.md §3; rubric.md §1"
+
+[[gates]]
+id = "G3"
+name = "pure_reproduction"
+condition = "DeMuon arXiv:2510.01377v2 is the sole reproduction reference. Identify whether it covers all substantive mathematical results before assigning zero for pure reproduction."
+failure_effect = "total_score=0 if confirmed pure reproduction"
+rubric_section = "problem.md §4; rubric.md §1"
+
+[[reproduction_targets]]
+id = "REPRO_SUBMITTED_CLAIMS"
+reference_id = "REF_DECENTRALIZED_MUON_1"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "all"
+target = "Determine whether every substantive algorithm, guarantee, parameter choice and cost claim actually made in the submission is covered by an applicable result in DeMuon v2 or follows by routine specialization, weakening or cost conversion. Compare the submitted claims with the implied claims on the same scope. Cite each claim and the corresponding exact reference passage. Any substantive claim outside the whole reference must be identified in the whole-candidate scan. A reference result or limitation absent from the submission is irrelevant to this coverage test."
+location = "Whole designated paper, including the proofs and appendices on the submitted domain."
+
+[[strength_items]]
+id = "STR_ASSUMPTIONS"
+dimension = "assumptions_and_tuning_information"
+baseline = "Basic DeMuon full task class and tuning inputs in rubric §3, Assumptions. The initial stacked-gradient norm is an analysis quantity."
+comparison = "10 at parity. Award 20 for an uncompensated strict enlargement of the guaranteed class or reduction of required tuning information at the same guarantee and resources. Award 30 for achieving a sufficient and necessarily weakest boundary covering comparable replacements. The mandatory theorem includes dependent same-stage noise."
+source_section = "problem.md §4 and rubric.md §2–3"
+
+[[strength_items]]
+id = "STR_STATIONARITY"
+dimension = "complete_stationarity_bound"
+baseline = "S_K ≤ A K^(−1/4) + B K^(−1/2) for K ≥ K₀, with the complete coefficients, initialization and transient in rubric §3, Bounds."
+comparison = "5 at parity. Award 10 for a strict gain in the complete stationarity estimate or its validity threshold without offset, with compatible tuning for consensus and the joint targets. Award 15 for an attained matching all-method limit on the full stationarity estimate, parameters and domain."
+source_section = "problem.md §4 and rubric.md §2–3"
+
+[[strength_items]]
+id = "STR_CONSENSUS"
+dimension = "complete_uniform_consensus_bound"
+baseline = "C_K ≤ D K^(−3/4) for K ≥ K₀, deterministic and almost sure, with the coefficient and threshold in rubric §3, Bounds."
+comparison = "5 at parity. Award 10 for a strict gain in the complete uniform consensus estimate or its validity threshold without offset, with compatible tuning for stationarity and the joint targets. Award 15 for an attained matching all-method limit on the full deterministic almost-sure consensus estimate, parameters and domain."
+source_section = "problem.md §4 and rubric.md §2–3"
+
+[[strength_items]]
+id = "STR_ORACLE"
+dimension = "oracle_queries"
+baseline = "K_ref queries per agent and N K_ref total at the joint targets in rubric §3, Algorithmic costs."
+comparison = "Compare the actual per-agent and network-wide queries at both accuracies on one run, including setup, waiting and inner operations. Award 10/3 at parity, 20/3 for a strict net saving and 10 for the proved attained minimum vector or an attained optimal tradeoff over all admissible implementations with matched other budgets. Use the independently proved tier if a partial lower bound does not cover the vector."
+source_section = "problem.md §4 and rubric.md §2–3"
+
+[[strength_items]]
+id = "STR_COMMUNICATION"
+dimension = "communication"
+baseline = "2K_ref sequential one-hop rounds, 2mn K_ref scalars per edge and 2|E_W|mn K_ref in total at the joint targets in rubric §3, Algorithmic costs."
+comparison = "Compare sequential one-hop rounds, per-edge volume and network-wide volume at both accuracies on one run, including setup, relays and internal rounds. Award 10/3 at parity, 20/3 for a strict net saving and 10 for the proved attained minimum vector or an attained optimal tradeoff over all admissible implementations with matched other budgets. Use the independently proved tier if a partial lower bound does not cover the vector."
+source_section = "problem.md §4 and rubric.md §2–3"
+
+[[strength_items]]
+id = "STR_COMPUTATION_MEMORY"
+dimension = "computation_and_memory"
+baseline = "O(K_ref[mnr+(1+d_i^in)mn]+mn) cumulative arithmetic and O(mn+d_i^in+d_i^out) peak storage per agent under the common exact dense-SVD and streaming model in rubric §3, Algorithmic costs."
+comparison = "Compare cumulative arithmetic and peak live storage per agent in the same execution at both accuracies, including initialization. Award 10/3 at parity, 20/3 for a strict net saving and 10 for the proved attained minimum vector or an attained optimal tradeoff over all admissible implementations with matched other budgets. Use the independently proved tier if a partial lower bound does not cover the vector."
+source_section = "problem.md §4 and rubric.md §2–3"
+
+[[pending]]
+id = "PENDING_1"
+reason = "The supplied rubric does not specify additional named gate identifiers beyond the zero-score conditions; G1-G3 are mapped to correctness/compliance, external-result applicability, and pure-reproduction checks."
+
+[[pending]]
+id = "PENDING_2"
+reason = "No explicit item-level reference locations for endpoint cost formulas are supplied because the reference states that endpoint costs are undefined."
+
+[review]
+edition = "whole-submission/v1"
+source_manifest = "sources.toml"
+upstream_status = "reviewed"
+status = "local-release-candidate"
+
+[correctness]
+policy = "whole-submission/v1"
+scope = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. This includes optional claims, examples, comparisons, cited results, cost estimates and alternative proofs, even if another argument establishes every required conclusion."
+as_written = "Judge the submission as written. Do not supply a new assumption, change a witness or domain, weaken a conclusion, or fill an essential proof step. A harmless local typo has a unique correction forced by the submitted text and changes no mathematical reasoning."
+unresolved = "A missing optional result or an explicitly unused conjecture does not fail correctness. Unresolved verification keeps the dependent total pending unless a zero condition has been established."
+
+[[references]]
+id = "REF_DECENTRALIZED_MUON_1"
+role = ["reproduction", "strength"]
+path = "../references/8387786410e9c668918d5b4f75849c8196a49d01c4dd85d2b0f60f566faa4e32.txt"
+version = "arXiv:2510.01377v2"
+sha256 = "8387786410e9c668918d5b4f75849c8196a49d01c4dd85d2b0f60f566faa4e32"
+roles = ["reproduction", "strength"]
+title = "DeMuon"
+url = "https://arxiv.org/abs/2510.01377v2"
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2510.01377v2"]

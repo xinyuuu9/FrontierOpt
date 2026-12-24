@@ -1,0 +1,156 @@
+schema_version = "frontieropt-evaluation-spec/v1"
+spec_id = "Q33-whole-submission-v1-public-designated-v1"
+task_id = "stochastic_fixed_penalty_localization"
+title = "Finite-horizon localization of a stochastic linearized augmented Lagrangian method"
+rubric_version = "Q33-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+question = "Q33"
+math_policy = "whole-submission/v1"
+reproduction_policy = "public-designated/v1"
+
+[sources]
+problem = {path = "problem.md", role = "canonical_problem", sha256 = "d004fa79a237a6761ca2eb661ace6ac50034064ca2bcaac3fd6a0fa1f16fb717"}
+rubric = {path = "rubric.md", role = "expert_evaluation_policy", sha256 = "8e0c0426200f8d120365506ca14830e07b734ae0764267729399d1fb3aecabf5"}
+
+[completion]
+all_of = ["REQ_STOPPED_ATTEMPT", "REQ_JOINT_SURVIVAL", "REQ_SINGLE_ATTEMPT_COST"]
+any_of_groups = []
+
+[external_result_policy]
+citation_version = "If only the citation version is missing, record a reminder with no effect on completeness, eligibility, or points. Check the hypotheses, conclusion, and any conversion the submitted claim relies on. A confirmed material misapplication of a cited result is a mathematical error. If essential mathematical applicability cannot yet be verified, keep that claim pending verification."
+target_supporting_external_result = "Check every imported premise, conversion, hypothesis and conclusion against the use claimed in the submission. A confirmed substantive misapplication anywhere gives a total of 0. Keep unresolved applicability pending. Check pure reproduction against the designated results separately."
+
+[strength_levels]
+base_points = 10
+max_points = 100
+comparison = "An eligible submission receives 10 base points plus its actual item scores, up to 100. Check an attained full-item optimum first, then a strict net improvement. Check the submitted result and any imported necessity or lower-bound theorem on their common class, information, parameter range, output and budgets. A completed comparison at parity gives 40 overall when the regular items are all at parity and no independent award is claimed."
+comparison_policy = "comparison-optimality-midpoint/v1"
+comparison_item_ids = ["A", "B", "C"]
+independent_award_ids = []
+neutral_points = {A = 10, B = 10, C = 10}
+
+[[requirements]]
+id = "REQ_STOPPED_ATTEMPT"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Specify the prescribed fixed-parameter primal and multiplier updates, estimator, sampling history, initialization, and measurable X_delta with implementable exit test. At fixed admissible risk and data use the same instance, fixed method parameters and safeguard for arbitrarily large horizons. Justify local regularity through the exit-triggering step."
+source_section = "Problem lines 16, 18, 20–26, 28, 30, 32. Rubric lines 7, 9–13, 15, 32, 34, 36."
+
+[[requirements]]
+id = "REQ_JOINT_SURVIVAL"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "On one attempt prove horizon-wide exit probability at most δ and an explicit vanishing conditional mean-square population residual on survival, at independent J uniform over 2,…,K. Track horizon, risk, initialization, local constants and noise."
+source_section = "Problem lines 32–33. Rubric lines 17, 19–24, 26, 34, 36."
+
+[[requirements]]
+id = "REQ_SINGLE_ATTEMPT_COST"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "For every target 0<ε<1 give a sufficient horizon for conditional squared residual at most ε² and counts through completion or exit for that same tuning: initial and sample gradients including paired samples, exact deterministic calls, solves, tests and estimator or safeguard overhead. State cost guarantee type and justify any imported result."
+source_section = "Problem lines 34, 36. Rubric lines 28, 32, 34, 36, 50."
+
+[[requirements]]
+id = "OPT_SCOPE"
+category = "optional_or_permitted"
+level = "optional"
+applicability = "all"
+statement = "Restarts and dimension-wide optimality are optional."
+source_section = "Problem lines 40–42. Rubric lines 44–46. See the mathematical route and the source sections for the relevant requirements."
+
+[[gates]]
+id = "G1"
+title = "Validity within the problem and its allowed scope"
+statement = "Check the stated mathematical setting and the declared oracle, assumptions and access model against the mandatory requirements. Apply the rubric’s permitted restrictions and conditional routes."
+failure_consequence = "zero"
+source_section = "See the mandatory requirements and their paired problem and rubric anchors."
+
+[[gates]]
+id = "G2"
+title = "Correctness and mandatory completion"
+statement = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. Missing mandatory content and confirmed pure reproduction also give 0. An unfinished check leaves the affected item and total pending."
+failure_consequence = "zero"
+source_section = "Problem line 40. Rubric line 32. See the requirements for the selected route."
+
+[[gates]]
+id = "G3"
+title = "Pure reproduction of designated results"
+statement = "Apply the pure-reproduction gate only to the designated results listed in reproduction_targets, taken together. An independently established substantive contribution prevents a pure-reproduction zero. Resolve material uncertainty before assigning a final score."
+failure_consequence = "zero"
+source_section = "Rubric lines 5, 26, 28, 32."
+
+[[reproduction_targets]]
+id = "REPRO_LFW"
+reference_id = "LFW"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "conditional"
+applicability_condition = "A substantive submitted claim may follow from a designated result in this source, alone or in combination with another designated result. An unresolved correspondence remains uncertain."
+target = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics. Attribute covered claims on the actual assumptions and outputs. Check all substantive claims against the designated set, including independent contributions and nonroutine transfers. Use the frozen text for evidence."
+location = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+source_section = "Rubric lines 5, 26, 28, 32."
+
+[[strength_items]]
+id = "A"
+dimension = "Local assumptions and information"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = "Admissible local problem, oracle, initialization, safeguard geometry and available information. 0 for an uncompensated loss in the scored quantity. 10 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20 for strictly enlarged coverage or less prior information with matched guarantees and no new restriction. 30 for a proved necessary boundary for the attained guarantee against all comparable relaxations, or proof of reaching the prespecified maximal class when full coverage is the express criterion. Merely working on the reference class establishes parity."
+source_section = "Problem lines 40–42. Rubric line 44 (scored item A). Rubric lines 7, 9–13, 15, 40, 48, 50, 52, 54 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references LFW. Use the specified comparison scope and conversions in rubric.md, including line 44."
+neutral_points = 10
+
+[[strength_items]]
+id = "B"
+dimension = "Joint exit probability and conditional stationarity"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = "Exit probability over the whole horizon and conditional mean-square stationarity on survival for the same attempt and tuning, with its independently drawn output index. 0 for an uncompensated loss in the scored quantity. 10 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20 for a strict gain in the complete item on an identified nontrivial regime without deterioration elsewhere. 30 for an attained sharp limit for the complete stated quantity, with all applicable parameters, outputs, methods and budgets matched."
+source_section = "Problem lines 40–42. Rubric line 45 (scored item B). Rubric lines 17, 19–24, 26, 40, 48, 50, 52, 54 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references LFW. Use the specified comparison scope and conversions in rubric.md, including line 45."
+neutral_points = 10
+
+[[strength_items]]
+id = "C"
+dimension = "Work of one stopped attempt"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = "All charged work for one stopped attempt through exit at matched risk and conditional accuracy, including checkpoints, paired queries, solves and membership tests. 0 for an uncompensated loss in the scored quantity. 10 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20 for a strict net saving in the complete resource vector at the same guarantee. 30 for an attained minimum over admissible implementations or a proved optimal tradeoff for the complete cost vector."
+source_section = "Problem lines 40–42. Rubric line 46 (scored item C). Rubric lines 28, 40, 48, 50, 52, 54 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references LFW. Use the specified comparison scope and conversions in rubric.md, including line 46."
+neutral_points = 10
+
+[review]
+edition = "whole-submission/v1"
+source_manifest = "sources.toml"
+upstream_status = "reviewed"
+status = "local-release-candidate"
+
+[correctness]
+policy = "whole-submission/v1"
+scope = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. This includes optional claims, examples, comparisons, cited results, cost estimates and alternative proofs, even if another argument establishes every required conclusion."
+as_written = "Judge the submission as written. Do not supply a new assumption, change a witness or domain, weaken a conclusion, or fill an essential proof step. A harmless local typo has a unique correction forced by the submitted text and changes no mathematical reasoning."
+unresolved = "A missing optional result or an explicitly unused conjecture does not fail correctness. Unresolved verification keeps the dependent total pending unless a zero condition has been established."
+
+[[references]]
+id = "LFW"
+title = "Benqi Liu, Kangkang Deng, Zichen Wang and Zaiwen Wen, A Fixed-Penalty Linearized Augmented Lagrangian Method with Classical Multiplier Updates, arXiv:2608.19847v1"
+roles = ["reproduction", "strength"]
+source_anchor = "Only the v1 paper. All three strength dimensions use Theorem 3.7 with §§2.1–2.3 and §3. Theorem 3.6 assumes containment and Corollary 3.8 adds independent restarts; neither alone certifies the required single attempt."
+source_section = "Rubric lines 5, 26, 28, 32."
+url = "https://arxiv.org/abs/2608.19847v1"
+comparison_scope = "Theorem 3.7 and its setting in §§2.1–2.3 and §3, for a single attempt; conditional Theorem 3.6 and independent restarts in Corollary 3.8 alone do not supply the target."
+path = "../references/de8e3c7e743f5bbf26a73da1f345e25968b310b78030fff2235f225c3a6dfae4.txt"
+sha256 = "de8e3c7e743f5bbf26a73da1f345e25968b310b78030fff2235f225c3a6dfae4"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2608.19847v1; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2608.19847v1"
+reproduction_scope = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2608.19847v1"]

@@ -1,0 +1,52 @@
+task_id = "activation_subspace_zeroth_order"
+spec_id = "Q08-whole-submission-v1-public-designated-v1"
+title = "Scalar-Query Stationarity in a Fixed Matrix Subspace"
+question = "Q08"
+rubric_version = "Q08-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "1f33e8df47abbea628ef1bd508e51a293a3fc1de77bd94d7fb2acf1f30a17b70"
+rubric_path = "rubric.md"
+rubric_sha256 = "271c4792382e4f6507a970cd57d0ffcf34cc8729be1c57fc0ad7d35412566670"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "ffef654f7428c086bbc2ad1f81bfdb733ac253a7eecd7c9c66197f988e87fcca"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "f7699341031ec5ecc8e702fb4bbb625d91b5ae3b3b32ae7078a04c067a18c53a"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "REF_ACTIVATION_SUBSPACE_ZEROTH_ORDER_1"
+roles = ["reproduction", "strength"]
+path = "../references/dc6fe0ed8ee9f00501b9ca4e36754da43716f1e04b8c0ab9f3fa2ce9813a58de.txt"
+source_section = "Fixed References"
+sha256 = "dc6fe0ed8ee9f00501b9ca4e36754da43716f1e04b8c0ab9f3fa2ce9813a58de"
+title = "ZO-Act: Efficient Zeroth-Order Fine-Tuning via One-Shot Activation-Informed Low-Rank Subspaces"
+version = "arXiv:2607.01125v1"
+url = "https://arxiv.org/abs/2607.01125v1"
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2607.01125v1"]
+
+[[references]]
+id = "REF_ACTIVATION_SUBSPACE_ZEROTH_ORDER_2"
+roles = ["reproduction", "strength"]
+path = "../references/7831958b5d6caf1c49d2a77028a3db7dbbc99c38fecb606dfd51875347a46470.txt"
+source_section = "Fixed References"
+sha256 = "7831958b5d6caf1c49d2a77028a3db7dbbc99c38fecb606dfd51875347a46470"
+title = "On Global Joint Lower Bounds in Zeroth-Order Nonconvex Optimization"
+version = "arXiv:2610.19652v1"
+url = "https://arxiv.org/abs/2610.19652v1"
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2610.19652v1"]
+
+[[references]]
+id = "REF_ACTIVATION_SUBSPACE_ZEROTH_ORDER_3"
+roles = ["reproduction", "strength"]
+path = "../references/a73106dd351bef248c19914f62e7eeea463a07d6277ea0bcc68c68b0aa7fd6a2.txt"
+source_section = "Fixed References"
+sha256 = "a73106dd351bef248c19914f62e7eeea463a07d6277ea0bcc68c68b0aa7fd6a2"
+title = "Ghadimi and Lan (2013), Section 3, Theorem 7(a)"
+version = "arXiv:1309.5549v1"
+url = "https://arxiv.org/abs/1309.5549v1"
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/1309.5549v1"]

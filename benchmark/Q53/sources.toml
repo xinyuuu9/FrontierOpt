@@ -1,0 +1,33 @@
+task_id = "variable_parameter_gradient_guarantees"
+spec_id = "Q53-whole-submission-v1-public-designated-v1"
+title = "Variable-Parameter Gradient Methods for Smooth Strongly Convex Optimization"
+question = "Q53"
+rubric_version = "Q53-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "8cca961d5743519608c721b11ccc11d794ac676f26e6785882bbefbdbfc66b7f"
+rubric_path = "rubric.md"
+rubric_sha256 = "ee693fa81f36883feff356a421f7b62147293117db4de82f119214aabb141c98"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "285c008f4e50fecc9fb30b5c630f01aacf634e5ab0b46b5c2f9942913efb2c40"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "9fe6a9694146b3e95bdfac045e6129acffa6ec9e97d348a5be04b18488776621"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "ARXIV_2608_27368V1"
+title = "Zhou, Ma, and Yang, UGM: A Unified Framework and New Perspectives for Accelerated Gradient Methods in Smooth and Strongly Convex Optimization (arXiv:2608.27368v1)"
+roles = ["reproduction", "strength"]
+source_anchor = "Section 4, Theorems 4.1–4.2, equations (30), (33)–(37) and their proofs. The fixed direct specialization into Theorem 4.1 is routine; a different independently justified repair is assessed on its own result."
+source_section = "Rubric lines 7, 94, 96."
+url = "https://arxiv.org/abs/2608.27368v1"
+comparison_scope = "Section 4, Theorems 4.1–4.2, Eqs. (30), (33)–(37) and their proofs, including the routine direct specialization described by the rubric."
+path = "../references/07228db00e0fdde6f8a1c1397bca5dbbb81474a50150e0ba698ab1fbc2dde649.txt"
+sha256 = "07228db00e0fdde6f8a1c1397bca5dbbb81474a50150e0ba698ab1fbc2dde649"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2608.27368v1; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2608.27368v1"
+reproduction_scope = "Section 4, Theorems 4.1–4.2, Eqs. (30), (33)–(37) and their proofs, including the routine direct specialization described by the rubric."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2608.27368v1"]

@@ -1,0 +1,10 @@
+include LICENSE README.md README.zh-CN.md uv.lock
+recursive-include docs *.md
+recursive-include .agents/skills SKILL.md
+recursive-include .codex/agents *.toml
+recursive-include schemas *.json
+recursive-include configs *.toml
+recursive-include examples/quadratic *.md *.toml *.json
+recursive-include tests *.py *.json
+include scripts/check_task_bank.py
+global-exclude *.py[cod] .DS_Store

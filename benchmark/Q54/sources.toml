@@ -1,0 +1,33 @@
+task_id = "matrix_polynomial_relaxed_stationarity"
+spec_id = "Q54-whole-submission-v1-public-designated-v1"
+title = "Relaxed Stationarity with Finite-Depth Matrix Updates"
+question = "Q54"
+rubric_version = "Q54-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "6bb225f99d96468ddb5d5c6983296b18c34bbe96d63191d22ffcde7b02bcbdfc"
+rubric_path = "rubric.md"
+rubric_sha256 = "fb4d946185c39ce1212a950d670352192852f55d293b72a2f32938c3b893d89d"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "84ce92ce6830ed3cc4e0d12b4b48eba305d0504679572a5194b0225bb78b19e7"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "e891f29e0ef101f7e9e8eed1cff1e88a631d110bfede18e2fdc977163b0e6ad7"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "ARXIV_2608_26288V1"
+title = "Li and Tsuchiya, Muon with Finite Newton–Schulz: The Smoothing Benefit in Nonsmooth Nonconvex Optimization (arXiv:2608.26288v1)"
+roles = ["reproduction", "strength"]
+source_anchor = "Theorem 5.3, Assumption 2.1, Definition 2.2, Algorithms 1–2, Lemmas 3.1 and 5.2, Theorem 5.1 and Appendix D.3."
+source_section = "Rubric lines 7, 71, 73."
+url = "https://arxiv.org/abs/2608.26288v1"
+comparison_scope = "Theorem 5.3, Assumption 2.1, Definition 2.2, Algorithms 1–2, Lemmas 3.1 and 5.2, Theorem 5.1 and Appendix D.3 of v1."
+path = "../references/872c5e53cca1368bf3e07e1030847d99a288a9ce99e0ab42276d133467c7bee1.txt"
+sha256 = "872c5e53cca1368bf3e07e1030847d99a288a9ce99e0ab42276d133467c7bee1"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2608.26288v1; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2608.26288v1"
+reproduction_scope = "Theorem 5.3, Assumption 2.1, Definition 2.2, Algorithms 1–2, Lemmas 3.1 and 5.2, Theorem 5.1 and Appendix D.3 of v1."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2608.26288v1"]

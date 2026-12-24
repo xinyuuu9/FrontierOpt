@@ -1,0 +1,40 @@
+task_id = "decentralized_stochastic_nonconvex_learning"
+spec_id = "Q14-whole-submission-v1-public-designated-v1"
+title = "Joint Gradient Accuracy in Decentralized Stochastic Optimization"
+question = "Q14"
+rubric_version = "Q14-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "464af56d7869856ecbb360425b8c8556da2b39bde9b707b3ad5d19fbbbfcb643"
+rubric_path = "rubric.md"
+rubric_sha256 = "6b9bb65f68a80d1f5191d8d6b32b7b8c7708bfefbef45893bb0b9d73da5e70e5"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "b11c118edf6581709fc113f0a5561abd5c0848c798b5ade405cb2295715e8479"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "d588ac5ca03c4cc575ae579fc8e00b5f50639068ed9f9779d5b6b237235a9d70"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "SUDA_V2"
+title = "Sulaiman A. Alghunaim and Kun Yuan. A Unified and Refined Convergence Analysis for Non-Convex Decentralized Learning. arXiv:2110.09993v2"
+path = "../references/3efc1c97a0f73e3b89b0662dc6d17a8afbc1203822e88b0e23fc4c06aab8a693.txt"
+sha256 = "3efc1c97a0f73e3b89b0662dc6d17a8afbc1203822e88b0e23fc4c06aab8a693"
+roles = ["strength"]
+source_anchor = "A–C comparator: Theorem 1 (35). Hypotheses, Lemma 1, Corollary 1, equations (61), (67), (87) and Appendix A supply conditions, normalization and implementation costs, read with rubric §2."
+url = "https://arxiv.org/abs/2110.09993v2"
+tex_url = "https://arxiv.org/src/2110.09993v2"
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2110.09993v2"]
+
+[[references]]
+id = "SUDA_V2_EQ35"
+title = "Sulaiman A. Alghunaim and Kun Yuan. A Unified and Refined Convergence Analysis for Non-Convex Decentralized Learning. arXiv:2110.09993v2 — Theorem 1 (35), supporting definitions and proof"
+path = "../references/af5d73d4eda2eafb385b6134fd0f18ee6d686aef3b4b1ced7ee7c75dcfdf9f8f.txt"
+sha256 = "af5d73d4eda2eafb385b6134fd0f18ee6d686aef3b4b1ced7ee7c75dcfdf9f8f"
+roles = ["reproduction"]
+source_anchor = "Only Theorem 1, equation (35), and its direct or routine consequences are designated. The excerpt includes original hypotheses and proof passages. Apply the proof-supported normalization specified in rubric §2."
+url = "https://arxiv.org/abs/2110.09993v2"
+tex_url = "https://arxiv.org/src/2110.09993v2"
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2110.09993v2"]

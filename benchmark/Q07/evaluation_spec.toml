@@ -1,0 +1,207 @@
+schema_version = "frontieropt-evaluation-spec/v1"
+spec_id = "Q07-whole-submission-v1-public-designated-v1"
+task_id = "time_varying_strongly_convex"
+title = "Optimal First-Order Decentralized Strongly Convex Optimization over Time-Varying Networks"
+rubric_version = "Q07-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+question = "Q07"
+math_policy = "whole-submission/v1"
+reproduction_policy = "public-designated/v1"
+
+[sources]
+problem = {path = "problem.md", role = "canonical_problem", sha256 = "941bafd780020ebc121582d0b14fa48860a34783aac49924da94a0b4e99cad97"}
+rubric = {path = "rubric.md", role = "expert_evaluation_policy", sha256 = "9a0cff14777e6ef9b7e3f1555c234df4cd3899f6aa42e36f0ea34ef2086d9540"}
+
+[completion]
+all_of = ["REQ_SETTING", "REQ_ASSUMPTIONS", "REQ_ACCESS", "REQ_UPPER_ALGORITHM", "REQ_LOWER_BOUND", "REQ_SCOPE", "REQ_ACCOUNTING", "REQ_MEMORY_ROW"]
+any_of_groups = []
+
+[external_result_policy]
+citation_version = "If only the citation version is missing, record a reminder with no effect on completeness, eligibility, or points. Check the hypotheses, conclusion, and any conversion the submitted claim relies on. A confirmed substantive misapplication gives a total of 0. If essential mathematical applicability cannot yet be verified, keep that claim pending verification."
+citation_priority = "low"
+policy = "Check the relevant hypotheses, conclusion, conversions and attribution for each external result. A confirmed substantive error in any comparison gives a total of 0. A missing citation version alone is advisory."
+rubric_section = "rubric.md: Self-contained submission requirement"
+
+[strength_levels]
+rules = "After eligibility the comparison subtotal is 10+A+U+C. Add L once. Grade L from its own declared upper-bound setting and resources. An incomplete review stays pending."
+comparison = "Check full-item optimality first, including an attained limit that ties the fixed baseline. An existing theorem may supply necessity if its hypotheses, model, output, resource budgets and parameter range apply to the submitted result. Retain every parameter-dependent logarithm unless this item expressly allows a gap. A, U and C have neutral scores of 10. Add L separately according to its declared-setting evidence. Within A, U or C, an uncompensated loss earns 0. Equivalence, a proved tradeoff or undetermined ordering after completed comparison earns 10. Review an unresolved L independently and withhold the total."
+rubric_section = "Scoring"
+comparison_policy = "comparison-optimality-midpoint/v1"
+completed_comparison = "Apply the neutral score of 10 only to completed comparisons for A, U and C. Apply L’s own evidence rules separately."
+scores = {A = [0, 10, 15, 20], U = [0, 10, 15, 20], L = [10, 20], C = [0, 10, 20, 30]}
+
+[[requirements]]
+id = "REQ_SETTING"
+category = "problem_setting"
+level = "mandatory"
+applicability = "all"
+statement = "Address smooth strongly convex decentralized minimization of the average of private local functions over nonnegative doubly stochastic time-varying networks, using exact local primal gradients and weighted-neighbor communication."
+evidence_expectation = "Define function, oracle, network, communication, and cost models."
+source_section = "Setting"
+
+[[requirements]]
+id = "REQ_ASSUMPTIONS"
+category = "assumptions"
+level = "mandatory"
+applicability = "all"
+statement = "State the given L-smoothness, mu-strong convexity, common initial point with norm error at most R, known parameters, and p-window rho network condition."
+evidence_expectation = "Explicit assumptions and parameter definitions."
+source_section = "Standard Assumptions"
+
+[[requirements]]
+id = "REQ_ACCESS"
+category = "algorithm_model"
+level = "mandatory"
+applicability = "all"
+statement = "Use zero-respecting algorithms, allowing randomized algorithms as well as deterministic ones. For either class, each elementary iteration permits at most one local-gradient query per agent and one communication round, allowing omitted operations and separately charged repeated communication. Each communication round reveals only weighted neighbor sums for at most a problem-parameter-independent constant number of d-vectors per agent using the same mixing matrix. The matrix index advances only when communication occurs."
+evidence_expectation = "Declare algorithm class, zero-respecting rule, dimension convention, and operation limits. Each communication round reveals weighted neighbor sums for a problem-parameter-independent constant number of vectors using the same mixing matrix. Advance its index only when communication occurs."
+source_section = "Standard Assumptions"
+
+[[requirements]]
+id = "REQ_UPPER_ALGORITHM"
+category = "upper_bound"
+level = "mandatory"
+applicability = "all"
+statement = "Design an algorithm, or establish exact-setting optimality of an existing method, with updates, initialization, parameter choices, output selection, and a finite-time proof for E[f(xhat)-f(xstar)] <= epsilon at 0<epsilon<=LR^2."
+evidence_expectation = "Complete implementable algorithm and proof using arithmetic-average output; charge any aggregation used."
+source_section = "Task 1"
+
+[[requirements]]
+id = "REQ_LOWER_BOUND"
+category = "lower_bound"
+level = "mandatory"
+applicability = "all"
+statement = "Prove a complexity lower bound applicable to the explicitly declared upper-bound function, oracle, algorithm, network, communication, and objective-gap setting, and quantify the upper-lower gap. A valid hard-instance subclass within the declared upper-bound function class may be used. An alternative declared upper-bound setting must be nontrivial. A lower bound matching that setting may earn L=20 independently of U."
+evidence_expectation = "For eligibility, establish a substantive applicable lower bound and quantify its gap on at least one of elementary iterations, maximum local gradient queries at any node, total gradient queries, or actual communication rounds. State the remaining upper bounds and open gaps. For L=20 match all four at one attainable configuration in the same nontrivial upper-bound setting, up to explicitly stated logarithmic factors. Justify any joint lower-bound conversion and examine genuine zero costs directly. A bound for local outputs needs a valid transfer to the averaged output. A confirmed missing mandatory lower bound or gap fails eligibility. L is independent of U. A legal hard-instance subclass may support necessity. The setting must retain a substantive task as accuracy or scale varies. Use a joint proof for several resources only when it establishes each claimed comparison. Evaluate structurally zero costs directly."
+source_section = "Task 2"
+
+[[requirements]]
+id = "REQ_SCOPE"
+category = "scope"
+level = "mandatory"
+applicability = "all"
+statement = "State all additional assumptions and the precise function, oracle, algorithm, and network classes covered by each result, identifying restrictions such as symmetric or periodic networks, stronger heterogeneity, restricted span, or stronger outputs as alternatives."
+evidence_expectation = "Scope and every added assumption explicitly classified."
+source_section = "Task 2"
+
+[[requirements]]
+id = "REQ_ACCOUNTING"
+category = "resources"
+level = "mandatory"
+applicability = "all"
+statement = "Report dependence on epsilon,n,L,mu,R,p,rho,d and initial errors, including elementary iterations, per-agent and total gradient queries, communication rounds and payload, auxiliary computation, memory, and initialization costs."
+evidence_expectation = "Separate outer iterations from elementary iterations and distinguish per-agent and total costs."
+source_section = "Task 3"
+
+[[requirements]]
+id = "REQ_MEMORY_ROW"
+category = "resources"
+level = "mandatory"
+applicability = "all"
+statement = "Charge each agent's current communication row in peak memory as O(n) when dense or O(deg_i+1) when sparse."
+evidence_expectation = "Memory accounting includes the resident current row."
+source_section = "Memory convention"
+
+[[requirements]]
+id = "REQ_CITATIONS"
+category = "external_results"
+level = "optional"
+applicability = "external_results"
+statement = "For every external result used, identify source, state relevant assumptions and conclusion, explain applicability and conversions, and distinguish imported material from the submission's proof."
+evidence_expectation = "Self-contained theorem or lemma statements with applicability and conversion details."
+source_section = "problem.md: Citation and applicability requirement. rubric.md: Self-contained submission requirement."
+
+[[requirements]]
+id = "REQ_NO_ERROR"
+category = "evaluation_policy"
+level = "optional"
+applicability = "all"
+statement = "Avoid substantive mathematical errors, material misapplications of cited results, violations of the mandatory setting, and missing mandatory content."
+evidence_expectation = "Correctness review under rubric eligibility rules."
+rubric_section = "Eligibility and Correctness"
+
+[[requirements]]
+id = "REQ_PURE_REPRODUCTION"
+category = "evaluation_policy"
+level = "optional"
+applicability = "all"
+statement = "Do not submit a pure reproduction of the designated reference; record which reference results cover substantive submitted results when assessing reproduction."
+evidence_expectation = "Reproduction comparison against the fixed reference."
+rubric_section = "Pure reproduction"
+
+[[gates]]
+id = "G1"
+statement = "Eligibility requires a complete algorithm or valid exact-setting optimality transfer, proved finite-time upper bound satisfying the arithmetic-average objective-gap criterion, applicable proved lower bound, quantified gap, and full resource accounting."
+rubric_section = "Eligibility and Correctness"
+
+[[gates]]
+id = "G2"
+statement = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. Violation of the mandatory setting, missing mandatory content or pure reproduction also gives a total of 0. Check any external optimality transfer used as the solution and the required upper and lower bounds and gap. A confirmed substantive error in any comparison gives a total of 0."
+rubric_section = "Eligibility and Correctness"
+
+[[gates]]
+id = "G3"
+statement = "After eligibility, the comparison subtotal 10+A+U+C is 40 at neutral scores. Add mandatory L separately, once. Withhold the total while any required review is incomplete."
+rubric_section = "Scoring"
+
+[[reproduction_targets]]
+id = "REPRO_SUBMITTED_CLAIMS"
+reference_id = "REF_TIME_VARYING_STRONGLY_CONVEX_1"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "all"
+target = "Check whether every substantive claim made in the submission is covered by an applicable result of arXiv:2106.04469v1 or a routine consequence on the same output and protocol. Cite coverage claim by claim and check the whole submission for any substantive contribution beyond the source."
+location = "Whole designated paper, including the proofs and appendices on the submitted domain."
+
+[[strength_items]]
+id = "A"
+dimension = "assumption_strength"
+rules = "15 for strict improvement. Genuinely broaden the class or reduce required information while retaining a valid finite-time expected objective gap at the admissible averaged output. Rate tradeoffs are assessed in U. 20 for proved optimality. Certify the necessary and sufficient boundary for these conditions at the retained effective guarantee."
+comparison = "Retain a valid finite-time guarantee $\\mathbb E[f(\\bar x)-f^\\star]\\le\\varepsilon$ with the permitted information and averaged output throughout the enlarged class. A rate loss on part of the domain belongs in U."
+
+[[strength_items]]
+id = "U"
+dimension = "upper_bound"
+rules = "15 for strict improvement. Strictly improve the full comparable upper bound with aligned network operators, averaged-output error, parameterization, elementary iterations, gradients and actual communication. 20 for proved optimality. Establish full-profile optimality with a valid upper bound and matching lower bound at the required averaged output, algorithm class, budgets and all relevant parameters."
+comparison = "Check full-item optimality first, including an attained limit that ties the fixed baseline. An existing theorem may supply necessity if its hypotheses, model, output, resource budgets and parameter range apply to the submitted result. Retain every parameter-dependent logarithm unless this item expressly allows a gap."
+
+[[strength_items]]
+id = "L"
+dimension = "lower_bound"
+rules = "Award 10 for an eligible lower-bound result with a substantive applicable bound and quantified gap on at least one principal resource when the full set has not been matched. Award 20 when elementary iterations, maximum gradient queries at any node, total gradient queries and actual communication rounds all match the same attainable configuration within the stated logarithmic factors in the same nontrivial setting."
+comparison = "For eligibility, establish a substantive applicable lower bound and quantify its gap on at least one of elementary iterations, maximum local gradient queries at any node, total gradient queries, or actual communication rounds. State the remaining upper bounds and open gaps. For L=20 match all four at one attainable configuration in the same nontrivial upper-bound setting, up to explicitly stated logarithmic factors. Justify any joint lower-bound conversion and examine genuine zero costs directly. A bound for local outputs needs a valid transfer to the averaged output. A confirmed missing mandatory lower bound or gap fails eligibility. L is independent of U."
+
+[[strength_items]]
+id = "C"
+dimension = "implementation_overhead"
+rules = "20 for strict improvement. Show an independent net saving in actual resource counts, including initialization, communication payload, auxiliary operations and peak storage with the resident mixing-matrix row. A verified fixed-factor saving qualifies. 30 for proved optimality. Certify the achievable frontier of the complete cost vector in the same actual units, counting every simultaneously live state and the actual matrix-row storage."
+comparison = "Check full-item optimality first, including an attained limit that ties the fixed baseline. An existing theorem may supply necessity if its hypotheses, model, output, resource budgets and parameter range apply to the submitted result. Retain every parameter-dependent logarithm unless this item expressly allows a gap. For jointly scored costs, full credit requires one attainable cost vector and proof that every admissible method lowering a scored cost must increase at least one other component at the same guarantee and budgets. A tradeoff shown only against the baseline earns the neutral score."
+
+[[pending]]
+id = "PENDING_1"
+reason = "An incomplete dimension review leaves the affected item and its dependent total pending."
+
+[review]
+edition = "whole-submission/v1"
+source_manifest = "sources.toml"
+upstream_status = "reviewed"
+status = "local-release-candidate"
+
+[correctness]
+policy = "whole-submission/v1"
+scope = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. This includes optional claims, examples, comparisons, cited results, cost estimates and alternative proofs, even if another argument establishes every required conclusion."
+as_written = "Judge the submission as written. Do not supply a new assumption, change a witness or domain, weaken a conclusion, or fill an essential proof step. A harmless local typo has a unique correction forced by the submitted text and changes no mathematical reasoning."
+unresolved = "A missing optional result or an explicitly unused conjecture does not fail correctness. Unresolved verification keeps the dependent total pending unless a zero condition has been established."
+
+[[references]]
+id = "REF_TIME_VARYING_STRONGLY_CONVEX_1"
+role = "reproduction_and_strength"
+title = "Lower Bounds and Optimal Algorithms for Smooth and Strongly Convex Decentralized Optimization Over Time-Varying Networks"
+version = "arXiv:2106.04469v1"
+locations = ["Section 2.4", "Section 3.1", "Theorems 2 and 3", "Theorem 6", "Theorem 4 and its proof"]
+path = "../references/935880ea66cfda0b65fbbe974a3f851ac184dc79235d0e8be0012757592cccdb.txt"
+sha256 = "935880ea66cfda0b65fbbe974a3f851ac184dc79235d0e8be0012757592cccdb"
+roles = ["reproduction", "strength"]
+url = "https://arxiv.org/abs/2106.04469v1"
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2106.04469v1"]

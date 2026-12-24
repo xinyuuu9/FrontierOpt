@@ -1,0 +1,259 @@
+schema_version = "frontieropt-evaluation-spec/v1"
+spec_id = "Q08-whole-submission-v1-public-designated-v1"
+task_id = "activation_subspace_zeroth_order"
+title = "Scalar-Query Stationarity in a Fixed Matrix Subspace"
+rubric_version = "Q08-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+question = "Q08"
+math_policy = "whole-submission/v1"
+reproduction_policy = "public-designated/v1"
+
+[sources]
+problem = {path = "problem.md", role = "canonical_problem", sha256 = "1f33e8df47abbea628ef1bd508e51a293a3fc1de77bd94d7fb2acf1f30a17b70"}
+rubric = {path = "rubric.md", role = "expert_evaluation_policy", sha256 = "271c4792382e4f6507a970cd57d0ffcf34cc8729be1c57fc0ad7d35412566670"}
+
+[completion]
+all_of = ["REQ_001", "REQ_002", "REQ_003", "REQ_004", "REQ_005", "REQ_006", "REQ_007", "REQ_008", "REQ_009"]
+any_of_groups = []
+
+[external_result_policy]
+citation_version = "If only the citation version is missing, record a reminder with no effect on completeness, eligibility, or points. Check the hypotheses, conclusion, and any conversion the submitted claim relies on. A confirmed substantive misapplication gives a total of 0. If essential mathematical applicability cannot yet be verified, keep that claim pending verification."
+citation_requirement = "Check the relevant hypotheses, conclusion, conversions and attribution for each external result. A confirmed substantive error in any comparison gives a total of 0. A missing citation version alone is advisory."
+source_section = "Citation and applicability requirement; rubric Comparison and Accounting Rules"
+
+[strength_levels]
+scores = [0, 10, 20, 30]
+comparison = "Check full-item optimality first, including an attained limit that ties the fixed baseline. An existing theorem may supply necessity if its hypotheses, model, output, resource budgets and parameter range apply to the submitted result. Retain every parameter-dependent logarithm unless this item expressly allows a gap. Use the predefined complete tracks for B. For a completed comparison, equivalence, a proved tradeoff without dominance or an undetermined ordering earns 10 points. A strictly weaker result without compensation earns 0. An unfinished review leaves the affected item and total pending."
+source_section = "Scoring"
+comparison_policy = "comparison-optimality-midpoint/v1"
+rules = {0 = "Weaker than the fixed comparison without compensating benefit.", 10 = "Equivalent, a proved tradeoff without dominance, or no established ordering after a completed comparison.", 20 = "Proved net improvement under the item-specific criterion.", 30 = "An attained and proved limit covering the entire evaluated item."}
+
+[[requirements]]
+id = "REQ_001"
+category = "algorithm"
+level = "mandatory"
+applicability = "all"
+statement = "Design a forward-only algorithm for the fixed activation-informed low-rank parameterization using only scalar evaluations of h at arbitrary coefficient states."
+evidence_expectation = "Updates, estimator definitions, parameter choices, and oracle usage."
+source_section = "Task"
+
+[[requirements]]
+id = "REQ_002"
+category = "guarantee"
+level = "mandatory"
+applicability = "all"
+statement = "Prove a finite-time guarantee E||∇φ(β_hat t)||²≤ε² for 0<ε≤1 and specify the selection rule for β_hat t. State the guarantee conditional on each admissible fixed calibration output and average over subsequent training randomness."
+evidence_expectation = "Complete finite-time proof and iterate-selection rule."
+source_section = "Task"
+
+[[requirements]]
+id = "REQ_003"
+category = "stationarity_target"
+level = "mandatory"
+applicability = "all"
+statement = "Prove the guarantee for the true subspace gradient at the stated output."
+evidence_expectation = "Proof for the required gradient, including a justified conversion if an auxiliary quantity is bounded."
+source_section = "Task"
+
+[[requirements]]
+id = "REQ_004"
+category = "comparison"
+level = "mandatory"
+applicability = "all"
+statement = "Declare the assumptions and domain actually proved. Complete restricted, equal or weaker upper bounds remain eligible. Assess B=20 or B=30 only on a complete predefined track."
+evidence_expectation = "Identify the track, full applicable dimensions and nontrivial accuracies, or the narrower actual scope."
+source_section = "Task"
+
+[[requirements]]
+id = "REQ_005"
+category = "assumptions"
+level = "mandatory"
+applicability = "all"
+statement = "Declare actual assumptions, calibration/training independence, fixed embedding, initialization, smoothness, noise and sample-reuse conditions. Explicitly identify stronger assumptions, noiseless subclasses or restricted regimes; such complete results remain eligible under the evaluation rules. The regularity constants, noise bound and initial error must be independent of the target accuracy."
+evidence_expectation = "Explicit assumptions and declared restrictions. State the guarantee conditional on each admissible fixed calibration output and average over subsequent training randomness."
+source_section = "Setting; Standard Assumptions"
+
+[[requirements]]
+id = "REQ_006"
+category = "resources"
+level = "mandatory"
+applicability = "all"
+statement = "Report dependence on ε,k,d,L,σ,Δ0, layer ranks and sizes, and additional parameters."
+evidence_expectation = "Explicit parameter dependence."
+source_section = "Task"
+
+[[requirements]]
+id = "REQ_007"
+category = "resources"
+level = "mandatory"
+applicability = "all"
+statement = "Report total scalar queries, fresh samples, sequential query rounds, parallel width, auxiliary computation, and peak additional memory, including initialization, retained samples, basis application, and forward workspace."
+evidence_expectation = "Complete resource accounting under the parallel-memory convention."
+source_section = "Task; Parallel-memory convention"
+
+[[requirements]]
+id = "REQ_008"
+category = "calibration"
+level = "mandatory"
+applicability = "all"
+statement = "Distinguish a supplied basis from an end-to-end calibration procedure and charge the latter's forward passes, decomposition work, and memory."
+evidence_expectation = "Separate supplied-basis and calibration costs."
+source_section = "Task"
+
+[[requirements]]
+id = "REQ_009"
+category = "subspace"
+level = "mandatory"
+applicability = "all"
+statement = "Interpret the target as stationarity of φ in the fixed subspace and provide a separate orthogonal-gradient bound for any full-model stationarity claim."
+evidence_expectation = "Correct scope of stationarity claim."
+source_section = "Task"
+
+[[requirements]]
+id = "REQ_010"
+category = "external_results"
+level = "optional"
+applicability = "external_results"
+applicability_condition = "Whenever external theorems, lemmas, algorithms, bounds, or lower bounds are used in submission.tex."
+statement = "Identify each source, state relevant assumptions and conclusions, explain applicability and conversions, and distinguish imported material from the submission's proof."
+evidence_expectation = "Self-contained external-result statements and applicability analysis."
+source_section = "Citation and applicability requirement; rubric Self-contained submission requirement"
+
+[[requirements]]
+id = "REQ_011"
+category = "lower_bound"
+level = "optional"
+applicability = "conditional"
+applicability_condition = "The submission supplies a complexity lower bound or a reduction to one."
+statement = "For a supplied lower bound or reduction, check applicability, restrictions and the quantified upper–lower gap. Without a complexity-optimality claim, missing gap analysis alone does not affect eligibility or impose a score ceiling. Require the gap for the claimed complexity-optimality tier."
+evidence_expectation = "Check applicability, restrictions and gap for any lower-bound claim. To establish B=30, check every relevant dimension and accuracy in the scored track."
+source_section = "problem.md Task, item 2; rubric.md Stage 1, Eligibility"
+
+[[requirements]]
+id = "REQ_012"
+category = "optimality"
+level = "optional"
+applicability = "conditional"
+applicability_condition = "The submission claims that its optimization complexity is optimal for a stated metric, parameter dependence, or regime."
+statement = "Support a complexity-optimality claim with a matching lower bound or valid reduction for the actual metric and reusable scalar oracle. B=30 requires matching all relevant dependencies across at least one complete predefined track."
+evidence_expectation = "A matching proof or a rigorous reduction for the actual complexity-optimality claim."
+source_section = "problem.md Task, item 2; rubric.md Stage 1 and Stage 2 (B — bounds)"
+
+[[gates]]
+id = "G1"
+statement = "Eligibility requires a complete algorithm, estimator definitions and parameters, finite-time upper-bound proof, and required resource accounting."
+source_section = "Evaluation Rules; rubric Stage 1"
+
+[[gates]]
+id = "G2"
+statement = "A confirmed substantive mathematical error, missing mandatory content, or pure reproduction of the designated collection yields total score 0. A voluntary lower-bound or optimality comparison is scored on its evidence. A confirmed substantive error in any comparison gives a total of 0."
+source_section = "Evaluation Rules; rubric Stage 1"
+
+[[gates]]
+id = "G3"
+statement = "For eligible submissions, add the base score and the scores for the three strength items using their allowed scores in strength_levels."
+source_section = "Evaluation Rules; rubric Stage 2"
+
+[[reproduction_targets]]
+id = "REPRO_1"
+reference_id = "REF_ACTIVATION_SUBSPACE_ZEROTH_ORDER_1"
+target_role = "context"
+target = "ZO-Act Theorem 2 uses a fixed orthonormal embedding, exact restricted-objective evaluations, Gaussian directions, and plain gradient descent."
+location = "Section 4, Theorem 1 (informal), Appendix A.1, Theorem 2"
+
+[[reproduction_targets]]
+id = "REPRO_2"
+reference_id = "REF_ACTIVATION_SUBSPACE_ZEROTH_ORDER_1"
+target_role = "reference_result"
+target = "Average gradient bound 4Δ/(ηT)+(5/8)L_F²μ²M_k, with η=(8L_FA_k)^−1, T≥max{1,ceil(64L_FA_kΔ/ε²)}, and μ²≤4ε²/(5L_F²M_k)."
+location = "Appendix A.1, Theorem 2"
+
+[[reproduction_targets]]
+id = "REPRO_3"
+reference_id = "REF_ACTIVATION_SUBSPACE_ZEROTH_ORDER_1"
+target_role = "reference_result"
+target = "Direct query-count consequence of sharing the center query in the exact-objective method: Q=(q+1)T=O(q+1+L_FΔ(q+k)/ε²). Assess the transfer to a single retained sample separately using the task's sample-gradient continuity assumptions."
+location = "Appendix A.1, Theorem 2 (exact-objective estimator and bound). See rubric.md, Reported Result for the derived query count and Zero-variance implementation for the separate retained-sample transfer."
+
+[[reproduction_targets]]
+id = "REPRO_4"
+reference_id = "REF_ACTIVATION_SUBSPACE_ZEROTH_ORDER_3"
+target_role = "scope"
+target = "Stochastic upper-bound comparison under A1, A3, and almost-sure uniform sample-wise L-smoothness, using two scalar queries per sample."
+location = "Section 3, Theorem 7(a)"
+
+[[reproduction_targets]]
+id = "REPRO_5"
+reference_id = "REF_ACTIVATION_SUBSPACE_ZEROTH_ORDER_2"
+target_role = "scope"
+target = "Lower-bound references for reusable-sample stochastic and single-function exact-value oracles, preserving theorem regularity, dimension, accuracy, and success restrictions."
+location = "Theorems 10.1 and 10.5"
+
+[[strength_items]]
+id = "STRENGTH_A"
+dimension = "assumption_strength"
+rules = "20 for strict improvement. Strictly relax assumptions or required information at the same effective guarantee without a compensating restriction. 30 for proved optimality. Prove the attainable boundary of the assumptions in the evaluated scalar-oracle and sample-reuse model, including weaker replacements."
+comparison = "Check full-item optimality first, including an attained limit that ties the fixed baseline. An existing theorem may supply necessity if its hypotheses, model, output, resource budgets and parameter range apply to the submitted result. Retain every parameter-dependent logarithm unless this item expressly allows a gap."
+source_section = "Scoring"
+
+[[strength_items]]
+id = "STRENGTH_B"
+dimension = "bound_strength"
+rules = "20 for strict improvement. On a complete predefined track improve the attainable upper bound, accuracy, applicable lower bound or certified gap without loss in the other applicable bound comparisons. A stronger lower bound offset by a worse upper bound or gap earns 10. 30 for proved optimality. Match the attainable scalar-query upper bound for true subspace-gradient stationarity to an applicable lower bound across a complete predefined track, including all relevant dimensions and accuracies. The three predefined B tracks are (i) zero centered gradient variance under the standard assumptions, (ii) the standard model with a positive variance budget, including instances with smaller actual variance, and (iii) the latter model with the registered uniform almost-sure sample-gradient Lipschitz condition. In each track cover every permitted dimension and the full nontrivial accuracy range $0<\\varepsilon\\le1$, $\\varepsilon^2<2L\\Delta_0$. Account separately for the range where the initial point already suffices. A proper self-selected window alone earns at most 10 in B. If several tracks are complete, report each and take the highest supported B score."
+comparison = "The three predefined B tracks are (i) zero centered gradient variance under the standard assumptions, (ii) the standard model with a positive variance budget, including instances with smaller actual variance, and (iii) the latter model with the registered uniform almost-sure sample-gradient Lipschitz condition. In each track cover every permitted dimension and the full nontrivial accuracy range $0<\\varepsilon\\le1$, $\\varepsilon^2<2L\\Delta_0$. Account separately for the range where the initial point already suffices. A proper self-selected window alone earns at most 10 in B. If several tracks are complete, report each and take the highest supported B score. Credit a stronger lower bound or a smaller gap only after checking the other applicable bound comparisons for loss. Use an upper bound actually established or validly adopted by the submission for its executable algorithm. With only an upper bound, a proved net upper-bound improvement can earn 20. Apply all valid evidence even when the submission omits an unfavorable bound. Use ZO-Act in the zero-variance domain and Ghadimi–Lan only under its registered noisy assumptions. Account for generic k-dimensional methods and the registered lower-bound restrictions."
+source_section = "Scoring; Comparison and Accounting Rules"
+
+[[strength_items]]
+id = "STRENGTH_C"
+dimension = "additional_overhead"
+rules = "20 for strict improvement. Achieve an independent net saving in actual auxiliary operations, peak live memory, sequential query rounds or parallel width at the same guarantee and calibration conditions. 30 for proved optimality. Certify the achievable frontier in those same units, including simultaneous worker workspaces, retained samples and any required calibration. Use actual counts of auxiliary primitives, simultaneous live workspaces, sequential query rounds and width. Include required calibration, initialization and retained samples. Count shared buffers once only for a realizable schedule."
+comparison = "Use actual counts of auxiliary primitives, simultaneous live workspaces, sequential query rounds and width. Include required calibration, initialization and retained samples. Count shared buffers once only for a realizable schedule. For jointly scored costs, full credit requires one attainable cost vector and proof that every admissible method lowering a scored cost must increase at least one other component at the same guarantee and budgets. A tradeoff shown only against the baseline earns the neutral score."
+source_section = "Scoring; Comparison and Accounting Rules"
+
+[review]
+edition = "whole-submission/v1"
+source_manifest = "sources.toml"
+upstream_status = "reviewed"
+status = "local-release-candidate"
+
+[correctness]
+policy = "whole-submission/v1"
+scope = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. This includes optional claims, examples, comparisons, cited results, cost estimates and alternative proofs, even if another argument establishes every required conclusion."
+as_written = "Judge the submission as written. Do not supply a new assumption, change a witness or domain, weaken a conclusion, or fill an essential proof step. A harmless local typo has a unique correction forced by the submitted text and changes no mathematical reasoning."
+unresolved = "A missing optional result or an explicitly unused conjecture does not fail correctness. Unresolved verification keeps the dependent total pending unless a zero condition has been established."
+
+[[references]]
+id = "REF_ACTIVATION_SUBSPACE_ZEROTH_ORDER_1"
+roles = ["reproduction", "strength"]
+path = "../references/dc6fe0ed8ee9f00501b9ca4e36754da43716f1e04b8c0ab9f3fa2ce9813a58de.txt"
+source_section = "Fixed References"
+sha256 = "dc6fe0ed8ee9f00501b9ca4e36754da43716f1e04b8c0ab9f3fa2ce9813a58de"
+title = "ZO-Act: Efficient Zeroth-Order Fine-Tuning via One-Shot Activation-Informed Low-Rank Subspaces"
+version = "arXiv:2607.01125v1"
+url = "https://arxiv.org/abs/2607.01125v1"
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2607.01125v1"]
+
+[[references]]
+id = "REF_ACTIVATION_SUBSPACE_ZEROTH_ORDER_2"
+roles = ["reproduction", "strength"]
+path = "../references/7831958b5d6caf1c49d2a77028a3db7dbbc99c38fecb606dfd51875347a46470.txt"
+source_section = "Fixed References"
+sha256 = "7831958b5d6caf1c49d2a77028a3db7dbbc99c38fecb606dfd51875347a46470"
+title = "On Global Joint Lower Bounds in Zeroth-Order Nonconvex Optimization"
+version = "arXiv:2610.19652v1"
+url = "https://arxiv.org/abs/2610.19652v1"
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2610.19652v1"]
+
+[[references]]
+id = "REF_ACTIVATION_SUBSPACE_ZEROTH_ORDER_3"
+roles = ["reproduction", "strength"]
+path = "../references/a73106dd351bef248c19914f62e7eeea463a07d6277ea0bcc68c68b0aa7fd6a2.txt"
+source_section = "Fixed References"
+sha256 = "a73106dd351bef248c19914f62e7eeea463a07d6277ea0bcc68c68b0aa7fd6a2"
+title = "Ghadimi and Lan (2013), Section 3, Theorem 7(a)"
+version = "arXiv:1309.5549v1"
+url = "https://arxiv.org/abs/1309.5549v1"
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/1309.5549v1"]

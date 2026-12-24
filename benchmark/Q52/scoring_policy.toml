@@ -1,0 +1,26 @@
+schema_version = "frontieropt-scoring-policy/v1"
+task_id = "multiobjective_bilevel_stationary_relaxation"
+rubric_sha256 = "5c2a60e332f8405129b8dc6282c429694cac066dc19e5133b74018ca2367cf66"
+base_points = 10
+max_points = 100
+item_ids = ["A1", "A2", "A3", "B1", "B2", "B3", "C1", "C2", "C3"]
+reproduction_gate_id = "G3"
+comparison_item_ids = ["A1", "A2", "A3", "B1", "B2", "B3", "C1", "C2", "C3"]
+independent_award_ids = []
+source = "rubric.md"
+source_anchor = "Score table and task-specific eligibility rules in rubric.md"
+comparison_policy = "comparison-optimality-midpoint/v1"
+math_policy = "whole-submission/v1"
+question = "Q52"
+reproduction_policy = "public-designated/v1"
+
+[neutral_points]
+A1 = 3.3333333333333335
+A2 = 3.3333333333333335
+A3 = 3.3333333333333335
+B1 = 3.3333333333333335
+B2 = 3.3333333333333335
+B3 = 3.3333333333333335
+C1 = 3.3333333333333335
+C2 = 3.3333333333333335
+C3 = 3.3333333333333335

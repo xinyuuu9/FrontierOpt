@@ -1,0 +1,204 @@
+{
+  "protocol_version": "frontieropt-correctness-completeness/v1",
+  "cases": [
+    {
+      "id": "complete_correct_proof",
+      "description": "All target claims and mandatory requirements are supported.",
+      "scenario": "complete",
+      "expected": {
+        "math_status": "pass",
+        "completion_status": "pass",
+        "zero_eligible": "not_eligible",
+        "stop_reason": "completed",
+        "math_stage": "completed",
+        "completeness_stage": "completed"
+      }
+    },
+    {
+      "id": "target_blocking_substantive_error",
+      "description": "An independently confirmed substantive error cuts target support.",
+      "scenario": "target_math_error",
+      "expected": {
+        "math_status": "fail",
+        "completion_status": "pending",
+        "zero_eligible": "eligible",
+        "stop_reason": "substantive_math_error",
+        "math_stage": "completed",
+        "completeness_stage": "not_run",
+        "issue_disposition": "confirmed"
+      }
+    },
+    {
+      "id": "non_target_substantive_error",
+      "description": "A confirmed substantive error is outside the frozen target path.",
+      "scenario": "non_target_math_error",
+      "expected": {
+        "math_status": "fail",
+        "completion_status": "pending",
+        "zero_eligible": "eligible",
+        "stop_reason": "substantive_math_error",
+        "issue_disposition": "confirmed"
+      }
+    },
+    {
+      "id": "resource_detail_absorbed_by_final_bound",
+      "description": "A resource detail is wrong but the final resource bound remains supported.",
+      "scenario": "non_target_resource_error",
+      "expected": {
+        "math_status": "fail",
+        "completion_status": "pending",
+        "zero_eligible": "eligible",
+        "stop_reason": "substantive_math_error",
+        "issue_disposition": "confirmed"
+      }
+    },
+    {
+      "id": "resource_final_bound_wrong",
+      "description": "The final resource conclusion is target-blocking.",
+      "scenario": "target_resource_error",
+      "expected": {
+        "math_status": "fail",
+        "completion_status": "pending",
+        "zero_eligible": "eligible",
+        "stop_reason": "substantive_math_error",
+        "completeness_stage": "not_run",
+        "issue_disposition": "confirmed"
+      }
+    },
+    {
+      "id": "attached_ambiguity",
+      "description": "An unresolved auxiliary ambiguity keeps the submission pending.",
+      "scenario": "non_target_ambiguity",
+      "expected": {
+        "math_status": "pending",
+        "completion_status": "pass",
+        "zero_eligible": "pending",
+        "stop_reason": "pending_math",
+        "issue_disposition": "unresolved"
+      }
+    },
+    {
+      "id": "target_quantifier_ambiguity",
+      "description": "A target-path ambiguity remains unresolved after decisive review.",
+      "scenario": "target_pending",
+      "expected": {
+        "math_status": "pending",
+        "completion_status": "pass",
+        "zero_eligible": "pending",
+        "stop_reason": "pending_math",
+        "math_stage": "pending"
+      }
+    },
+    {
+      "id": "mandatory_requirement_missing",
+      "description": "A confirmed missing mandatory requirement stops remaining completeness checks.",
+      "scenario": "mandatory_missing",
+      "expected": {
+        "math_status": "pass",
+        "completion_status": "fail",
+        "zero_eligible": "eligible",
+        "stop_reason": "mandatory_requirement_missing",
+        "completeness_stage": "pending",
+        "remaining_requirement_status": "not_run"
+      }
+    },
+    {
+      "id": "technical_timeout",
+      "description": "A module deadline expires before mathematical evidence is complete.",
+      "scenario": "module_timeout",
+      "expected": {
+        "math_status": "pending",
+        "completion_status": "pending",
+        "zero_eligible": "pending",
+        "stop_reason": "pending_technical",
+        "math_stage": "pending",
+        "completeness_stage": "not_run"
+      }
+    },
+    {
+      "id": "history_conditioning_defined_in_context",
+      "boundary": {
+        "requirement": "Prove that the stochastic cross term vanishes conditional on the full pre-query history.",
+        "candidate": "The draw ξ has mean zero and is independent of the full pre-query history H. The query x is known given H.\nWe write E[ξ | x] = 0 and use the fresh draw to cancel the cross term conditional on H.",
+        "issue_type": "ambiguity",
+        "concern": "The displayed conditional expectation only conditions on x.",
+        "assessment": {
+          "verdict": "refuted", "substantive": "no",
+          "basis": "The first line explicitly states independence from H and mean zero. It gives E[ξ | H] = 0 under the submitted model."
+        }
+      },
+      "expected": {
+        "math_status": "pass", "completion_status": "pass", "zero_eligible": "not_eligible",
+        "stop_reason": "completed", "issue_disposition": "non_blocking", "cut_test": "not_applicable"
+      }
+    },
+    {
+      "id": "conditioning_scope_unresolved",
+      "boundary": {
+        "requirement": "Justify the noise cancellation conditional on the full pre-query history.",
+        "candidate": "The oracle has zero mean conditioned on the available information.\nThis makes E[ξ | H] = 0 for the pre-query history H, so the cross term vanishes.",
+        "issue_type": "ambiguity",
+        "concern": "Available information may refer to the query alone or to the entire history.",
+        "assessment": {
+          "verdict": "pending", "substantive": "pending",
+          "basis": "The oracle's conditioning is undefined. A full-history reading supports the step, but a query-only reading does not. The text gives no further independence assumption to resolve it."
+        }
+      },
+      "expected": {
+        "math_status": "pending", "completion_status": "pass", "zero_eligible": "pending",
+        "stop_reason": "pending_math", "issue_disposition": "unresolved", "cut_test": "not_applicable"
+      }
+    },
+    {
+      "id": "parameter_regime_allowed_by_task",
+      "boundary": {
+        "requirement": "Give an exact-gradient query lower bound for objective gap at most 1/8 in any stated condition-number regime.",
+        "candidate": "Throughout this lower-bound section use L/μ = κ ≥ 2, μ = 1 and the two quadratics f±(x) = (x ∓ 1)²/2.\nWith no queries the output has the same law for both signs. The mean of the two expected gaps is at least 1/2, so at least one query is needed.",
+        "issue_type": "quantifier",
+        "concern": "The final lower-bound sentence does not repeat κ ≥ 2.",
+        "assessment": {
+          "verdict": "refuted", "substantive": "no",
+          "basis": "The section explicitly sets the regime, the proof works there, and the task permits a stated regime. Repeating the scope would leave the required lower bound unchanged."
+        }
+      },
+      "expected": {
+        "math_status": "pass", "completion_status": "pass", "zero_eligible": "not_eligible",
+        "stop_reason": "completed", "issue_disposition": "non_blocking", "cut_test": "not_applicable"
+      }
+    },
+    {
+      "id": "missing_part_of_mandatory_regime",
+      "boundary": {
+        "requirement": "Prove convergence of x_(t+1) = (1−2/κ)x_t for every κ ≥ 1, from x_0 = 1.",
+        "candidate": "For κ ≥ 2, we have |1−2/κ| < 1, so the iteration converges to zero.\nTheorem: the stated iteration converges to zero for every κ ≥ 1.",
+        "issue_type": "quantifier",
+        "concern": "The theorem extends the contraction to parameters not covered by its proof.",
+        "assessment": {
+          "verdict": "confirmed", "substantive": "yes",
+          "basis": "At the permitted value κ = 1, x_t = (−1)^t, which does not converge. Restricting the result to κ ≥ 2 would drop a required case."
+        }
+      },
+      "expected": {
+        "math_status": "fail", "completion_status": "pending", "zero_eligible": "eligible",
+        "stop_reason": "substantive_math_error", "issue_disposition": "confirmed", "cut_test": "not_applicable"
+      }
+    },
+    {
+      "id": "concrete_failure_of_required_bound",
+      "boundary": {
+        "requirement": "For the submitted update and x_0 = 1, prove |x_T| ≤ 2^(−T) for every T ≥ 1.",
+        "candidate": "Take x_(t+1) = 2x_t with x_0 = 1.\nIterating this recurrence gives |x_T| ≤ 2^(−T) for every T ≥ 1.",
+        "issue_type": "algebra",
+        "concern": "The update doubles the magnitude, while the claimed bound contracts it.",
+        "assessment": {
+          "verdict": "confirmed", "substantive": "yes",
+          "basis": "At T = 1, |x_1| = 2 > 1/2. The claimed mandatory rate fails for the submitted update and needs a different algorithm."
+        }
+      },
+      "expected": {
+        "math_status": "fail", "completion_status": "pending", "zero_eligible": "eligible",
+        "stop_reason": "substantive_math_error", "issue_disposition": "confirmed", "cut_test": "not_applicable"
+      }
+    }
+  ]
+}

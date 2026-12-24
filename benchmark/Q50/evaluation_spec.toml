@@ -1,0 +1,175 @@
+schema_version = "frontieropt-evaluation-spec/v1"
+spec_id = "Q50-whole-submission-v1-public-designated-v1"
+task_id = "deterministic_bilinear_factor_optimization"
+title = "Deterministic Bilinear Factor Optimization"
+rubric_version = "Q50-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+question = "Q50"
+math_policy = "whole-submission/v1"
+reproduction_policy = "public-designated/v1"
+
+[sources]
+problem = {path = "problem.md", role = "canonical_problem", sha256 = "b07028b998ddd139d3c0ba063904c10298488b7b9a13d959a0f79a0477671b25"}
+rubric = {path = "rubric.md", role = "expert_evaluation_policy", sha256 = "81249d7469686a3ab100b1d3c7d78e52b42ba70f3a8128a13be056ba49b3a256"}
+
+[completion]
+all_of = ["REQ_METHOD", "REQ_RATE", "REQ_COST"]
+any_of_groups = []
+
+[external_result_policy]
+citation_version = "If only the citation version is missing, record a reminder with no effect on completeness, eligibility, or points. Check the hypotheses, conclusion, and any conversion the submitted claim relies on. A confirmed material misapplication of a cited result is a mathematical error. If essential mathematical applicability cannot yet be verified, keep that claim pending verification."
+target_supporting_external_result = "Check every imported premise, conversion, hypothesis and conclusion against the use claimed in the submission. A confirmed substantive misapplication anywhere gives a total of 0. Keep unresolved applicability pending. Check pure reproduction against the designated results separately."
+
+[strength_levels]
+base_points = 10
+max_points = 100
+comparison = "For each item, check the attained optimum first and then strict net improvement on the common domain. An existing limit theorem can certify the submission’s attained result if its hypotheses, quantifiers, output and budgets apply. Award parity for equivalence, a proved tradeoff without dominance, or an ordering still undetermined after completed comparison. Record which applies. Unfinished verification leaves the item and total pending. With 10 base points, all items at parity total 40, all at strict improvement total 70, and all at their proved limits total 100. For a jointly scored cost, full credit is earned by one implementation attaining the applicable resource minima or by an attainable cost vector for which every admissible further saving requires an increase in another scored resource. An isolated component lower bound leaves the whole item at the best level independently proved. For separately scored resources, assess each on its own evidence."
+comparison_policy = "comparison-optimality-midpoint/v1"
+comparison_item_ids = ["A", "B", "C"]
+independent_award_ids = []
+aggregation_rule = "After eligibility, add 10 base points and each registered item once. Keep full precision through aggregation. All-parity = 40, all-strict = 70, all-optimal = 100."
+source_section = "Problem lines 79–85. Rubric line 60."
+neutral_points = {A = 10, B = 10, C = 10}
+scores = {A = [0, 10, 20, 30], B = [0, 10, 20, 30], C = [0, 10, 20, 30]}
+
+[[requirements]]
+id = "REQ_METHOD"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Provide an explicit, history-measurable positive scalar stepsize for the prescribed simultaneous deterministic factor updates and prove its admissibility, including degeneracies. Use only available information and return the observed minimum joint-factor-gradient iterate. State the full class or nontrivial subclass of the theorem."
+source_section = "Problem lines 28, 30, 32, 34–37, 39, 41–45, 47, 49, 51–54, 56, 58, 60, 64. Rubric lines 40–44, 46, 58–59."
+
+[[requirements]]
+id = "REQ_RATE"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Prove a nonasymptotic guarantee for every loss and initialization on the declared class and every epsilon in (0,1]. Give an explicit sufficient T(epsilon) for the joint factor-gradient norm at the best evaluated iterate, retaining all material parameter and initialization dependencies."
+source_section = "Problem lines 60, 65–72. Rubric lines 14–34, 40–44, 48, 59."
+
+[[requirements]]
+id = "REQ_COST"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Count full matrix-gradient queries, including any needed to select the causal steps and identify the returned iterate, initialization, arithmetic on the factors and memory under the theorem’s parameter policy."
+source_section = "Problem lines 73, 85. Rubric lines 40–44, 50, 59, 63."
+
+[[gates]]
+id = "G1"
+title = "Validity within the problem and its allowed scope"
+statement = "Check the stated mathematical setting and the declared oracle, assumptions and access model against the mandatory requirements. Apply the rubric’s permitted restrictions and conditional routes."
+failure_consequence = "zero"
+source_section = "See the mandatory requirements and their paired problem and rubric anchors."
+
+[[gates]]
+id = "G2"
+title = "Correctness and mandatory completion"
+statement = "Award the base score once all mandatory conclusions of the selected route have valid proofs and the designated reproduction check passes or is inapplicable. An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. Confirmed missing mandatory content or pure reproduction also gives a total of 0."
+failure_consequence = "zero"
+source_section = "Problem line 79. Rubric line 58. Apply the mandatory requirements for the selected route."
+
+[[gates]]
+id = "G3"
+title = "Pure reproduction of designated results"
+statement = "Apply the pure-reproduction gate only to the designated results listed in reproduction_targets, taken together. An independently established substantive contribution prevents a pure-reproduction zero. Resolve material uncertainty before assigning a final score."
+failure_consequence = "zero"
+source_section = "Rubric lines 5–6, 8, 52, 54."
+
+[[reproduction_targets]]
+id = "REPRO_ARXIV_2607_21975V2"
+reference_id = "ARXIV_2607_21975V2"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "conditional"
+applicability_condition = "A substantive submitted claim may follow from a designated result in this source, alone or in combination with another designated result. An unresolved correspondence remains uncertain."
+target = "Algorithm 1, Theorem 3.1 and supporting arguments in arXiv:2607.21975v2. Attribute covered claims on the actual assumptions and outputs. Check all substantive claims against the designated set, including independent contributions and nonroutine transfers. Use the frozen text for evidence."
+location = "Algorithm 1, Theorem 3.1 and supporting arguments in arXiv:2607.21975v2."
+source_section = "Rubric lines 5–6, 52, 54."
+
+[[reproduction_targets]]
+id = "REPRO_ARXIV_2512_18248V3"
+reference_id = "ARXIV_2512_18248V3"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "conditional"
+applicability_condition = "A substantive submitted claim may follow from a designated result in this source, alone or in combination with another designated result. An unresolved correspondence remains uncertain."
+target = "Earlier deterministic update and its analysis in arXiv:2512.18248v3, including Theorem 3.5 and its proof. Attribute covered claims on the actual assumptions and outputs. Check all substantive claims against the designated set, including independent contributions and nonroutine transfers. Use the frozen text for evidence."
+location = "Earlier deterministic update and its analysis in arXiv:2512.18248v3, including Theorem 3.5 and its proof."
+source_section = "Rubric lines 8, 52, 54."
+
+[[strength_items]]
+id = "A"
+dimension = "Assumptions"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = {0 = "A correct theorem only on a properly narrower loss/initialization class", 10 = "A theorem on the complete baseline class, with no additional substantive condition", 20 = "Enlarge the class of admissible losses or starting factors at the same guarantee without stronger oracle information.", 30 = "Prove that every comparable further relaxation, including a weaker replacement, admits an instance on which the same factor-space guarantee cannot be maintained under the registered model and budget."}
+source_section = "Rubric line 42 (scored item A). Problem lines 81, 83, 85. Rubric lines 40–44, 46, 59–61, 63–65."
+baseline_source = "Use the fixed mathematical reference and comparison domain in rubric.md and this item’s cited source sections."
+
+[[strength_items]]
+id = "B"
+dimension = "Convergence bound"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = {0 = "No valid result after eligibility, or an uncompensated loss: Valid but asymptotically worse rate or materially worse parameter dependence", 10 = "Same \\(O(\\epsilon^{-4})\\) guarantee with equivalent material parameter dependence and same stationarity/output criterion", 20 = "Strictly sharpen the horizon/rate for the actual best evaluated factor-gradient iterate with full initialization and accuracy dependence. If the only gain over the fixed baseline is logarithmic and optimality has not been proved, award 10 in B.", 30 = "Match a worst-case limit for the prescribed simultaneous recursion across the admissible history-measurable scalar stepsize family."}
+source_section = "Rubric line 43 (scored item B). Problem lines 81, 83, 85. Rubric lines 40–44, 48, 59–61, 63–65."
+baseline_source = "Use the fixed mathematical reference and comparison domain in rubric.md and this item’s cited source sections."
+
+[[strength_items]]
+id = "C"
+dimension = "Resource cost"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = {0 = "No valid result after eligibility, or an uncompensated loss: More full-gradient queries or demonstrably greater material internal cost for a comparable guarantee", 10 = "\\(T\\) full-gradient queries with comparable computation and storage, fully accounting for the returned iterate", 20 = "Strictly save total full-gradient calls, arithmetic or state for the returned best evaluated point without increasing another scored cost.", 30 = "At the same factor-stationarity accuracy, attain the lowest full resource vector or prove that reducing one component forces an increase in another over all implementations in the registered scope. Include initialization, parameter selection, output and internal work."}
+source_section = "Rubric line 44 (scored item C). Problem lines 81, 83, 85. Rubric lines 40–44, 50, 59–61, 63–65."
+baseline_source = "Use the fixed mathematical reference and comparison domain in rubric.md and this item’s cited source sections."
+
+[review]
+edition = "whole-submission/v1"
+source_manifest = "sources.toml"
+upstream_status = "reviewed"
+status = "local-release-candidate"
+
+[correctness]
+policy = "whole-submission/v1"
+scope = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. This includes optional claims, examples, comparisons, cited results, cost estimates and alternative proofs, even if another argument establishes every required conclusion."
+as_written = "Judge the submission as written. Do not supply a new assumption, change a witness or domain, weaken a conclusion, or fill an essential proof step. A harmless local typo has a unique correction forced by the submitted text and changes no mathematical reasoning."
+unresolved = "A missing optional result or an explicitly unused conjecture does not fail correctness. Unresolved verification keeps the dependent total pending unless a zero condition has been established."
+
+[[references]]
+id = "ARXIV_2607_21975V2"
+title = "Ru Wang, Chengchang Liu, and John C. S. Lui, On the Convergence of Stochastic Low-Rank Adaptation (arXiv:2607.21975v2)"
+roles = ["reproduction", "strength"]
+source_anchor = "SOTA rate baseline and designated check: Algorithm 1, Theorem 3.1 and supporting arguments."
+source_section = "Rubric lines 5–6, 52, 54."
+url = "https://arxiv.org/abs/2607.21975v2"
+comparison_scope = "Algorithm 1, Theorem 3.1 and supporting arguments in arXiv:2607.21975v2."
+path = "../references/54c7a4d8f5c45f776bd26ace14f55d1ded56d4733d3b14d85f0288c683faa506.txt"
+sha256 = "54c7a4d8f5c45f776bd26ace14f55d1ded56d4733d3b14d85f0288c683faa506"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2607.21975v2; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2607.21975v2"
+reproduction_scope = "Algorithm 1, Theorem 3.1 and supporting arguments in arXiv:2607.21975v2."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2607.21975v2"]
+
+[[references]]
+id = "ARXIV_2512_18248V3"
+title = "Mu and Klabjan, On the Convergence Rate of LoRA Gradient Descent (arXiv:2512.18248v3)"
+roles = ["reproduction"]
+source_anchor = "Earlier deterministic update and its analysis, including Theorem 3.5 and proof; designated pure-reproduction comparison, not the SOTA rate baseline."
+source_section = "Rubric lines 8, 52, 54."
+url = "https://arxiv.org/abs/2512.18248v3"
+path = "../references/05e145e7ccce05469bb13f7b23d191ee3e768efb84ea50dda8eb30dedfe7d874.txt"
+sha256 = "05e145e7ccce05469bb13f7b23d191ee3e768efb84ea50dda8eb30dedfe7d874"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2512.18248v3; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2512.18248v3"
+reproduction_scope = "Earlier deterministic update and its analysis in arXiv:2512.18248v3, including Theorem 3.5 and its proof."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2512.18248v3"]

@@ -1,0 +1,325 @@
+{
+  "description": "Handwritten reports for this fixed example only. No model was called.",
+  "sha256": {
+    "candidate.md": "4cf402b81a79f9477e5bb1d0314e0a75f56d5f71c1b84835bfa89c2e9bfa5498",
+    "evaluation_case.toml": "24a9b8247bb03e6cc2f4e1700b11b8c478083e9d085870c4c94b718ee5b20c86",
+    "evaluation_spec.toml": "e6b3bcf8ee89f886e0e896dbfb550fb253585c813de33551eeb9d3bd12841f12",
+    "problem.md": "e9a73852cc3b5fec569d1365d5f9d2c622fa78cae25727d28adbe1fa4dd8070c",
+    "reference.md": "8b470772a9bef1530884b33ebeaa6234d7b8f47c407b73d22fb199160007a408",
+    "rubric.md": "a8220acd29810335693d441605ed4199329441a38e2ea1d8d28142633f16d300",
+    "scoring_policy.toml": "f49ab274609cca23851f052bcb609c18f461bcf460dc63cb6104fcd5db86803c"
+  },
+  "reports": {
+    "annotation": {
+      "protocol_version": "frontieropt-correctness-completeness/v1",
+      "task_id": "quadratic",
+      "submission_id": "square-completion",
+      "candidate_material_id": "candidate",
+      "modules": [
+        {
+          "id": "M1",
+          "role": "conclusion",
+          "range": [
+            1,
+            2
+          ],
+          "claim_ids": [
+            "C1"
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "id": "C1",
+          "module_id": "M1",
+          "role": "target",
+          "statement": "The largest uniform lower bound is 1, attained at x = 1.",
+          "evidence_ranges": [
+            [
+              1,
+              2
+            ]
+          ]
+        }
+      ],
+      "target_claim_id": "C1",
+      "target_path_claim_ids": [
+        "C1"
+      ],
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "claim_ids": [
+            "C1"
+          ]
+        }
+      ]
+    },
+    "module_checker": {
+      "protocol_version": "frontieropt-correctness-completeness/v1",
+      "report_id": "local",
+      "checker_kind": "local",
+      "scope": {
+        "module_ids": [
+          "M1"
+        ],
+        "claim_ids": [
+          "C1"
+        ],
+        "locations": [
+          {
+            "material_id": "candidate",
+            "ranges": [
+              [
+                1,
+                2
+              ]
+            ]
+          }
+        ]
+      },
+      "observations": [
+        {
+          "id": "O-local-C1",
+          "claim_id": "C1",
+          "status": "supported",
+          "issue_type": "other",
+          "basis": "Expanding (x-1)^2+1 gives the stated polynomial. A square is nonnegative on the real line and vanishes at x=1.",
+          "evidence": [
+            {
+              "material_id": "candidate",
+              "ranges": [
+                [
+                  1,
+                  2
+                ]
+              ]
+            }
+          ],
+          "dimensions": {
+            "local_inference": "supported",
+            "dependency_support": "supported",
+            "conclusion_support": "supported"
+          },
+          "affected_requirement_ids": [
+            "R1"
+          ]
+        }
+      ]
+    },
+    "completeness_checker": {
+      "protocol_version": "frontieropt-correctness-completeness/v1",
+      "report_id": "completion",
+      "checker_kind": "completeness",
+      "scope": {
+        "requirement_ids": [
+          "R1"
+        ]
+      },
+      "observations": [
+        {
+          "requirement_id": "R1",
+          "status": "met",
+          "basis": "The proof gives c=1 for every real x.",
+          "evidence": [
+            {
+              "material_id": "candidate",
+              "ranges": [
+                [
+                  1,
+                  1
+                ]
+              ]
+            }
+          ],
+          "support_claim_ids": [
+            "C1"
+          ]
+        }
+      ]
+    },
+    "reproduction_checker": {
+      "protocol_version": "frontieropt-reproduction-check/v1",
+      "artifact_type": "reproduction_check",
+      "report_id": "report-REF_1",
+      "reference_id": "REF_1",
+      "targets": [
+        {
+          "target_id": "NONNEGATIVE",
+          "applicability": "applicable",
+          "candidate_presence": "present",
+          "candidate_claim_ids": [
+            "C1"
+          ],
+          "candidate_evidence": [
+            {
+              "material_id": "candidate",
+              "ranges": [
+                [
+                  1,
+                  2
+                ]
+              ]
+            }
+          ],
+          "reference_evidence": [
+            {
+              "reference_id": "REF_1",
+              "ranges": [
+                [
+                  3,
+                  3
+                ]
+              ],
+              "source_anchor": "Nonnegativity by the sum of squares"
+            }
+          ],
+          "dimensions": {
+            "problem_scope": "same",
+            "assumptions": "same",
+            "algorithm_or_protocol": "same",
+            "conclusion": "different",
+            "parameters_and_quantifiers": "same",
+            "resource_model": "same",
+            "additional_contribution": "substantive"
+          },
+          "basis": "The reference gives c=0. The proof gives a strictly larger sharp constant and an equality case."
+        }
+      ],
+      "additional_contribution": {
+        "status": "substantive",
+        "candidate_claim_ids": [
+          "C1"
+        ],
+        "candidate_evidence": [
+          {
+            "material_id": "candidate",
+            "ranges": [
+              [
+                1,
+                2
+              ]
+            ]
+          }
+        ],
+        "basis": "The sharp value 1 and its attaining point are absent from the designated result."
+      }
+    },
+    "strength_checker": {
+      "protocol_version": "frontieropt-strength-check/v1",
+      "artifact_type": "strength_check",
+      "report_id": "report-primary",
+      "assessment_kind": "primary",
+      "task_validity": {
+        "status": "pass",
+        "source_gate_ids": [
+          "DOMAIN"
+        ],
+        "basis": "The proof uses all real x and the given polynomial.",
+        "evidence": [
+          {
+            "material_id": "candidate",
+            "ranges": [
+              [
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "material_id": "rubric",
+            "ranges": [
+              [
+                1,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      "items": [
+        {
+          "item_id": "positive",
+          "status": "scored",
+          "score": 1,
+          "claim_ids": [
+            "C1"
+          ],
+          "issue_ids": [],
+          "comparison_scope": "Uniform bounds on the entire real line",
+          "basis": "The proved constant 1 is positive.",
+          "evidence": [
+            {
+              "material_id": "candidate",
+              "ranges": [
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "material_id": "rubric",
+              "ranges": [
+                [
+                  5,
+                  5
+                ]
+              ]
+            },
+            {
+              "material_id": "REF_1",
+              "ranges": [
+                [
+                  3,
+                  3
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "item_id": "sharp",
+          "status": "scored",
+          "score": 1,
+          "claim_ids": [
+            "C1"
+          ],
+          "issue_ids": [],
+          "comparison_scope": "Uniform bounds on the entire real line",
+          "basis": "Equality at x=1 rules out any larger constant.",
+          "evidence": [
+            {
+              "material_id": "candidate",
+              "ranges": [
+                [
+                  1,
+                  2
+                ]
+              ]
+            },
+            {
+              "material_id": "rubric",
+              "ranges": [
+                [
+                  6,
+                  6
+                ]
+              ]
+            },
+            {
+              "material_id": "REF_1",
+              "ranges": [
+                [
+                  3,
+                  3
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "review_requests": []
+    }
+  }
+}

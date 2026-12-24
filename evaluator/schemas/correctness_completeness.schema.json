@@ -1,0 +1,871 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Correctness/completeness result snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol_version",
+    "artifact_type",
+    "evaluation_id",
+    "artifact_version",
+    "supersedes",
+    "task_id",
+    "submission_id",
+    "annotation",
+    "target_claim_id",
+    "claim_reviews",
+    "requirements",
+    "issues",
+    "pending_reasons",
+    "decision",
+    "execution",
+    "evidence_ledger",
+    "generated_at"
+  ],
+  "properties": {
+    "math_policy": {"const": "whole-submission/v1"},
+    "protocol_version": {
+      "const": "frontieropt-correctness-completeness/v1"
+    },
+    "artifact_type": {
+      "const": "correctness_completeness"
+    },
+    "evaluation_id": {
+      "$ref": "#/$defs/non_empty"
+    },
+    "artifact_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "supersedes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "task_id": {
+      "$ref": "#/$defs/non_empty"
+    },
+    "submission_id": {
+      "$ref": "#/$defs/non_empty"
+    },
+    "spec_id": {
+      "$ref": "#/$defs/non_empty"
+    },
+    "spec_sha256": {
+      "$ref": "#/$defs/non_empty"
+    },
+    "candidate_sha256": {
+      "$ref": "#/$defs/non_empty"
+    },
+    "external_source_required": {
+      "type": "boolean"
+    },
+    "annotation": {
+      "$ref": "annotation.schema.json"
+    },
+    "target_claim_id": {
+      "$ref": "#/$defs/non_empty"
+    },
+    "claim_reviews": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/claim_review"
+      }
+    },
+    "requirements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/requirement_result"
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/issue"
+      }
+    },
+    "pending_reasons": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/pending_reason"
+      }
+    },
+    "decision": {
+      "$ref": "#/$defs/decision"
+    },
+    "execution": {
+      "$ref": "#/$defs/execution"
+    },
+    "evidence_ledger": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence_entry"
+      }
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "$defs": {
+    "non_empty": {
+      "type": "string",
+      "minLength": 1
+    },
+    "range": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "type": "integer",
+          "minimum": 1
+        }
+      ],
+      "items": false,
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "material_id",
+        "ranges"
+      ],
+      "properties": {
+        "material_id": {
+          "$ref": "#/$defs/non_empty"
+        },
+        "ranges": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/range"
+          }
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "claim_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claim_id",
+        "module_id",
+        "status",
+        "local_inference",
+        "dependency_support",
+        "conclusion_support",
+        "basis",
+        "evidence",
+        "issue_ids",
+        "checked_by"
+      ],
+      "properties": {
+        "claim_id": {
+          "$ref": "#/$defs/non_empty"
+        },
+        "module_id": {
+          "$ref": "#/$defs/non_empty"
+        },
+        "status": {
+          "enum": [
+            "supported",
+            "error_candidate",
+            "uncertain",
+            "not_run"
+          ]
+        },
+        "local_inference": {
+          "$ref": "#/$defs/dimension_status"
+        },
+        "dependency_support": {
+          "$ref": "#/$defs/dimension_status"
+        },
+        "conclusion_support": {
+          "$ref": "#/$defs/dimension_status"
+        },
+        "basis": {
+          "$ref": "#/$defs/non_empty"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/location"
+          }
+        },
+        "issue_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/non_empty"
+          }
+        },
+        "checked_by": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/non_empty"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "not_run"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "checked_by": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "supported",
+                  "error_candidate",
+                  "uncertain"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "checked_by": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "requirement_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requirement_id",
+        "status",
+        "basis",
+        "evidence",
+        "support_claim_ids",
+        "checked_by"
+      ],
+      "properties": {
+        "requirement_id": {
+          "$ref": "#/$defs/non_empty"
+        },
+        "status": {
+          "enum": [
+            "met",
+            "not_met",
+            "not_applicable",
+            "pending",
+            "not_run"
+          ]
+        },
+        "basis": {
+          "$ref": "#/$defs/non_empty"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/location"
+          }
+        },
+        "support_claim_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/non_empty"
+          }
+        },
+        "checked_by": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/non_empty"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "not_run"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "checked_by": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "met",
+                  "not_met",
+                  "not_applicable",
+                  "pending"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "checked_by": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "dimension_status": {
+      "enum": [
+        "supported",
+        "error_candidate",
+        "uncertain",
+        "not_assessed"
+      ]
+    },
+    "issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "disposition",
+        "claim_ids",
+        "requirement_ids",
+        "locations",
+        "basis",
+        "substantive",
+        "target_impact",
+        "discovery_report_ids",
+        "confirmation_report_ids"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/non_empty"
+        },
+        "kind": {
+          "enum": [
+            "math_error",
+            "missing_requirement",
+            "resource_accounting",
+            "ambiguity",
+            "dependency",
+            "annotation_gap",
+            "external_source",
+            "technical"
+          ]
+        },
+        "disposition": {
+          "enum": [
+            "confirmed",
+            "non_blocking",
+            "unresolved",
+            "cancelled"
+          ]
+        },
+        "claim_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/non_empty"
+          }
+        },
+        "requirement_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/non_empty"
+          }
+        },
+        "locations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/location"
+          }
+        },
+        "basis": {
+          "$ref": "#/$defs/non_empty"
+        },
+        "substantive": {
+          "enum": [
+            "yes",
+            "no",
+            "pending",
+            "not_applicable"
+          ]
+        },
+        "target_impact": {
+          "enum": [
+            "target_blocked",
+            "target_not_blocked",
+            "pending",
+            "not_assessed"
+          ]
+        },
+        "discovery_report_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/non_empty"
+          }
+        },
+        "confirmation_report_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/non_empty"
+          }
+        },
+        "external_source_required": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "disposition": {
+                "enum": [
+                  "confirmed",
+                  "non_blocking"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "locations": {
+                "minItems": 1
+              },
+              "confirmation_report_ids": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "pending_reason": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "basis"
+      ],
+      "properties": {
+        "code": {
+          "enum": [
+            "pending_math",
+            "pending_requirement",
+            "pending_source",
+            "pending_technical",
+            "not_run_due_to_early_stop",
+            "annotation_gap"
+          ]
+        },
+        "basis": {
+          "$ref": "#/$defs/non_empty"
+        },
+        "claim_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/non_empty"
+          }
+        },
+        "issue_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/non_empty"
+          }
+        },
+        "requirement_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/non_empty"
+          }
+        }
+      }
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "math_status",
+        "completion_status",
+        "zero_eligible",
+        "zero_reasons",
+        "basis",
+        "decisive_issue_ids",
+        "zero_checks"
+      ],
+      "properties": {
+        "math_status": {
+          "enum": [
+            "pass",
+            "fail",
+            "pending"
+          ]
+        },
+        "completion_status": {
+          "enum": [
+            "pass",
+            "fail",
+            "pending"
+          ]
+        },
+        "zero_eligible": {
+          "enum": [
+            "eligible",
+            "not_eligible",
+            "pending"
+          ]
+        },
+        "zero_reasons": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "target_blocking_math_error",
+              "substantive_math_error",
+              "mandatory_requirement_missing"
+            ]
+          }
+        },
+        "basis": {
+          "$ref": "#/$defs/non_empty"
+        },
+        "decisive_issue_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/non_empty"
+          }
+        },
+        "zero_checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/zero_check"
+          }
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "module_ids",
+        "claim_ids",
+        "requirement_ids"
+      ],
+      "properties": {
+        "module_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/non_empty"
+          }
+        },
+        "claim_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/non_empty"
+          }
+        },
+        "requirement_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/non_empty"
+          }
+        }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stop_reason",
+        "checked_scope",
+        "cancelled_scope",
+        "report_ids",
+        "stages"
+      ],
+      "properties": {
+        "stop_reason": {
+          "enum": [
+            "completed",
+            "target_blocking_math_error",
+            "substantive_math_error",
+            "mandatory_requirement_missing",
+            "pending_math",
+            "pending_requirement",
+            "pending_technical",
+            "annotation_gap",
+            "budget_exhausted",
+            "other"
+          ]
+        },
+        "checked_scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "cancelled_scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "report_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/non_empty"
+          }
+        },
+        "stages": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "annotation",
+            "math",
+            "interface",
+            "completeness"
+          ],
+          "properties": {
+            "annotation": {
+              "enum": [
+                "completed",
+                "pending",
+                "failed"
+              ]
+            },
+            "math": {
+              "enum": [
+                "completed",
+                "pending",
+                "not_run"
+              ]
+            },
+            "interface": {
+              "enum": [
+                "completed",
+                "not_needed",
+                "pending",
+                "not_run"
+              ]
+            },
+            "completeness": {
+              "enum": [
+                "completed",
+                "pending",
+                "not_run"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "evidence_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "source_type",
+        "summary",
+        "locations"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/non_empty"
+        },
+        "source_type": {
+          "enum": [
+            "candidate",
+            "problem",
+            "background",
+            "agent_report"
+          ]
+        },
+        "summary": {
+          "$ref": "#/$defs/non_empty"
+        },
+        "locations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/location"
+          }
+        }
+      }
+    },
+    "zero_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "issue_id",
+        "repair_test",
+        "cut_test",
+        "zero_eligible",
+        "basis"
+      ],
+      "properties": {
+        "issue_id": {
+          "$ref": "#/$defs/non_empty"
+        },
+        "repair_test": {
+          "enum": [
+            "substantive",
+            "non_substantive",
+            "pending",
+            "not_applicable"
+          ]
+        },
+        "cut_test": {
+          "enum": [
+            "target_blocked",
+            "target_not_blocked",
+            "pending",
+            "not_applicable"
+          ]
+        },
+        "zero_eligible": {
+          "enum": [
+            "eligible",
+            "not_eligible",
+            "pending"
+          ]
+        },
+        "basis": {
+          "$ref": "#/$defs/non_empty"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "properties": {
+              "zero_eligible": {
+                "const": "eligible"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "decision": {
+            "properties": {
+              "zero_reasons": {
+                "minItems": 1
+              },
+              "zero_checks": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "properties": {
+              "zero_eligible": {
+                "enum": [
+                  "not_eligible",
+                  "pending"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "decision": {
+            "properties": {
+              "zero_reasons": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "execution",
+          "decision"
+        ],
+        "properties": {
+          "execution": {
+            "required": [
+              "stop_reason"
+            ],
+            "properties": {
+              "stop_reason": {
+                "const": "mandatory_requirement_missing"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "decision": {
+            "properties": {
+              "completion_status": {
+                "const": "fail"
+              },
+              "zero_eligible": {
+                "const": "eligible"
+              },
+              "zero_reasons": {
+                "contains": {
+                  "const": "mandatory_requirement_missing"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

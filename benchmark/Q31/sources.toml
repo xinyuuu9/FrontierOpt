@@ -1,0 +1,33 @@
+task_id = "inverse_hessian_iteration_counterexample"
+spec_id = "Q31-whole-submission-v1-public-designated-v1"
+title = "Can the given inverse-Hessian iteration fail to converge?"
+question = "Q31"
+rubric_version = "Q31-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "e1891e0e0753b7b71f4c3ba07faebd1b5bda20269b28f50f09fbbf89a98ec54d"
+rubric_path = "rubric.md"
+rubric_sha256 = "722bf658ce13eec264345d9453040d41b4cf54433d0806a82c270ef5b3bde364"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "18645eec45f4ede2cdb2643aa09a5ae12e194fb2b01de62ac46d138be502bed4"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "20e101925444722053a37418dc9d0444f246b0f57e993b6878645d6362e48589"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "LIU_DFP_V1"
+title = "Liu et al., A counterexample to global convergence of classical DFP under the standard strong Wolfe conditions, arXiv:2608.21708v1"
+roles = ["reproduction", "strength"]
+source_anchor = "The sole reproduction reference is the entire v1 paper, including its construction and routine consequences. Strength uses Theorem 1 with its proof (including arbitrary preassigned ratio cap K>1), Corollary 2 for prescribed initialization, and stated qualifications on compatible simultaneous guarantees."
+source_section = "Rubric lines 5, 7–11, 13, 15, 19, 21–24, 40, 42, 44."
+url = "https://arxiv.org/abs/2608.21708v1"
+comparison_scope = "Theorem 1 and its proof including conditioning caps, Corollary 2 for prescribed initialization, and the stated qualifications on simultaneously attainable scope, curvature and failure."
+path = "../references/b838b059cc5ba87c1a80edf7b8ae171ebd9727759b25ebf38e6bdf2d40a7e3ee.txt"
+sha256 = "b838b059cc5ba87c1a80edf7b8ae171ebd9727759b25ebf38e6bdf2d40a7e3ee"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2608.21708v1; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2608.21708v1"
+reproduction_scope = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2608.21708v1"]

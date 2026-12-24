@@ -1,0 +1,33 @@
+task_id = "unified_accelerated_gradient_dynamics"
+spec_id = "Q45-whole-submission-v1-public-designated-v1"
+title = "Unified Accelerated-Gradient Dynamics: Exact Reductions, Lyapunov Theory, and Order-Level Comparisons"
+question = "Q45"
+rubric_version = "Q45-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "6cdb12c493c503ecda44da7ff3d468652d1c164398cc31230c8d2a366baa041c"
+rubric_path = "rubric.md"
+rubric_sha256 = "547059ec9363fa43494f08fbc962dd149bfcc59ad614105bdf8b396eb7636f76"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "fc7792d5252d5146cb9ff876ea07884096ed263631a9a5d31e637078f4df30dc"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "e6897961e92186737ea829b0525bf98f6f26ac90c0e55b8db6e421821f110272"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "UGM"
+title = "Danqing Zhou, Shiqian Ma and Junfeng Yang, UGM: A Unified Framework and New Perspectives for Accelerated Gradient Methods in Smooth and Strongly Convex Optimization, arXiv:2608.27368v1"
+roles = ["reproduction", "strength"]
+source_anchor = "Only Sections 2–3 and Appendix B of UGM v1: the unified iteration, exact initialized reductions, shared-potential theorem types and asymptotic convergence orders. No paper-specific Lyapunov coefficients or exact finite-κ factors are required."
+source_section = "Rubric lines 7, 9, 11, 13–16, 18, 20, 22, 24, 35, 37."
+url = "https://arxiv.org/abs/2608.27368v1"
+comparison_scope = "UGM v1, Sections 2–3 and Appendix B, including exact initialized update reductions and order-level convergence comparisons."
+path = "../references/07228db00e0fdde6f8a1c1397bca5dbbb81474a50150e0ba698ab1fbc2dde649.txt"
+sha256 = "07228db00e0fdde6f8a1c1397bca5dbbb81474a50150e0ba698ab1fbc2dde649"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2608.27368v1; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2608.27368v1"
+reproduction_scope = "UGM v1, Sections 2–3 and Appendix B, including exact initialized update reductions and order-level convergence comparisons."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2608.27368v1"]

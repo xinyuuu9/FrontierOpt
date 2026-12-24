@@ -1,0 +1,298 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Structured mathematics checker report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol_version",
+    "report_id",
+    "checker_kind",
+    "scope",
+    "observations"
+  ],
+  "properties": {
+    "protocol_version": {
+      "const": "frontieropt-correctness-completeness/v1"
+    },
+    "report_id": {
+      "$ref": "#/$defs/non_empty"
+    },
+    "checker_kind": {
+      "enum": [
+        "local",
+        "interface",
+        "decisive"
+      ]
+    },
+    "scope": {
+      "$ref": "#/$defs/scope"
+    },
+    "independent_of_report_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/non_empty"
+      },
+      "minItems": 1
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/observation"
+      }
+    },
+    "decisive_assessment": {
+      "$ref": "#/$defs/decisive_assessment"
+    }
+  },
+  "$defs": {
+    "non_empty": {
+      "type": "string",
+      "minLength": 1
+    },
+    "range": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "type": "integer",
+          "minimum": 1
+        }
+      ],
+      "items": false,
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "material_id",
+        "ranges"
+      ],
+      "properties": {
+        "material_id": {
+          "$ref": "#/$defs/non_empty"
+        },
+        "ranges": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/range"
+          }
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "module_ids",
+        "claim_ids",
+        "locations"
+      ],
+      "properties": {
+        "module_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/non_empty"
+          }
+        },
+        "claim_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/non_empty"
+          }
+        },
+        "locations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/location"
+          }
+        }
+      }
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "claim_id",
+        "status",
+        "issue_type",
+        "basis",
+        "evidence",
+        "affected_requirement_ids"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/non_empty"
+        },
+        "claim_id": {
+          "$ref": "#/$defs/non_empty"
+        },
+        "status": {
+          "enum": [
+            "supported",
+            "error_candidate",
+            "uncertain"
+          ]
+        },
+        "issue_type": {
+          "enum": [
+            "algebra",
+            "inequality",
+            "assumption",
+            "quantifier",
+            "parameter_range",
+            "edge_case",
+            "dependency",
+            "information_flow",
+            "resource_count",
+            "ambiguity",
+            "external_source",
+            "annotation_gap",
+            "other"
+          ]
+        },
+        "basis": {
+          "$ref": "#/$defs/non_empty"
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/location"
+          }
+        },
+        "dimensions": {
+          "$ref": "#/$defs/dimensions"
+        },
+        "affected_requirement_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/non_empty"
+          }
+        }
+      }
+    },
+    "decisive_assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "verdict",
+        "substantive",
+        "affected_requirement_ids",
+        "basis",
+        "evidence"
+      ],
+      "properties": {
+        "verdict": {
+          "enum": [
+            "confirmed",
+            "refuted",
+            "pending"
+          ]
+        },
+        "substantive": {
+          "enum": [
+            "yes",
+            "no",
+            "pending"
+          ]
+        },
+        "affected_requirement_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/non_empty"
+          }
+        },
+        "basis": {
+          "$ref": "#/$defs/non_empty"
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/location"
+          }
+        }
+      }
+    },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "local_inference",
+        "dependency_support",
+        "conclusion_support"
+      ],
+      "properties": {
+        "local_inference": {
+          "$ref": "#/$defs/dimension_status"
+        },
+        "dependency_support": {
+          "$ref": "#/$defs/dimension_status"
+        },
+        "conclusion_support": {
+          "$ref": "#/$defs/dimension_status"
+        }
+      }
+    },
+    "dimension_status": {
+      "enum": [
+        "supported",
+        "error_candidate",
+        "uncertain",
+        "not_assessed"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "checker_kind": {
+            "const": "decisive"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "decisive_assessment",
+          "independent_of_report_ids"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "checker_kind": {
+            "enum": [
+              "local",
+              "interface"
+            ]
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "required": [
+            "decisive_assessment"
+          ]
+        }
+      }
+    }
+  ]
+}

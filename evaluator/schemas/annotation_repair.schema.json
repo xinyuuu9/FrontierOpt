@@ -1,0 +1,340 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Targeted annotation repair report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol_version",
+    "report_id",
+    "base_annotation_digest",
+    "scope",
+    "outcome",
+    "operations",
+    "basis",
+    "evidence"
+  ],
+  "properties": {
+    "protocol_version": {
+      "const": "frontieropt-correctness-completeness/v1"
+    },
+    "report_id": {
+      "$ref": "annotation.schema.json#/$defs/non_empty"
+    },
+    "base_annotation_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "scope": {
+      "$ref": "#/$defs/scope"
+    },
+    "outcome": {
+      "enum": [
+        "repaired",
+        "unresolved"
+      ]
+    },
+    "operations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/operation"
+      }
+    },
+    "basis": {
+      "$ref": "annotation.schema.json#/$defs/non_empty"
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "annotation.schema.json#/$defs/location"
+      }
+    }
+  },
+  "$defs": {
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "module_ids",
+        "claim_ids",
+        "requirement_ids",
+        "locations"
+      ],
+      "properties": {
+        "module_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "annotation.schema.json#/$defs/non_empty"
+          }
+        },
+        "claim_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "annotation.schema.json#/$defs/non_empty"
+          }
+        },
+        "requirement_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "annotation.schema.json#/$defs/non_empty"
+          }
+        },
+        "locations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "annotation.schema.json#/$defs/location"
+          }
+        }
+      }
+    },
+    "operation": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/add_module"
+        },
+        {
+          "$ref": "#/$defs/replace_module"
+        },
+        {
+          "$ref": "#/$defs/add_claim"
+        },
+        {
+          "$ref": "#/$defs/replace_claim"
+        },
+        {
+          "$ref": "#/$defs/add_dependency"
+        },
+        {
+          "$ref": "#/$defs/remove_dependency"
+        },
+        {
+          "$ref": "#/$defs/replace_requirement"
+        },
+        {
+          "$ref": "#/$defs/replace_target_path"
+        },
+        {
+          "$ref": "#/$defs/add_covered_range"
+        },
+        {
+          "$ref": "#/$defs/remove_unmapped_range"
+        }
+      ]
+    },
+    "add_module": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "module"
+      ],
+      "properties": {
+        "kind": {
+          "const": "add_module"
+        },
+        "module": {
+          "$ref": "annotation.schema.json#/$defs/module"
+        }
+      }
+    },
+    "replace_module": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "module_id",
+        "module"
+      ],
+      "properties": {
+        "kind": {
+          "const": "replace_module"
+        },
+        "module_id": {
+          "$ref": "annotation.schema.json#/$defs/non_empty"
+        },
+        "module": {
+          "$ref": "annotation.schema.json#/$defs/module"
+        }
+      }
+    },
+    "add_claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "claim"
+      ],
+      "properties": {
+        "kind": {
+          "const": "add_claim"
+        },
+        "claim": {
+          "$ref": "annotation.schema.json#/$defs/claim"
+        }
+      }
+    },
+    "replace_claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "claim_id",
+        "claim"
+      ],
+      "properties": {
+        "kind": {
+          "const": "replace_claim"
+        },
+        "claim_id": {
+          "$ref": "annotation.schema.json#/$defs/non_empty"
+        },
+        "claim": {
+          "$ref": "annotation.schema.json#/$defs/claim"
+        }
+      }
+    },
+    "add_dependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "dependency"
+      ],
+      "properties": {
+        "kind": {
+          "const": "add_dependency"
+        },
+        "dependency": {
+          "$ref": "annotation.schema.json#/$defs/dependency"
+        }
+      }
+    },
+    "remove_dependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "dependency"
+      ],
+      "properties": {
+        "kind": {
+          "const": "remove_dependency"
+        },
+        "dependency": {
+          "$ref": "annotation.schema.json#/$defs/dependency"
+        }
+      }
+    },
+    "replace_requirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "requirement_id",
+        "requirement"
+      ],
+      "properties": {
+        "kind": {
+          "const": "replace_requirement"
+        },
+        "requirement_id": {
+          "$ref": "annotation.schema.json#/$defs/non_empty"
+        },
+        "requirement": {
+          "$ref": "annotation.schema.json#/$defs/requirement_link"
+        }
+      }
+    },
+    "replace_target_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "target_path_claim_ids"
+      ],
+      "properties": {
+        "kind": {
+          "const": "replace_target_path"
+        },
+        "target_path_claim_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "annotation.schema.json#/$defs/non_empty"
+          }
+        }
+      }
+    },
+    "add_covered_range": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "location"
+      ],
+      "properties": {
+        "kind": {
+          "const": "add_covered_range"
+        },
+        "location": {
+          "$ref": "annotation.schema.json#/$defs/location"
+        }
+      }
+    },
+    "remove_unmapped_range": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "location"
+      ],
+      "properties": {
+        "kind": {
+          "const": "remove_unmapped_range"
+        },
+        "location": {
+          "$ref": "annotation.schema.json#/$defs/location"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "repaired"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "operations": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "unresolved"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "operations": {
+            "maxItems": 0
+          }
+        }
+      }
+    }
+  ]
+}

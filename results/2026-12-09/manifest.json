@@ -1,0 +1,44 @@
+{
+  "as_of": "2026-12-09T20:31:58+08:00",
+  "source": "https://github.com/xinyuuu9/FrontierOpt",
+  "protocol": "Original published protocol of 9 December 2026",
+  "judge": "GPT-6.2-astra",
+  "reasoning_effort": "max",
+  "scale": 100,
+  "problems": 63,
+  "models": 8,
+  "graded": 501,
+  "non_submissions": 3,
+  "regraded": false,
+  "mathematical_correctness": "An error that invalidates a required conclusion gives a total of zero.",
+  "files_sha256": {
+    ".nojekyll": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "LICENSE": "c362306ae48908a4dae147ec4d4c78feaa1a7be3316b3a89b93debc676c7b7ff",
+    "README.md": "bc4a2fa70eb6a0daa70378ed0a1a05bb1576974104e34acc24d11a66feb6c146",
+    "app.js": "c708f163d6c252910c117c9781d2f932dd0783c2e2ed625c85b9775bf9fb37bd",
+    "catalog.js": "67034e41835e92bb635ec691dee305e83b1cb502815939968f1f5fbac11c5f15",
+    "classification.js": "413bdb227ec219b9d56e77f7bb2a4e541ab5732b6834fd566f8ca55a090709cc",
+    "figures/composition.pdf": "100e0ef24409447c270a7eeca009e01b8a2adcb686275dc7e27188cb4d589859",
+    "figures/composition.png": "7f1a2b7e7995e19ed7f529f4f954ceb2e589b024194e09907ace5df88d3667b5",
+    "figures/workflow.pdf": "4168a1b3aec9830a8c02f0a8abb14d5d6361b2e2898c59f8b08eb6606aea7f77",
+    "figures/workflow.png": "537d79b4d9013ddc80ba35499a5f4777fb22c15d5b46735af43e9a26731ce05b",
+    "index.html": "e9ccc47961501290be4262ba953d6a5ae0c03e940cedd00ae37dea622bab14c1",
+    "results.json": "f70203cf94d27df684b85f19509b04467239c609ab99420dcba9196d34e6b71a",
+    "task-ids.csv": "744e42b44acce89015a05fea0304e96985428897b085af5b45b138dd5a41f658"
+  },
+  "round": "r1",
+  "web_search": {
+    "disabled": 445,
+    "live": 56
+  },
+  "original_maximum": 10,
+  "reviewed_scores": 3,
+  "public_score_multiplier": 10,
+  "original_result_protocols": [
+    "frontieropt-evaluation-result/v1"
+  ],
+  "version_bindings_file": "../r1-versions.csv",
+  "version_bindings_sha256": "8777f1d1d715bf2bff2aa0a0f57da9e7914cefdf49518e090ebee3879210e0f7",
+  "task_versions_file": "../r1-tasks.csv",
+  "task_versions_sha256": "689ff3a465fc8fc143174e952d5f08e1c69ab7de0eda6c05893791bb1b4d4169"
+}

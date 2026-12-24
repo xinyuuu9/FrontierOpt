@@ -1,0 +1,28 @@
+task_id = "decentralized_muon"
+spec_id = "Q09-whole-submission-v1-public-designated-v1"
+title = "Decentralized Matrix Optimization with Muon Updates"
+question = "Q09"
+rubric_version = "Q09-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "6b918e508aa0cd4f5115eacc6f40bcbfa5f02be682e073f3411e7776fb58bd89"
+rubric_path = "rubric.md"
+rubric_sha256 = "8ba1ba9b44be4e21ee55f878b6a856abc4216583bdc0d6d682d177c48a0868bd"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "64d24bcd260bc20958dda48a71b427378d49cba98a1de67527cbe879721e98be"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "e92d7224b2c32d8c39bb9081e8075d0827b0f0b37cccfd09e0e03c54500e47d0"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "REF_DECENTRALIZED_MUON_1"
+role = ["reproduction", "strength"]
+path = "../references/8387786410e9c668918d5b4f75849c8196a49d01c4dd85d2b0f60f566faa4e32.txt"
+version = "arXiv:2510.01377v2"
+sha256 = "8387786410e9c668918d5b4f75849c8196a49d01c4dd85d2b0f60f566faa4e32"
+roles = ["reproduction", "strength"]
+title = "DeMuon"
+url = "https://arxiv.org/abs/2510.01377v2"
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2510.01377v2"]

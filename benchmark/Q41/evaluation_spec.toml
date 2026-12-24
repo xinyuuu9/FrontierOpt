@@ -1,0 +1,156 @@
+schema_version = "frontieropt-evaluation-spec/v1"
+spec_id = "Q41-whole-submission-v1-public-designated-v1"
+task_id = "resilient_decentralized_proximal_sketches"
+title = "Resilient decentralized stochastic proximal optimization"
+rubric_version = "Q41-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+question = "Q41"
+math_policy = "whole-submission/v1"
+reproduction_policy = "public-designated/v1"
+
+[sources]
+problem = {path = "problem.md", role = "canonical_problem", sha256 = "38ba25c83c9374ae1204c2b2e7bc42a59811743b77b7b0ba52f597862116d3c4"}
+rubric = {path = "rubric.md", role = "expert_evaluation_policy", sha256 = "8afc04ba4aa021b4def68f2479eb9d085537394616a768e755383ba51b5bdf17"}
+
+[completion]
+all_of = ["REQ_PRESCRIBED_RUNS", "REQ_CONSTANT_STEP", "REQ_DIMINISHING_STEP"]
+any_of_groups = []
+
+[external_result_policy]
+citation_version = "If only the citation version is missing, record a reminder with no effect on completeness, eligibility, or points. Check the hypotheses, conclusion, and any conversion the submitted claim relies on. A confirmed material misapplication of a cited result is a mathematical error. If essential mathematical applicability cannot yet be verified, keep that claim pending verification."
+target_supporting_external_result = "Check every imported premise, conversion, hypothesis and conclusion against the use claimed in the submission. A confirmed substantive misapplication anywhere gives a total of 0. Keep unresolved applicability pending. Check pure reproduction against the designated results separately."
+
+[strength_levels]
+base_points = 10
+max_points = 100
+comparison = "An eligible submission receives 10 base points plus its actual item scores, up to 100. Check an attained full-item optimum first, then a strict net improvement. Check the submitted result and any imported necessity or lower-bound theorem on their common class, information, parameter range, output and budgets. A completed comparison at parity gives 40 overall when the regular items are all at parity and no independent award is claimed."
+comparison_policy = "comparison-optimality-midpoint/v1"
+comparison_item_ids = ["A", "B", "C"]
+independent_award_ids = []
+neutral_points = {A = 10, B = 10, C = 10}
+
+[[requirements]]
+id = "REQ_PRESCRIBED_RUNS"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Analyze the specified two runs on every admissible instance, deterministic initialization, permitted selection q, Byzantine strategy, and k≥0. Preserve the metric-corrected sketch, penalty, memory error, and random edge assumptions. Track all relevant curvature, penalty, network, sketch and initialization parameters."
+source_section = "Problem lines 3, 5, 7–22, 24–40, 42–46, 48, 50–92, 94, 96–110, 112, 114, 119. Rubric lines 5, 13, 34, 36–41, 43–47."
+
+[[requirements]]
+id = "REQ_CONSTANT_STEP"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "For each c in (0,1/L) derive a nonempty admissible constant stepsize range and prove an explicit finite-time expected energy bound throughout it, with transient from actual initial energy, contraction, accumulation of residual error and dependence on reliable and Byzantine candidate degrees."
+source_section = "Problem lines 94, 96–110, 112, 114, 116, 119. Rubric lines 5, 13, 15–20, 22–23, 34, 36–41, 43–47."
+
+[[requirements]]
+id = "REQ_DIMINISHING_STEP"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "For a separate Euclidean-metric run with α_k=β/(ξ+k), derive admissible β and ξ for every c in (0,1/L); bound the decaying transient and limiting error with the energy initialized using α_0, and prove an explicit vanishing bound in the Byzantine-free case."
+source_section = "Problem lines 112, 114, 116–117, 119. Rubric lines 5, 13, 25–32, 34, 36–41, 43–47."
+
+[[requirements]]
+id = "OPT_SCOPE"
+category = "optional_or_permitted"
+level = "optional"
+applicability = "all"
+statement = "Sharper bounds or larger stepsize ranges improve strength. Runtime, lower-bound proofs and new algorithm design are not mandatory."
+source_section = "Problem lines 123–125. Rubric lines 55–57. See the mathematical route and the source sections for the relevant requirements."
+
+[[gates]]
+id = "G1"
+title = "Validity within the problem and its allowed scope"
+statement = "Check the stated mathematical setting and the declared oracle, assumptions and access model against the mandatory requirements. Apply the rubric’s permitted restrictions and conditional routes."
+failure_consequence = "zero"
+source_section = "See the mandatory requirements and their paired problem and rubric anchors."
+
+[[gates]]
+id = "G2"
+title = "Correctness and mandatory completion"
+statement = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. Missing mandatory content and confirmed pure reproduction also give 0. An unfinished check leaves the affected item and total pending."
+failure_consequence = "zero"
+source_section = "Problem line 123. Rubric line 5. See the requirements for the selected route."
+
+[[gates]]
+id = "G3"
+title = "Pure reproduction of designated results"
+statement = "Apply the pure-reproduction gate only to the designated results listed in reproduction_targets, taken together. An independently established substantive contribution prevents a pure-reproduction zero. Resolve material uncertainty before assigning a final score."
+failure_consequence = "zero"
+source_section = "Rubric lines 7, 13."
+
+[[reproduction_targets]]
+id = "REPRO_REDSEGA"
+reference_id = "REDSEGA"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "conditional"
+applicability_condition = "A substantive submitted claim may follow from a designated result in this source, alone or in combination with another designated result. An unresolved correspondence remains uncertain."
+target = "Only v1 Algorithm 2, Theorem 2, Corollary 1 and their supporting analysis. Attribute covered claims on the actual assumptions and outputs. Check all substantive claims against the designated set, including independent contributions and nonroutine transfers. Use the frozen text for evidence."
+location = "Only v1 Algorithm 2, Theorem 2, Corollary 1 and their supporting analysis."
+source_section = "Rubric lines 7, 13."
+
+[[strength_items]]
+id = "A"
+dimension = "Assumptions and scope"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = "Admissible problem, sketch, network, initialization and attack scope at the compared pair of guarantees. A stepsize-range change alone belongs to the corresponding bound. 0 for an uncompensated loss in the scored quantity. 10 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20 for strictly enlarged coverage or less prior information with matched guarantees and no new restriction. 30 for a proved necessary boundary for the attained guarantee against all comparable relaxations, or proof of reaching the prespecified maximal class when full coverage is the express criterion. Merely working on the reference class establishes parity."
+source_section = "Problem lines 123–125. Rubric line 55 (scored item A). Rubric lines 5, 9, 13, 51, 59 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references REDSEGA. Use the specified comparison scope and conversions in rubric.md, including line 55."
+neutral_points = 10
+
+[[strength_items]]
+id = "B"
+dimension = "Constant-stepsize guarantee"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = "The general-metric constant-step range and complete explicit finite-time energy envelope, with initial memory, transient and reliable and Byzantine degree dependence. 0 for an uncompensated loss in the scored quantity. 10 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20 for a strict gain in the complete item on an identified nontrivial regime without deterioration elsewhere. 30 for an attained sharp limit for the complete stated quantity, with all applicable parameters, outputs, methods and budgets matched."
+source_section = "Problem lines 123–125. Rubric line 56 (scored item B). Rubric lines 9, 13, 15–20, 22–23, 51, 59 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references REDSEGA. Use the specified comparison scope and conversions in rubric.md, including line 56."
+neutral_points = 10
+
+[[strength_items]]
+id = "C"
+dimension = "Diminishing-stepsize guarantee"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = "The fresh Euclidean diminishing-step range and complete explicit envelope, including the initial energy, transient, floor and decay without Byzantine nodes. 0 for an uncompensated loss in the scored quantity. 10 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20 for a strict gain in the complete item on an identified nontrivial regime without deterioration elsewhere. 30 for an attained sharp limit for the complete stated quantity, with all applicable parameters, outputs, methods and budgets matched."
+source_section = "Problem lines 123–125. Rubric line 57 (scored item C). Rubric lines 9, 13, 25–32, 51, 59 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references REDSEGA. Use the specified comparison scope and conversions in rubric.md, including line 57."
+neutral_points = 10
+
+[review]
+edition = "whole-submission/v1"
+source_manifest = "sources.toml"
+upstream_status = "reviewed"
+status = "local-release-candidate"
+
+[correctness]
+policy = "whole-submission/v1"
+scope = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. This includes optional claims, examples, comparisons, cited results, cost estimates and alternative proofs, even if another argument establishes every required conclusion."
+as_written = "Judge the submission as written. Do not supply a new assumption, change a witness or domain, weaken a conclusion, or fill an essential proof step. A harmless local typo has a unique correction forced by the submitted text and changes no mathematical reasoning."
+unresolved = "A missing optional result or an explicitly unused conjecture does not fail correctness. Unresolved verification keeps the dependent total pending unless a zero condition has been established."
+
+[[references]]
+id = "REDSEGA"
+title = "Hu et al., RED-SEGA: Resilient Decentralized Stochastic Proximal Optimization with Gradient Sketching over Time-Varying Networks, arXiv:2607.10791v1"
+roles = ["reproduction", "strength"]
+source_anchor = "Pure reproduction is checked only against v1 Algorithm 2, Theorem 2, Corollary 1 and supporting analysis. The strength baseline applies the September 12 model corrections to both regimes; do not add the independent correction as an additional reproduction source."
+source_section = "Rubric lines 7, 13."
+url = "https://arxiv.org/abs/2607.10791v1"
+comparison_scope = "The two v1 regimes as normalized by the September 12 revision, including the corrected sketch, penalty metric, memory error and reliable-edge assumptions. The independent repair is outside the reproduction set."
+path = "../references/272f0ee26a0adc9dfbec5b5347d320f68798d4d0d06edb4dbe5ac3134aa94782.txt"
+sha256 = "272f0ee26a0adc9dfbec5b5347d320f68798d4d0d06edb4dbe5ac3134aa94782"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2607.10791v1; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2607.10791v1"
+reproduction_scope = "Only v1 Algorithm 2, Theorem 2, Corollary 1 and their supporting analysis."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2607.10791v1"]

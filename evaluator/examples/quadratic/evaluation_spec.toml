@@ -1,0 +1,67 @@
+schema_version = "frontieropt-evaluation-spec/v1"
+spec_id = "quadratic-v1"
+task_id = "quadratic"
+title = "A uniform lower bound"
+rubric_version = "quadratic-v1"
+status = "reviewed"
+
+[sources.problem]
+path = "problem.md"
+sha256 = "e9a73852cc3b5fec569d1365d5f9d2c622fa78cae25727d28adbe1fa4dd8070c"
+
+[sources.rubric]
+path = "rubric.md"
+sha256 = "a8220acd29810335693d441605ed4199329441a38e2ea1d8d28142633f16d300"
+
+[completion]
+all_of = ["R1"]
+any_of_groups = []
+
+[[requirements]]
+id = "R1"
+level = "mandatory"
+applicability = "all"
+statement = "Give and prove a uniform lower bound c >= 0 for p on the real line."
+
+[[requirements]]
+id = "R2"
+level = "optional"
+applicability = "all"
+statement = "Prove sharpness by giving an equality case."
+
+[[gates]]
+id = "DOMAIN"
+name = "The proof covers the stated polynomial on the entire real line."
+failure_consequence = "zero"
+
+[[gates]]
+id = "G3"
+name = "Pure reproduction of the designated nonnegativity result"
+failure_consequence = "zero"
+
+[[references]]
+id = "REF_1"
+path = "reference.md"
+sha256 = "8b470772a9bef1530884b33ebeaa6234d7b8f47c407b73d22fb199160007a408"
+roles = ["reproduction", "strength"]
+public_at_freeze = true
+public_sources = ["Synthetic result published with this example in reference.md"]
+
+[[reproduction_targets]]
+id = "NONNEGATIVE"
+reference_id = "REF_1"
+target = "The uniform lower bound zero on the real line"
+location = "line 3"
+target_role = "result"
+check_policy = "strict_substantive_match"
+
+[strength_levels]
+scores = [0, 1]
+
+[[strength_items]]
+id = "positive"
+criterion = "Prove a strictly positive lower bound."
+
+[[strength_items]]
+id = "sharp"
+criterion = "Exhibit equality at the proved bound."

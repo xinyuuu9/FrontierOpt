@@ -1,0 +1,1469 @@
+{
+  "policy": "whole-submission/v1",
+  "bank_index_sha256": "0161c6ab0dcd6827fefdce6c9fb56287b02f75c48f8365df3ead94673a0f4c42",
+  "sources": {
+    "ext52": {
+      "url": "https://proceedings.mlr.press/v238/dagreou24a/dagreou24a.pdf",
+      "sha256": "a03cf3b3977ff9489554554287f6c7e125f1a9fe1e7797341f5e8819b7ebcace",
+      "kind": "pdf",
+      "size": 1452866
+    },
+    "ext53": {
+      "url": "https://www.tau.ac.il/~becka/FISTA.pdf",
+      "sha256": "44e3495c2878c6339b898685897bec08bf3ff5bf0510a722b7dc85c133b79f55",
+      "kind": "pdf",
+      "size": 772359
+    },
+    "ext55": {
+      "url": "https://www.jmlr.org/papers/volume25/23-1323/23-1323.pdf",
+      "sha256": "eadd62ee2a63b170becd95cf67d0ccf5be921bea0e16fe8f000ec5cc7e4ed2b1",
+      "kind": "pdf",
+      "size": 2132169
+    },
+    "ext7a": {
+      "url": "https://papers.neurips.cc/paper_files/paper/2020/file/d530d454337fb09964237fecb4bea6ce-Paper.pdf",
+      "sha256": "44b28639c62dc76cebd4757a52eca04115b40ceedc4d8de2f4f0ae522c6c2223",
+      "kind": "pdf",
+      "size": 564227
+    },
+    "ext7b": {
+      "url": "https://papers.neurips.cc/paper_files/paper/2020/file/d530d454337fb09964237fecb4bea6ce-Supplemental.pdf",
+      "sha256": "d368b598bd2686c92438b323fd5d3f6cc7a1f5d5c5cd2a92112be69afc37ada2",
+      "kind": "pdf",
+      "size": 932226
+    },
+    "ext9": {
+      "url": "https://proceedings.mlr.press/v70/scaman17a/scaman17a.pdf",
+      "sha256": "3624c8637b36b09fae6d9ee78545d5715d4340a901311f3c4262836d533cb9ad",
+      "kind": "pdf",
+      "size": 437198
+    },
+    "html-1309.5549v1": {
+      "url": "https://arxiv.org/html/1309.5549v1",
+      "sha256": "fca0bcbe53f07023944603c4a7c861d92707cc108f54ce48caf5eab3966068a2",
+      "kind": "html",
+      "size": 703711
+    },
+    "html-2607.01125v1": {
+      "url": "https://arxiv.org/html/2607.01125v1",
+      "sha256": "430a3101ec7bcee7439f78d22f43141a7fd9a27cd37aa3d4d452e284e4182076",
+      "kind": "html",
+      "size": 353512
+    },
+    "html-2610.19652v1": {
+      "url": "https://arxiv.org/html/2610.19652v1",
+      "sha256": "e97786fc2257719bef3ee0c2a93b778f72ba6506bb21f3bb407c31fea73ba395",
+      "kind": "html",
+      "size": 1675952
+    },
+    "src-1307.5561v4": {
+      "url": "https://arxiv.org/src/1307.5561v4",
+      "sha256": "f240b869972c8fa0277bab18bd7a2be260f66f5ce02d6b9005b82d3fc2abe597",
+      "kind": "tex",
+      "size": 1220521
+    },
+    "src-1309.5549v1": {
+      "url": "https://arxiv.org/src/1309.5549v1",
+      "sha256": "5408fe1daf7fc2d8572a6848fb388b8f265a85b2e9b69f7837d1b08dac16e7e7",
+      "kind": "tex",
+      "size": 35149
+    },
+    "src-1404.6264v4": {
+      "url": "https://arxiv.org/src/1404.6264v4",
+      "sha256": "db1a6a153cdd8d2b2d0fe529ad7ce85322cb462aa775903b40b1c45b93ebb1bb",
+      "kind": "tex",
+      "size": 119924
+    },
+    "src-1610.05708v3": {
+      "url": "https://arxiv.org/src/1610.05708v3",
+      "sha256": "b45888dac13a26974faba9b500aab47c07379545759b0b7a4a9a821b90d0cc4c",
+      "kind": "tex",
+      "size": 29014
+    },
+    "src-1702.08704v2": {
+      "url": "https://arxiv.org/src/1702.08704v2",
+      "sha256": "d23e805a67c13598b1354e0a0ca1ede6dd994dadb51e2321bfe1ac934e84cd0d",
+      "kind": "tex",
+      "size": 114412
+    },
+    "src-1906.07225v2": {
+      "url": "https://arxiv.org/src/1906.07225v2",
+      "sha256": "666186993bb3b3a2f3410991b3b1ea59afd9ba74706be9d9e7c613ac9501cc5a",
+      "kind": "tex",
+      "size": 723197
+    },
+    "src-1912.03194v1": {
+      "url": "https://arxiv.org/src/1912.03194v1",
+      "sha256": "8b59f9fec580357b810cf37259bd009b99a820783cefa675f3c44facaf0f7e45",
+      "kind": "tex",
+      "size": 294321
+    },
+    "src-2006.11773v2": {
+      "url": "https://arxiv.org/src/2006.11773v2",
+      "sha256": "19aaa79d69690fd191b73cb69934cdeda4dbc2f3c927b5885ae57838a0dcf203",
+      "kind": "tex",
+      "size": 361181
+    },
+    "src-2106.04469v1": {
+      "url": "https://arxiv.org/src/2106.04469v1",
+      "sha256": "31039689b8e2eef754dde632bd2ec39f6d839dfa46041f08ef2e5ec7dc2f5b20",
+      "kind": "tex",
+      "size": 1936469
+    },
+    "src-2110.05282v4": {
+      "url": "https://arxiv.org/src/2110.05282v4",
+      "sha256": "af270ad1462b98da4defd4e99188171c92f68a4a91a9077f019b689e8596803c",
+      "kind": "tex",
+      "size": 321115
+    },
+    "src-2110.09993v2": {
+      "url": "https://arxiv.org/src/2110.09993v2",
+      "sha256": "9741c3d53d642c4cc0fa8f8f593726bbdd6fb228325a4fd7a95c1987621d181e",
+      "kind": "tex",
+      "size": 1255007
+    },
+    "src-2201.13409v4": {
+      "url": "https://arxiv.org/src/2201.13409v4",
+      "sha256": "ca299ab325e4202e82222f915ac2ad62a6fe12b31fcad4fd24e27d4dc7375105",
+      "kind": "tex",
+      "size": 2735387
+    },
+    "src-2205.14224v3": {
+      "url": "https://arxiv.org/src/2205.14224v3",
+      "sha256": "be98429a52e4b5b877c42ad9ee619f53bca23efcacd7f3bcc7782f0ed092c38d",
+      "kind": "tex",
+      "size": 91129
+    },
+    "src-2302.08766v5": {
+      "url": "https://arxiv.org/src/2302.08766v5",
+      "sha256": "cbe88c66c562d3fca69a3c70ee5121ce975be89fd0d499e7f5504ac0c333d3ed",
+      "kind": "tex",
+      "size": 871818
+    },
+    "src-2306.12067v1": {
+      "url": "https://arxiv.org/src/2306.12067v1",
+      "sha256": "0f8a0fd9418b9d5e20bd58a7bf6e0442f1b0c971c8aa80d3af8cde4b3678778b",
+      "kind": "tex",
+      "size": 3087581
+    },
+    "src-2306.16504v3": {
+      "url": "https://arxiv.org/src/2306.16504v3",
+      "sha256": "cb19b1b1a417d05962701ee12c4773f19184086665d6473a7ea91fed8ea5dc71",
+      "kind": "tex",
+      "size": 223117
+    },
+    "src-2401.03155v4": {
+      "url": "https://arxiv.org/src/2401.03155v4",
+      "sha256": "688b07626ea01c6e74fdd46243f7419826aee699b9d9c00f3e84e5f493bbda24",
+      "kind": "tex",
+      "size": 8321239
+    },
+    "src-2402.03167v5": {
+      "url": "https://arxiv.org/src/2402.03167v5",
+      "sha256": "6b72e10c5cfa5534fa59bf0a0fe0221fb30929beaf93ebb92d7b8d1a45817095",
+      "kind": "tex",
+      "size": 1123441
+    },
+    "src-2405.18777v2": {
+      "url": "https://arxiv.org/src/2405.18777v2",
+      "sha256": "ea07fb28d4435052efa6e47e25ac615843a1af40e9786d02cc95a7eb80ebb8d4",
+      "kind": "tex",
+      "size": 2179072
+    },
+    "src-2410.11289v2": {
+      "url": "https://arxiv.org/src/2410.11289v2",
+      "sha256": "13739e0cb8541f3e80a3b2eee4395cbdd40cc1196effc9d610e088cdd04d380e",
+      "kind": "tex",
+      "size": 515058
+    },
+    "src-2410.19319v2": {
+      "url": "https://arxiv.org/src/2410.19319v2",
+      "sha256": "ab6ac77d6221cd453d8a9493008991ba398faa416f243ea7412ae575582cf281",
+      "kind": "tex",
+      "size": 533222
+    },
+    "src-2412.14291v2": {
+      "url": "https://arxiv.org/src/2412.14291v2",
+      "sha256": "dac9857bd886c38494f7c40caf65092adc5da85e047388c4a52e0781aa926171",
+      "kind": "tex",
+      "size": 610241
+    },
+    "src-2505.01258v2": {
+      "url": "https://arxiv.org/src/2505.01258v2",
+      "sha256": "764d6e94e100b4cbc8c094aec7e5fa3df6eb950ff0947863cc4ba1b55f26e439",
+      "kind": "tex",
+      "size": 2227461
+    },
+    "src-2510.01377v2": {
+      "url": "https://arxiv.org/src/2510.01377v2",
+      "sha256": "f04e3051b6a5aa5a254f1fbc8b5a7b57ce4b2b308f16194e64240f8f037a4af3",
+      "kind": "tex",
+      "size": 118068
+    },
+    "src-2511.22331v4": {
+      "url": "https://arxiv.org/src/2511.22331v4",
+      "sha256": "27912fe9fabd4e076dc1a69f31aec278eb95de8be82c1f35f540c10894a807ba",
+      "kind": "tex",
+      "size": 179246
+    },
+    "src-2512.18248v3": {
+      "url": "https://arxiv.org/src/2512.18248v3",
+      "sha256": "02e1cdf06f24d508c4d45eb20947c035edc6624cb662a2179a697ad4cbf1f54a",
+      "kind": "tex",
+      "size": 1028215
+    },
+    "src-2607.01125v1": {
+      "url": "https://arxiv.org/src/2607.01125v1",
+      "sha256": "a428987fee38676dce9eb0309a1d980e1a1ded4e2c428efec19e0a2b310ea511",
+      "kind": "tex",
+      "size": 116706
+    },
+    "src-2607.10263v1": {
+      "url": "https://arxiv.org/src/2607.10263v1",
+      "sha256": "15997c4d7ccf0c405c4637ff6863d58979f22ea1a48cd8cd46fa9951cc576813",
+      "kind": "tex",
+      "size": 942962
+    },
+    "src-2607.10791v1": {
+      "url": "https://arxiv.org/src/2607.10791v1",
+      "sha256": "20c6d4a7d9eb50b135119a559d42c1e6bd4c9a3d0d9b6b1771f435bba535b3de",
+      "kind": "tex",
+      "size": 15845241
+    },
+    "src-2607.21975v2": {
+      "url": "https://arxiv.org/src/2607.21975v2",
+      "sha256": "afe2ebf3fc4a4fef3ea7a7784f18f6ef22722e9fce695373ee1978bbbb2f0f88",
+      "kind": "tex",
+      "size": 389136
+    },
+    "src-2607.23601v1": {
+      "url": "https://arxiv.org/src/2607.23601v1",
+      "sha256": "a4082d7713c71e7243a60402f9be5ce7e7234185c8db2ee9d2f84298cb31ff00",
+      "kind": "tex",
+      "size": 1546699
+    },
+    "src-2607.27476v1": {
+      "url": "https://arxiv.org/src/2607.27476v1",
+      "sha256": "dff69fef50322b70ebfb93b919ec9388b51b3c1cbe76d4803dc75ef5f6a08857",
+      "kind": "tex",
+      "size": 44586
+    },
+    "src-2608.12704v4": {
+      "url": "https://arxiv.org/src/2608.12704v4",
+      "sha256": "05b0eb44a5b1acb0321351088fed0b33f90983fd5c72d87549fb906e03b85c37",
+      "kind": "tex",
+      "size": 4650679
+    },
+    "src-2608.16271v1": {
+      "url": "https://arxiv.org/src/2608.16271v1",
+      "sha256": "cd01f9cdec0ca5a0eb2b12fb0672d90b6bbc4ffd5af050bc89c53625e0fe9ff5",
+      "kind": "tex",
+      "size": 24978
+    },
+    "src-2608.19847v1": {
+      "url": "https://arxiv.org/src/2608.19847v1",
+      "sha256": "42e09f1dd2dcee5088ddc8d7cac9ce9e48b57091c53212df2b50f6b98d8cb9d5",
+      "kind": "tex",
+      "size": 122127
+    },
+    "src-2608.21708v1": {
+      "url": "https://arxiv.org/src/2608.21708v1",
+      "sha256": "6cad3c1ca2205cb33b7e870a8663e025c47858d6670f8f733e16363a09f9fb87",
+      "kind": "tex",
+      "size": 103124
+    },
+    "src-2608.23211v1": {
+      "url": "https://arxiv.org/src/2608.23211v1",
+      "sha256": "517700bc2e89a4c8f71e98a6ca72901e96882aacf230e13f015c26cc685c3749",
+      "kind": "tex",
+      "size": 101681
+    },
+    "src-2608.25990v1": {
+      "url": "https://arxiv.org/src/2608.25990v1",
+      "sha256": "cdc90f65ba538e4d3f49591f3ddc50cfedc4978d5be725a850ed37e5aa000d9b",
+      "kind": "tex",
+      "size": 391378
+    },
+    "src-2608.26288v1": {
+      "url": "https://arxiv.org/src/2608.26288v1",
+      "sha256": "9cd14a1a818a5e3f2a0ada3f4e44c3639960b427544f80e67c41017b579694c5",
+      "kind": "tex",
+      "size": 193692
+    },
+    "src-2608.27368v1": {
+      "url": "https://arxiv.org/src/2608.27368v1",
+      "sha256": "89e861c756a91e0efc915763fd24f3c0e4a243e192365e5bd82bb6d28b21f52e",
+      "kind": "tex",
+      "size": 10693787
+    },
+    "src-2608.27676v1": {
+      "url": "https://arxiv.org/src/2608.27676v1",
+      "sha256": "7ae1ae6635634f1791066407da38373c23c1e5c33f0a6fa5acda33de082d3000",
+      "kind": "tex",
+      "size": 17593826
+    },
+    "src-2610.19652v1": {
+      "url": "https://arxiv.org/src/2610.19652v1",
+      "sha256": "a02a6f870c2a4d9ae831cf34602b0bc564e1458d0ea3c688cad527355f207bff",
+      "kind": "tex",
+      "size": 77636
+    },
+    "src-2610.24538v1": {
+      "url": "https://arxiv.org/src/2610.24538v1",
+      "sha256": "d5abb961da8499d2f9c9a76a2d3e60b10c7a0196fe2e988fa8048ab8a8fdc4ea",
+      "kind": "tex",
+      "size": 104416
+    }
+  },
+  "references": [
+    {
+      "number": 5,
+      "sha256": "de8e3c7e743f5bbf26a73da1f345e25968b310b78030fff2235f225c3a6dfae4",
+      "title": "A Fixed-Penalty Linearized Augmented Lagrangian Method with Classical Multiplier Updates",
+      "questions": [
+        "Q04",
+        "Q32",
+        "Q33"
+      ],
+      "roles": [
+        "reproduction",
+        "strength"
+      ],
+      "record_url": "https://arxiv.org/abs/2608.19847v1",
+      "basis": "external",
+      "tex": [
+        "src-2608.19847v1"
+      ],
+      "inputs": [
+        "src-2608.19847v1"
+      ],
+      "member": "main.tex"
+    },
+    {
+      "number": 7,
+      "sha256": "302939f70ea2873cfb85bc06f49fb19e959c6ecb0fd062cc0b83d86e375f4aa2",
+      "title": "Kovalev et al., Optimal and Practical Algorithms for Smooth and Strongly Convex Decentralized Optimization, NeurIPS 2020",
+      "questions": [
+        "Q12",
+        "Q46"
+      ],
+      "roles": [
+        "reproduction",
+        "strength"
+      ],
+      "record_url": "https://papers.neurips.cc/paper_files/paper/2020/hash/d530d454337fb09964237fecb4bea6ce-Abstract.html",
+      "basis": "external",
+      "alternate_tex": "src-2006.11773v2",
+      "inputs": [
+        "ext7a",
+        "ext7b"
+      ],
+      "names": [
+        "paper.txt",
+        "supplement.txt"
+      ]
+    },
+    {
+      "number": 9,
+      "sha256": "3d64e86f1597efeca9f06bbe22a1aedc8f81eac96d0e9cec0e80f83577931166",
+      "title": "Scaman et al., Optimal Algorithms for Smooth and Strongly Convex Distributed Optimization in Networks, ICML 2017, PMLR 70:3027–3036",
+      "questions": [
+        "Q12",
+        "Q46"
+      ],
+      "roles": [
+        "reproduction"
+      ],
+      "record_url": "https://proceedings.mlr.press/v70/scaman17a.html",
+      "basis": "external",
+      "alternate_tex": "src-1702.08704v2",
+      "inputs": [
+        "ext9"
+      ],
+      "names": [
+        "paper.txt"
+      ]
+    },
+    {
+      "number": 11,
+      "sha256": "0ab3a9b958560301190827d67b7e0762efdeb83764afa6f03b5a1ab3b81d09da",
+      "title": "Fully First-Order Methods for Decentralized Bilevel Optimization",
+      "questions": [
+        "Q06"
+      ],
+      "roles": [
+        "reproduction",
+        "strength"
+      ],
+      "record_url": "https://arxiv.org/abs/2410.19319v2",
+      "basis": "external",
+      "tex": [
+        "src-2410.19319v2"
+      ],
+      "inputs": [
+        "src-2410.19319v2"
+      ],
+      "member": "arxiv_version_v3.tex"
+    },
+    {
+      "number": 12,
+      "sha256": "935880ea66cfda0b65fbbe974a3f851ac184dc79235d0e8be0012757592cccdb",
+      "title": "Lower Bounds and Optimal Algorithms for Smooth and Strongly Convex Decentralized Optimization Over Time-Varying Networks",
+      "questions": [
+        "Q07"
+      ],
+      "roles": [
+        "reproduction",
+        "strength"
+      ],
+      "record_url": "https://arxiv.org/abs/2106.04469v1",
+      "basis": "external",
+      "tex": [
+        "src-2106.04469v1"
+      ],
+      "inputs": [
+        "src-2106.04469v1"
+      ]
+    },
+    {
+      "number": 13,
+      "sha256": "dc6fe0ed8ee9f00501b9ca4e36754da43716f1e04b8c0ab9f3fa2ce9813a58de",
+      "title": "ZO-Act: Efficient Zeroth-Order Fine-Tuning via One-Shot Activation-Informed Low-Rank Subspaces",
+      "questions": [
+        "Q08"
+      ],
+      "roles": [
+        "reproduction",
+        "strength"
+      ],
+      "record_url": "https://arxiv.org/abs/2607.01125v1",
+      "basis": "external",
+      "tex": [
+        "src-2607.01125v1"
+      ],
+      "inputs": [
+        "html-2607.01125v1"
+      ],
+      "html_name": "zo_act_2607_01125v1.html",
+      "whitespace": [
+        [
+          147,
+          150,
+          "\n\n \n\n "
+        ],
+        [
+          156,
+          158,
+          "\n\n \n"
+        ],
+        [
+          223,
+          229,
+          "\n\n \n\n \n "
+        ],
+        [
+          268,
+          276,
+          "\n\n \n\n \n\n "
+        ],
+        [
+          56966,
+          56969,
+          "\n\n \n\n "
+        ],
+        [
+          57086,
+          57088,
+          "\n\n \n\n \n"
+        ],
+        [
+          58064,
+          58070,
+          "\n\n \n\n \n\n \n\n \n\n "
+        ],
+        [
+          58174,
+          58177,
+          "\n\n \n "
+        ]
+      ]
+    },
+    {
+      "number": 14,
+      "sha256": "7831958b5d6caf1c49d2a77028a3db7dbbc99c38fecb606dfd51875347a46470",
+      "title": "On Global Joint Lower Bounds in Zeroth-Order Nonconvex Optimization",
+      "questions": [
+        "Q08"
+      ],
+      "roles": [
+        "reproduction",
+        "strength"
+      ],
+      "record_url": "https://arxiv.org/abs/2610.19652v1",
+      "basis": "external",
+      "tex": [
+        "src-2610.19652v1"
+      ],
+      "inputs": [
+        "html-2610.19652v1"
+      ],
+      "html_name": "joint_lower_2610_19652v1.html",
+      "whitespace": [
+        [
+          120,
+          123,
+          "\n\n \n\n "
+        ],
+        [
+          129,
+          131,
+          "\n\n \n"
+        ],
+        [
+          196,
+          202,
+          "\n\n \n\n \n "
+        ],
+        [
+          241,
+          249,
+          "\n\n \n\n \n\n "
+        ],
+        [
+          222829,
+          222831,
+          "\n\n \n\n \n"
+        ],
+        [
+          223807,
+          223813,
+          "\n\n \n\n \n\n \n\n \n\n "
+        ],
+        [
+          223917,
+          223920,
+          "\n\n \n "
+        ]
+      ]
+    },
+    {
+      "number": 15,
+      "sha256": "a73106dd351bef248c19914f62e7eeea463a07d6277ea0bcc68c68b0aa7fd6a2",
+      "title": "Ghadimi and Lan (2013), Section 3, Theorem 7(a)",
+      "questions": [
+        "Q08"
+      ],
+      "roles": [
+        "reproduction",
+        "strength"
+      ],
+      "record_url": "https://arxiv.org/abs/1309.5549v1",
+      "basis": "external",
+      "tex": [
+        "src-1309.5549v1"
+      ],
+      "inputs": [
+        "html-1309.5549v1"
+      ],
+      "html_name": "ghadimi_lan_1309_5549v1.html",
+      "whitespace": [
+        [
+          131,
+          134,
+          "\n\n \n\n "
+        ],
+        [
+          140,
+          142,
+          "\n\n \n"
+        ],
+        [
+          207,
+          213,
+          "\n\n \n\n \n "
+        ],
+        [
+          252,
+          260,
+          "\n\n \n\n \n\n "
+        ],
+        [
+          82872,
+          82878,
+          "\n\n \n\n \n\n "
+        ],
+        [
+          82995,
+          82997,
+          "\n\n \n\n \n"
+        ],
+        [
+          83973,
+          83979,
+          "\n\n \n\n \n\n \n\n \n\n "
+        ],
+        [
+          84083,
+          84086,
+          "\n\n \n "
+        ]
+      ]
+    },
+    {
+      "number": 16,
+      "sha256": "8387786410e9c668918d5b4f75849c8196a49d01c4dd85d2b0f60f566faa4e32",
+      "title": "DeMuon",
+      "questions": [
+        "Q09"
+      ],
+      "roles": [
+        "reproduction",
+        "strength"
+      ],
+      "record_url": "https://arxiv.org/abs/2510.01377v2",
+      "basis": "external",
+      "tex": [
+        "src-2510.01377v2"
+      ],
+      "inputs": [
+        "src-2510.01377v2"
+      ],
+      "member": "main_tmlr.tex"
+    },
+    {
+      "number": 24,
+      "sha256": "55f09848501aa081036bd1cf17366a766fb3fe8c53f2ba2f9d3ade0d189b5168",
+      "title": "Shi et al., On the Linear Convergence of the ADMM in Decentralized Consensus Optimization, arXiv:1307.5561v4",
+      "questions": [
+        "Q12"
+      ],
+      "roles": [
+        "reproduction"
+      ],
+      "record_url": "https://arxiv.org/abs/1307.5561v4",
+      "basis": "external",
+      "tex": [
+        "src-1307.5561v4"
+      ],
+      "inputs": [
+        "src-1307.5561v4"
+      ],
+      "assemble": true
+    },
+    {
+      "number": 25,
+      "sha256": "56fcdfc1f5552196da4c78cc01f834654f6436e4ebe1bb15cfef6d846267675a",
+      "title": "Tian, Chai and Xu, Exact Worst-case Convergence Rates of Distributed Gradient Tracking Methods, arXiv:2607.23601v1",
+      "questions": [
+        "Q12",
+        "Q46"
+      ],
+      "roles": [
+        "reproduction"
+      ],
+      "record_url": "https://arxiv.org/abs/2607.23601v1",
+      "basis": "external",
+      "tex": [
+        "src-2607.23601v1"
+      ],
+      "inputs": [
+        "src-2607.23601v1"
+      ],
+      "assemble": true
+    },
+    {
+      "number": 26,
+      "sha256": "fdc3acf03e87e511b1743252162e9dea584399c16026aa5d33b8256530536919",
+      "title": "Song et al., Optimal Gradient Tracking for Decentralized Optimization, arXiv:2110.05282v4",
+      "questions": [
+        "Q12",
+        "Q46"
+      ],
+      "roles": [
+        "reproduction",
+        "strength"
+      ],
+      "record_url": "https://arxiv.org/abs/2110.05282v4",
+      "basis": "external",
+      "tex": [
+        "src-2110.05282v4"
+      ],
+      "inputs": [
+        "src-2110.05282v4"
+      ],
+      "assemble": true
+    },
+    {
+      "number": 27,
+      "sha256": "6588f1bdcfe1125e9cf1a32b9b015be4b4e36f35c01ce0b4e4b067961fcc6d2b",
+      "title": "Wei Shi, Qing Ling, Gang Wu and Wotao Yin. EXTRA: An Exact First-Order Algorithm for Decentralized Consensus Optimization. arXiv:1404.6264v4",
+      "questions": [
+        "Q13"
+      ],
+      "roles": [
+        "reproduction",
+        "strength"
+      ],
+      "record_url": "https://arxiv.org/pdf/1404.6264v4",
+      "basis": "external",
+      "tex": [
+        "src-1404.6264v4"
+      ],
+      "inputs": [
+        "src-1404.6264v4"
+      ]
+    },
+    {
+      "number": 28,
+      "sha256": "4eed8152641664365a11a7a553f295804548b24bd768033cd62f8aea4d4278ed",
+      "title": "Yao Li and Ming Yan. On the linear convergence of two decentralized algorithms. arXiv:1906.07225v2",
+      "questions": [
+        "Q13"
+      ],
+      "roles": [
+        "reproduction",
+        "strength"
+      ],
+      "record_url": "https://arxiv.org/pdf/1906.07225v2",
+      "basis": "external",
+      "tex": [
+        "src-1906.07225v2"
+      ],
+      "inputs": [
+        "src-1906.07225v2"
+      ]
+    },
+    {
+      "number": 29,
+      "sha256": "428eddea7d820860bc385b77cb78a35658b8ff6b02830888c4b5686fce6deede",
+      "title": "Q13 designated reference set: Shi et al. v4 and Li–Yan v2",
+      "questions": [
+        "Q13"
+      ],
+      "roles": [
+        "reproduction"
+      ],
+      "basis": "external",
+      "tex": [
+        "src-1404.6264v4",
+        "src-1906.07225v2"
+      ],
+      "inputs": [
+        "src-1404.6264v4",
+        "src-1906.07225v2"
+      ],
+      "headings": [
+        "===== SHI_EXTRA_V4 | Wei Shi, Qing Ling, Gang Wu and Wotao Yin. EXTRA: An Exact First-Order Algorithm for Decentralized Consensus Optimization. arXiv:1404.6264v4 =====\n",
+        "===== LI_YAN_EXTRA_V2 | Yao Li and Ming Yan. On the linear convergence of two decentralized algorithms. arXiv:1906.07225v2 =====\n"
+      ]
+    },
+    {
+      "number": 30,
+      "sha256": "3efc1c97a0f73e3b89b0662dc6d17a8afbc1203822e88b0e23fc4c06aab8a693",
+      "title": "Sulaiman A. Alghunaim and Kun Yuan. A Unified and Refined Convergence Analysis for Non-Convex Decentralized Learning. arXiv:2110.09993v2",
+      "questions": [
+        "Q14",
+        "Q15"
+      ],
+      "roles": [
+        "strength"
+      ],
+      "record_url": "https://arxiv.org/abs/2110.09993v2",
+      "basis": "external",
+      "tex": [
+        "src-2110.09993v2"
+      ],
+      "inputs": [
+        "src-2110.09993v2"
+      ]
+    },
+    {
+      "number": 31,
+      "sha256": "af5d73d4eda2eafb385b6134fd0f18ee6d686aef3b4b1ced7ee7c75dcfdf9f8f",
+      "title": "Sulaiman A. Alghunaim and Kun Yuan. A Unified and Refined Convergence Analysis for Non-Convex Decentralized Learning. arXiv:2110.09993v2 — Theorem 1 (35), supporting definitions and proof",
+      "questions": [
+        "Q14"
+      ],
+      "roles": [
+        "reproduction"
+      ],
+      "record_url": "https://arxiv.org/abs/2110.09993v2",
+      "basis": "external",
+      "tex": [
+        "src-2110.09993v2"
+      ],
+      "inputs": [
+        "src-2110.09993v2"
+      ]
+    },
+    {
+      "number": 32,
+      "sha256": "cad1a44e9060da38536a947b962c117dd352409a29d8c434aea39e30fba77409",
+      "title": "Sulaiman A. Alghunaim and Kun Yuan. A Unified and Refined Convergence Analysis for Non-Convex Decentralized Learning. arXiv:2110.09993v2 — Theorem 2 (40) under (39), supporting definitions and proof",
+      "questions": [
+        "Q15"
+      ],
+      "roles": [
+        "reproduction"
+      ],
+      "record_url": "https://arxiv.org/abs/2110.09993v2",
+      "basis": "external",
+      "tex": [
+        "src-2110.09993v2"
+      ],
+      "inputs": [
+        "src-2110.09993v2"
+      ]
+    },
+    {
+      "number": 33,
+      "sha256": "1977156d2d7b95ce2d444048746c1945e2ec19af80f23a506ac6f38b48064e77",
+      "title": "Ziheng Cheng, Xinmeng Huang, Pengfei Wu and Kun Yuan. Momentum Benefits Non-IID Federated Learning Simply and Provably. arXiv:2306.16504v3 — FedAvg-M strength comparison",
+      "questions": [
+        "Q16"
+      ],
+      "roles": [
+        "strength"
+      ],
+      "record_url": "https://arxiv.org/abs/2306.16504v3",
+      "basis": "external",
+      "tex": [
+        "src-2306.16504v3"
+      ],
+      "inputs": [
+        "src-2306.16504v3"
+      ]
+    },
+    {
+      "number": 34,
+      "sha256": "7477c2cc1b532df7115c1f0ce6acf5c4a94942cc11893363fce4c6d090fe8335",
+      "title": "Ziheng Cheng, Xinmeng Huang, Pengfei Wu and Kun Yuan. Momentum Benefits Non-IID Federated Learning Simply and Provably. arXiv:2306.16504v3",
+      "questions": [
+        "Q16"
+      ],
+      "roles": [
+        "reproduction"
+      ],
+      "record_url": "https://arxiv.org/abs/2306.16504v3",
+      "basis": "external",
+      "tex": [
+        "src-2306.16504v3"
+      ],
+      "inputs": [
+        "src-2306.16504v3"
+      ]
+    },
+    {
+      "number": 38,
+      "sha256": "701a424b4669fe0430f6a9cd48d43e861e25d63a1e331028023ad11d3c7bab7c",
+      "title": "He et al. GoLore Algorithm 5, Theorems 8 and 14 and Corollary 15.",
+      "questions": [
+        "Q19"
+      ],
+      "roles": [
+        "strength"
+      ],
+      "basis": "external",
+      "tex": [
+        "src-2410.11289v2"
+      ],
+      "inputs": [
+        "src-2410.11289v2"
+      ]
+    },
+    {
+      "number": 39,
+      "sha256": "a4c3407ff4e537a21be90499ccce3c86640c0eb2ec7b2081933117560e547558",
+      "title": "Yutong He, Pengrui Li, Yipeng Hu, Chuyan Chen and Kun Yuan. Subspace Optimization for Large Language Models with Convergence Guarantees. arXiv:2410.11289v2.",
+      "questions": [
+        "Q19"
+      ],
+      "roles": [
+        "reproduction"
+      ],
+      "record_url": "https://arxiv.org/abs/2410.11289v2",
+      "basis": "external",
+      "tex": [
+        "src-2410.11289v2"
+      ],
+      "inputs": [
+        "src-2410.11289v2"
+      ]
+    },
+    {
+      "number": 45,
+      "sha256": "a666054059682e5fa4f021e84e26608a11b2661454de4585f49b15af2836e436",
+      "title": "Zhang et al., Why Adam Beats SGD for Attention Models, arXiv:1912.03194v1",
+      "questions": [
+        "Q21",
+        "Q22"
+      ],
+      "roles": [
+        "reproduction",
+        "strength"
+      ],
+      "record_url": "https://arxiv.org/abs/1912.03194v1",
+      "basis": "external",
+      "tex": [
+        "src-1912.03194v1"
+      ],
+      "inputs": [
+        "src-1912.03194v1"
+      ],
+      "assemble": true
+    },
+    {
+      "number": 46,
+      "sha256": "50fa8efe9c062b2db8941e8d1e38576da78201cb2c17b5dd512cb82a10f32af1",
+      "title": "Lan, Li and Xu, Projected gradient methods for nonconvex and stochastic optimization: new complexities and auto-conditioned stepsizes, arXiv:2412.14291v2",
+      "questions": [
+        "Q23",
+        "Q25"
+      ],
+      "roles": [
+        "reproduction",
+        "strength"
+      ],
+      "record_url": "https://arxiv.org/abs/2412.14291v2",
+      "basis": "external",
+      "tex": [
+        "src-2412.14291v2"
+      ],
+      "inputs": [
+        "src-2412.14291v2"
+      ],
+      "assemble": true
+    },
+    {
+      "number": 47,
+      "sha256": "ba1d5d154bad9f3738df3badfb87c08afa903138db6c1c4c6fcb95d9e65adfdc",
+      "title": "Kong et al., Decentralized Bilevel Optimization: A Perspective from Transient Iteration Complexity, arXiv:2402.03167v5 (26 November 2025)",
+      "questions": [
+        "Q24"
+      ],
+      "roles": [
+        "reproduction",
+        "strength"
+      ],
+      "record_url": "https://arxiv.org/abs/2402.03167v5",
+      "basis": "external",
+      "tex": [
+        "src-2402.03167v5"
+      ],
+      "inputs": [
+        "src-2402.03167v5"
+      ],
+      "assemble": true
+    },
+    {
+      "number": 48,
+      "sha256": "7960063a1b54533ed06c04555ac1ac0bd70fc845f6832b33afe9d00bfaab27fa",
+      "title": "Dagréou et al., A Framework for Bilevel Optimization that Enables Stochastic and Global Variance Reduction Algorithms, arXiv:2201.13409v4",
+      "questions": [
+        "Q26",
+        "Q30"
+      ],
+      "roles": [
+        "reproduction",
+        "strength"
+      ],
+      "record_url": "https://arxiv.org/abs/2201.13409v4",
+      "basis": "external",
+      "tex": [
+        "src-2201.13409v4"
+      ],
+      "inputs": [
+        "src-2201.13409v4"
+      ],
+      "assemble": true
+    },
+    {
+      "number": 49,
+      "sha256": "b3dc797d13fcf85d6f8e6f7ba66aa9a90e1ba64b187c1635d3c931e79454fdd3",
+      "title": "Chu et al., SPABA: A Single-Loop and Probabilistic Stochastic Bilevel Algorithm Achieving Optimal Sample Complexity, arXiv:2405.18777v2",
+      "questions": [
+        "Q26",
+        "Q30"
+      ],
+      "roles": [
+        "reproduction",
+        "strength"
+      ],
+      "record_url": "https://arxiv.org/abs/2405.18777v2",
+      "basis": "external",
+      "tex": [
+        "src-2405.18777v2"
+      ],
+      "inputs": [
+        "src-2405.18777v2"
+      ],
+      "assemble": true
+    },
+    {
+      "number": 50,
+      "sha256": "9476582b49231b20c2f7e5d1a141c0cea5afd40322b5914586a68b4351b09935",
+      "title": "Chu et al., A Provably Convergent Plug-and-Play Framework for Stochastic Bilevel Optimization, arXiv:2505.01258v2",
+      "questions": [
+        "Q26"
+      ],
+      "roles": [
+        "reproduction",
+        "strength"
+      ],
+      "record_url": "https://arxiv.org/abs/2505.01258v2",
+      "basis": "external",
+      "tex": [
+        "src-2505.01258v2"
+      ],
+      "inputs": [
+        "src-2505.01258v2"
+      ],
+      "assemble": true
+    },
+    {
+      "number": 51,
+      "sha256": "8a025ad42ee9dfedde01c605b283aa8d82214f1f30c83f7c8c7cfa0e94900eab",
+      "title": "Zhou and Niu, Accelerating Finite-Sum Bilevel Optimization with Fully First-Order Oracles, arXiv:2610.24538v1",
+      "questions": [
+        "Q26"
+      ],
+      "roles": [
+        "reproduction",
+        "strength"
+      ],
+      "record_url": "https://arxiv.org/abs/2610.24538v1",
+      "basis": "external",
+      "tex": [
+        "src-2610.24538v1"
+      ],
+      "inputs": [
+        "src-2610.24538v1"
+      ],
+      "assemble": true
+    },
+    {
+      "number": 52,
+      "sha256": "f01384a7ecce14524c5c3147c51fff018ed8e139c3cde1dd75698f15fd1c3281",
+      "title": "Dagréou et al., A Lower Bound and a Near-Optimal Algorithm for Bilevel Empirical Risk Minimization, AISTATS 2024",
+      "questions": [
+        "Q26"
+      ],
+      "roles": [
+        "reproduction",
+        "strength"
+      ],
+      "record_url": "https://proceedings.mlr.press/v238/dagreou24a.html",
+      "basis": "external",
+      "alternate_tex": "src-2302.08766v5",
+      "inputs": [
+        "ext52"
+      ]
+    },
+    {
+      "number": 53,
+      "sha256": "a0f599ca99521db86f8cdae55c030043f2ca5a5ba37ca08eb15467d26ff78c93",
+      "title": "Beck and Teboulle, A Fast Iterative Shrinkage-Thresholding Algorithm for Linear Inverse Problems, SIAM Journal on Imaging Sciences 2 (2009), 183–202",
+      "questions": [
+        "Q27"
+      ],
+      "roles": [
+        "reproduction",
+        "strength"
+      ],
+      "record_url": "https://doi.org/10.1137/080716542",
+      "basis": "external",
+      "inputs": [
+        "ext53"
+      ],
+      "registered_pdf_sha256": "7266cad4e4e4939842c96fca1546b613d89dc93527dfb7e353d0757182d339fe",
+      "reading_copy_only": true
+    },
+    {
+      "number": 54,
+      "sha256": "4c8647f20bff9997985ff94dfa2aa41f23037a285cec58d84224a3f5af7e7c84",
+      "title": "Junyu Zhang, Stochastic Bregman Proximal Gradient Method Revisited: Kernel Conditioning and Painless Variance Reduction, arXiv:2401.03155v4",
+      "questions": [
+        "Q28",
+        "Q29"
+      ],
+      "roles": [
+        "reproduction",
+        "strength"
+      ],
+      "record_url": "https://arxiv.org/abs/2401.03155v4",
+      "basis": "external",
+      "tex": [
+        "src-2401.03155v4"
+      ],
+      "inputs": [
+        "src-2401.03155v4"
+      ],
+      "assemble": true
+    },
+    {
+      "number": 55,
+      "sha256": "083961ca26e0d759a222c2cc7d6a44cf932190c57ba4c2ccce21b2e7ec8c6fff",
+      "title": "Chen, Xiao and Balasubramanian, Optimal Algorithms for Stochastic Bilevel Optimization under Relaxed Smoothness Conditions, JMLR 25(151), 2024",
+      "questions": [
+        "Q30"
+      ],
+      "roles": [
+        "reproduction",
+        "strength"
+      ],
+      "record_url": "https://www.jmlr.org/papers/volume25/23-1323/23-1323.pdf",
+      "basis": "external",
+      "alternate_tex": "src-2306.12067v1",
+      "inputs": [
+        "ext55"
+      ]
+    },
+    {
+      "number": 56,
+      "sha256": "2c02c30af2fc3441e78290afda0186adf8c39f0bdb4493092470bf4403d55a6e",
+      "title": "Chen, Ji and Zhang, On the Condition Number Dependency in Bilevel Optimization, arXiv:2511.22331v4",
+      "questions": [
+        "Q30",
+        "Q35",
+        "Q48",
+        "Q49"
+      ],
+      "roles": [
+        "reproduction",
+        "strength"
+      ],
+      "record_url": "https://arxiv.org/abs/2511.22331v4",
+      "basis": "external",
+      "tex": [
+        "src-2511.22331v4"
+      ],
+      "inputs": [
+        "src-2511.22331v4"
+      ],
+      "assemble": true
+    },
+    {
+      "number": 57,
+      "sha256": "b838b059cc5ba87c1a80edf7b8ae171ebd9727759b25ebf38e6bdf2d40a7e3ee",
+      "title": "Liu et al., A counterexample to global convergence of classical DFP under the standard strong Wolfe conditions, arXiv:2608.21708v1",
+      "questions": [
+        "Q31"
+      ],
+      "roles": [
+        "reproduction",
+        "strength"
+      ],
+      "record_url": "https://arxiv.org/abs/2608.21708v1",
+      "basis": "external",
+      "tex": [
+        "src-2608.21708v1"
+      ],
+      "inputs": [
+        "src-2608.21708v1"
+      ],
+      "assemble": true
+    },
+    {
+      "number": 58,
+      "sha256": "05399babf0977e3e8cad26d626affe274859203747965e73c99ad90f1bb32a69",
+      "title": "Zhihao Gu, Qilong Wu and Junchi Yang, SGHA: A Single-Loop Fully First-Order Algorithm for Nonconvex-Strongly-Convex Bilevel Optimization, arXiv:2608.23211v1",
+      "questions": [
+        "Q34",
+        "Q35"
+      ],
+      "roles": [
+        "reproduction",
+        "strength"
+      ],
+      "record_url": "https://arxiv.org/abs/2608.23211v1",
+      "basis": "external",
+      "tex": [
+        "src-2608.23211v1"
+      ],
+      "inputs": [
+        "src-2608.23211v1"
+      ],
+      "assemble": true
+    },
+    {
+      "number": 59,
+      "sha256": "872c5e53cca1368bf3e07e1030847d99a288a9ce99e0ab42276d133467c7bee1",
+      "title": "Li and Tsuchiya, Muon with Finite Newton–Schulz: The Smoothing Benefit in Nonsmooth Nonconvex Optimization, arXiv:2608.26288v1",
+      "questions": [
+        "Q36",
+        "Q54",
+        "Q55"
+      ],
+      "roles": [
+        "reproduction",
+        "strength"
+      ],
+      "record_url": "https://arxiv.org/abs/2608.26288v1",
+      "basis": "external",
+      "tex": [
+        "src-2608.26288v1"
+      ],
+      "inputs": [
+        "src-2608.26288v1"
+      ],
+      "assemble": true
+    },
+    {
+      "number": 60,
+      "sha256": "8b3eefc235b8efbccfd6ef37a06dfa4e1c6bd58153fa78776700ffe831815118",
+      "title": "Sulaiman A. Alghunaim, Stochastic Gradient Tracking over Time-Varying Networks: One-Step Lyapunov Analysis, arXiv:2608.16271v1",
+      "questions": [
+        "Q37",
+        "Q38"
+      ],
+      "roles": [
+        "reproduction",
+        "strength"
+      ],
+      "record_url": "https://arxiv.org/abs/2608.16271v1",
+      "basis": "external",
+      "tex": [
+        "src-2608.16271v1"
+      ],
+      "inputs": [
+        "src-2608.16271v1"
+      ],
+      "assemble": true
+    },
+    {
+      "number": 61,
+      "sha256": "b4213a8ba7281468e04c4ab86154cc3b257c1421f603678827a8da44cdd3f8b5",
+      "title": "Liu and O’Neill, An Adaptive Augmented Lagrangian Method for Deterministic and Stochastic Nonconvex Optimization, arXiv:2608.27676v1",
+      "questions": [
+        "Q39",
+        "Q40"
+      ],
+      "roles": [
+        "reproduction",
+        "strength"
+      ],
+      "record_url": "https://arxiv.org/abs/2608.27676v1",
+      "basis": "external",
+      "tex": [
+        "src-2608.27676v1"
+      ],
+      "inputs": [
+        "src-2608.27676v1"
+      ],
+      "assemble": true
+    },
+    {
+      "number": 62,
+      "sha256": "272f0ee26a0adc9dfbec5b5347d320f68798d4d0d06edb4dbe5ac3134aa94782",
+      "title": "Hu et al., RED-SEGA: Resilient Decentralized Stochastic Proximal Optimization with Gradient Sketching over Time-Varying Networks, arXiv:2607.10791v1",
+      "questions": [
+        "Q41"
+      ],
+      "roles": [
+        "reproduction",
+        "strength"
+      ],
+      "record_url": "https://arxiv.org/abs/2607.10791v1",
+      "basis": "external",
+      "tex": [
+        "src-2607.10791v1"
+      ],
+      "inputs": [
+        "src-2607.10791v1"
+      ],
+      "assemble": true
+    },
+    {
+      "number": 63,
+      "sha256": "fa55aa966772ce38fc7b1f9ef245f910d56b855671a77ed85c049a1abbf64e30",
+      "title": "J. M. Aguirre and D. M. Ostrovskii, Entropy-Smooth Convex Optimization Cannot Be Accelerated, arXiv:2607.27476v1",
+      "questions": [
+        "Q42"
+      ],
+      "roles": [
+        "reproduction",
+        "strength"
+      ],
+      "record_url": "https://arxiv.org/abs/2607.27476v1",
+      "basis": "external",
+      "tex": [
+        "src-2607.27476v1"
+      ],
+      "inputs": [
+        "src-2607.27476v1"
+      ],
+      "assemble": true
+    },
+    {
+      "number": 64,
+      "sha256": "05a898ec2ab6054866023fd68de11f19f99caba2e406d41c686f0d1e505f9b84",
+      "title": "H. Lu, R. M. Freund and Yu. Nesterov, Relatively smooth convex optimization by first-order methods, and applications, SIAM J. Optim. 28 (2018) 333–354, arXiv:1610.05708v3",
+      "questions": [
+        "Q42"
+      ],
+      "roles": [
+        "reproduction",
+        "strength"
+      ],
+      "record_url": "https://arxiv.org/abs/1610.05708v3",
+      "basis": "external",
+      "tex": [
+        "src-1610.05708v3"
+      ],
+      "inputs": [
+        "src-1610.05708v3"
+      ],
+      "assemble": true
+    },
+    {
+      "number": 68,
+      "sha256": "48f96acf92ec86bb6a8547445fea05b6022889373c442679a74963ac0e8a98cd",
+      "title": "Xiaodong Wu, Wenyi Yu, Chao Zhang and Philip Woodland, Spectral Allocation: Why Muon Outperforms Adam, and How to Improve Muon, arXiv:2608.25990v1 (2026-08-26)",
+      "questions": [
+        "Q44"
+      ],
+      "roles": [
+        "reproduction",
+        "strength"
+      ],
+      "record_url": "https://arxiv.org/abs/2608.25990v1",
+      "basis": "external",
+      "tex": [
+        "src-2608.25990v1"
+      ],
+      "inputs": [
+        "src-2608.25990v1"
+      ],
+      "assemble": true
+    },
+    {
+      "number": 69,
+      "sha256": "07228db00e0fdde6f8a1c1397bca5dbbb81474a50150e0ba698ab1fbc2dde649",
+      "title": "Danqing Zhou, Shiqian Ma and Junfeng Yang, UGM: A Unified Framework and New Perspectives for Accelerated Gradient Methods in Smooth and Strongly Convex Optimization, arXiv:2608.27368v1",
+      "questions": [
+        "Q45",
+        "Q53"
+      ],
+      "roles": [
+        "reproduction",
+        "strength"
+      ],
+      "record_url": "https://arxiv.org/abs/2608.27368v1",
+      "basis": "external",
+      "tex": [
+        "src-2608.27368v1"
+      ],
+      "inputs": [
+        "src-2608.27368v1"
+      ],
+      "assemble": true
+    },
+    {
+      "number": 70,
+      "sha256": "54c7a4d8f5c45f776bd26ace14f55d1ded56d4733d3b14d85f0288c683faa506",
+      "title": "Ru Wang, Chengchang Liu, and John C. S. Lui, On the Convergence of Stochastic Low-Rank Adaptation (arXiv:2607.21975v2)",
+      "questions": [
+        "Q47",
+        "Q50",
+        "Q51"
+      ],
+      "roles": [
+        "reproduction",
+        "strength"
+      ],
+      "record_url": "https://arxiv.org/abs/2607.21975v2",
+      "basis": "external",
+      "tex": [
+        "src-2607.21975v2"
+      ],
+      "inputs": [
+        "src-2607.21975v2"
+      ],
+      "assemble": true
+    },
+    {
+      "number": 71,
+      "sha256": "ca92a68db7991b1512b739fcaaf1565f9b0818595fb56cec8428248f4c2bdfa2",
+      "title": "Zhou et al., Sharper Analysis of Single-Loop Methods for Bilevel Optimization (arXiv:2607.10263v1)",
+      "questions": [
+        "Q48",
+        "Q49"
+      ],
+      "roles": [
+        "reproduction",
+        "strength"
+      ],
+      "record_url": "https://arxiv.org/abs/2607.10263v1",
+      "basis": "external",
+      "tex": [
+        "src-2607.10263v1"
+      ],
+      "inputs": [
+        "src-2607.10263v1"
+      ],
+      "assemble": true
+    },
+    {
+      "number": 72,
+      "sha256": "55a52cffecd0bb3f6f01bf1ceda96615811d30b9248095f6f4e40636c0580c40",
+      "title": "Ji et al., Will Bilevel Optimizers Benefit from Loops (arXiv:2205.14224v3)",
+      "questions": [
+        "Q49"
+      ],
+      "roles": [
+        "reproduction",
+        "strength"
+      ],
+      "record_url": "https://arxiv.org/abs/2205.14224v3",
+      "basis": "external",
+      "tex": [
+        "src-2205.14224v3"
+      ],
+      "inputs": [
+        "src-2205.14224v3"
+      ],
+      "assemble": true
+    },
+    {
+      "number": 73,
+      "sha256": "05e145e7ccce05469bb13f7b23d191ee3e768efb84ea50dda8eb30dedfe7d874",
+      "title": "Mu and Klabjan, On the Convergence Rate of LoRA Gradient Descent (arXiv:2512.18248v3)",
+      "questions": [
+        "Q50"
+      ],
+      "roles": [
+        "reproduction"
+      ],
+      "record_url": "https://arxiv.org/abs/2512.18248v3",
+      "basis": "external",
+      "tex": [
+        "src-2512.18248v3"
+      ],
+      "inputs": [
+        "src-2512.18248v3"
+      ],
+      "assemble": true
+    },
+    {
+      "number": 74,
+      "sha256": "f9131309158dd63a8b6179340f994212647bc134a7234742cbef2b6c098addf3",
+      "title": "Jiang and Huang, Efficient Hessian-Free Methods for Multi-Objective Bilevel Optimization with a Nonconvex Lower-Level Objective (arXiv:2608.12704v4)",
+      "questions": [
+        "Q52"
+      ],
+      "roles": [
+        "reproduction",
+        "strength"
+      ],
+      "record_url": "https://arxiv.org/abs/2608.12704v4",
+      "basis": "external",
+      "tex": [
+        "src-2608.12704v4"
+      ],
+      "inputs": [
+        "src-2608.12704v4"
+      ],
+      "assemble": true
+    }
+  ]
+}

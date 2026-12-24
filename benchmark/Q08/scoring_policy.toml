@@ -1,0 +1,20 @@
+schema_version = "frontieropt-scoring-policy/v1"
+task_id = "activation_subspace_zeroth_order"
+rubric_sha256 = "271c4792382e4f6507a970cd57d0ffcf34cc8729be1c57fc0ad7d35412566670"
+base_points = 10
+max_points = 100
+item_ids = ["STRENGTH_A", "STRENGTH_B", "STRENGTH_C"]
+reproduction_gate_id = "G2"
+source = "rubric.md"
+source_anchor = "Score table and task-specific eligibility rules in rubric.md"
+comparison_policy = "comparison-optimality-midpoint/v1"
+comparison_item_ids = ["STRENGTH_A", "STRENGTH_B", "STRENGTH_C"]
+independent_award_ids = []
+math_policy = "whole-submission/v1"
+question = "Q08"
+reproduction_policy = "public-designated/v1"
+
+[neutral_points]
+STRENGTH_A = 10
+STRENGTH_B = 10
+STRENGTH_C = 10

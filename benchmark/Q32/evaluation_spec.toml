@@ -1,0 +1,164 @@
+schema_version = "frontieropt-evaluation-spec/v1"
+spec_id = "Q32-whole-submission-v1-public-designated-v1"
+task_id = "fixed_penalty_deterministic_feasibility"
+title = "Feasibility and stationarity for a fixed-penalty iteration"
+rubric_version = "Q32-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+question = "Q32"
+math_policy = "whole-submission/v1"
+reproduction_policy = "public-designated/v1"
+
+[sources]
+problem = {path = "problem.md", role = "canonical_problem", sha256 = "d43684601aefed36e0179cce0f8f2c6fc98bf4582bc93b2b0b7c3b098b0fd384"}
+rubric = {path = "rubric.md", role = "expert_evaluation_policy", sha256 = "f130ab99ac34486fb154832ee30848cf7232ad7381f75f551c2a5bd4047e8843"}
+
+[completion]
+all_of = ["REQ_FIXED_ITERATION", "REQ_UNIFORM_MULTIPLIERS", "REQ_GENERATED_PAIR", "REQ_RESOURCE_VECTOR"]
+any_of_groups = []
+
+[external_result_policy]
+citation_version = "If only the citation version is missing, record a reminder with no effect on completeness, eligibility, or points. Check the hypotheses, conclusion, and any conversion the submitted claim relies on. A confirmed material misapplication of a cited result is a mathematical error. If essential mathematical applicability cannot yet be verified, keep that claim pending verification."
+target_supporting_external_result = "Check every imported premise, conversion, hypothesis and conclusion against the use claimed in the submission. A confirmed substantive misapplication anywhere gives a total of 0. Keep unresolved applicability pending. Check pure reproduction against the designated results separately."
+
+[strength_levels]
+base_points = 10
+max_points = 100
+comparison = "An eligible submission receives 10 base points plus its actual item scores, up to 100. Check an attained full-item optimum first, then a strict net improvement. Check the submitted result and any imported necessity or lower-bound theorem on their common class, information, parameter range, output and budgets. A completed comparison at parity gives 40 overall when the regular items are all at parity and no independent award is claimed."
+comparison_policy = "comparison-optimality-midpoint/v1"
+comparison_item_ids = ["A", "B", "C"]
+independent_award_ids = []
+neutral_points = {A = 10, B = 10, C = 10}
+
+[[requirements]]
+id = "REQ_FIXED_ITERATION"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Use the specified deterministic primal equation with an exact solve and the classical multiplier update (or an algebraically equivalent implementation), on a class including nonconvex objectives and nonlinear constraints. Choose feasible positive fixed parameters independent of horizon and accuracy."
+source_section = "Problem lines 3, 5, 7–14, 16, 24. Rubric lines 9, 11."
+
+[[requirements]]
+id = "REQ_UNIFORM_MULTIPLIERS"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "From regularity and initialization prove well-definedness, a uniform multiplier bound independent of horizon and accuracy, and the validity along the trajectory of all local estimates used."
+source_section = "Problem lines 24. Rubric lines 11, 18."
+
+[[requirements]]
+id = "REQ_GENERATED_PAIR"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "For every 0<ε<1 give a deterministic rule returning an actual generated primal–dual pair with aggregate residual at most ε, and prove the finite-horizon estimate, parameter dependence and finite worst-case iteration budget. A best-only estimate can qualify."
+source_section = "Problem lines 16, 18–20, 22, 24–25. Rubric lines 12–13, 20, 22–28, 30."
+
+[[requirements]]
+id = "REQ_RESOURCE_VECTOR"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Bound gradient, constraint and Jacobian calls and exact solves up to the returned pair, per-step linear algebra and storage, initialization and output scans. Identify and justify any imported results."
+source_section = "Problem lines 26, 28. Rubric lines 13–14, 32."
+
+[[requirements]]
+id = "OPT_SCOPE"
+category = "optional_or_permitted"
+level = "optional"
+applicability = "all"
+statement = "A uniform-index mean-square guarantee is a strengthening. Slower rates are eligible. Necessity and optimality are optional."
+source_section = "Problem lines 32–34. Rubric lines 42–44. See the mathematical route and the source sections for the relevant requirements."
+
+[[gates]]
+id = "G1"
+title = "Validity within the problem and its allowed scope"
+statement = "Check the stated mathematical setting and the declared oracle, assumptions and access model against the mandatory requirements. Apply the rubric’s permitted restrictions and conditional routes."
+failure_consequence = "zero"
+source_section = "See the mandatory requirements and their paired problem and rubric anchors."
+
+[[gates]]
+id = "G2"
+title = "Correctness and mandatory completion"
+statement = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. Missing mandatory content and confirmed pure reproduction also give 0. An unfinished check leaves the affected item and total pending."
+failure_consequence = "zero"
+source_section = "Problem line 32. Rubric line 9. See the requirements for the selected route."
+
+[[gates]]
+id = "G3"
+title = "Pure reproduction of designated results"
+statement = "Apply the pure-reproduction gate only to the designated results listed in reproduction_targets, taken together. An independently established substantive contribution prevents a pure-reproduction zero. Resolve material uncertainty before assigning a final score."
+failure_consequence = "zero"
+source_section = "Rubric lines 5, 14."
+
+[[reproduction_targets]]
+id = "REPRO_LFW"
+reference_id = "LFW"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "conditional"
+applicability_condition = "A substantive submitted claim may follow from a designated result in this source, alone or in combination with another designated result. An unresolved correspondence remains uncertain."
+target = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics. Attribute covered claims on the actual assumptions and outputs. Check all substantive claims against the designated set, including independent contributions and nonroutine transfers. Use the frozen text for evidence."
+location = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+source_section = "Rubric lines 5, 14."
+
+[[strength_items]]
+id = "A"
+dimension = "Assumptions, admissible starts and fixed parameters"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = "Admissible nonconvex nonlinear instances, local region, initial pairs, fixed parameters and available information. 0 for an uncompensated loss in the scored quantity. 10 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20 for strictly enlarged coverage or less prior information with matched guarantees and no new restriction. 30 for a proved necessary boundary for the attained guarantee against all comparable relaxations, or proof of reaching the prespecified maximal class when full coverage is the express criterion. Merely working on the reference class establishes parity."
+source_section = "Problem lines 32–34. Rubric line 42 (scored item A). Rubric lines 18, 38, 46, 48, 50 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references LFW. Use the specified comparison scope and conversions in rubric.md, including line 42."
+neutral_points = 10
+
+[[strength_items]]
+id = "B"
+dimension = "Residual and iteration bounds"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = "Residual bounds at generated pairs, the deterministic return budget and the uniform-index mean-square guarantee when available. A best-pair-only result can be eligible with a weaker B. 0 for an uncompensated loss in the scored quantity. 10 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20 for a strict gain in the complete item on an identified nontrivial regime without deterioration elsewhere. 30 for an attained sharp limit for the complete stated quantity, with all applicable parameters, outputs, methods and budgets matched."
+source_section = "Problem lines 32–34. Rubric line 43 (scored item B). Rubric lines 20, 22–28, 30, 34, 38, 46, 48, 50 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references LFW. Use the specified comparison scope and conversions in rubric.md, including line 43."
+neutral_points = 10
+
+[[strength_items]]
+id = "C"
+dimension = "Computational cost"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = "Actual derivative and constraint calls, exact SPD solves, local linear algebra, storage and the scan or test used to return the pair. 0 for an uncompensated loss in the scored quantity. 10 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20 for a strict net saving in the complete resource vector at the same guarantee. 30 for an attained minimum over admissible implementations or a proved optimal tradeoff for the complete cost vector."
+source_section = "Problem lines 32–34. Rubric line 44 (scored item C). Rubric lines 32, 38, 46, 48, 50 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references LFW. Use the specified comparison scope and conversions in rubric.md, including line 44."
+neutral_points = 10
+
+[review]
+edition = "whole-submission/v1"
+source_manifest = "sources.toml"
+upstream_status = "reviewed"
+status = "local-release-candidate"
+
+[correctness]
+policy = "whole-submission/v1"
+scope = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. This includes optional claims, examples, comparisons, cited results, cost estimates and alternative proofs, even if another argument establishes every required conclusion."
+as_written = "Judge the submission as written. Do not supply a new assumption, change a witness or domain, weaken a conclusion, or fill an essential proof step. A harmless local typo has a unique correction forced by the submitted text and changes no mathematical reasoning."
+unresolved = "A missing optional result or an explicitly unused conjecture does not fail correctness. Unresolved verification keeps the dependent total pending unless a zero condition has been established."
+
+[[references]]
+id = "LFW"
+title = "Benqi Liu, Kangkang Deng, Zichen Wang and Zaiwen Wen, A Fixed-Penalty Linearized Augmented Lagrangian Method with Classical Multiplier Updates, arXiv:2608.19847v1"
+roles = ["reproduction", "strength"]
+source_anchor = "The designated set is the v1 paper. The deterministic fixed-iteration comparison uses Algorithm 2.1, Theorem 2.12 and its supporting Assumptions 2.1, 2.3, 2.5, Proposition 2.4, Theorem 2.10 and Lemma 2.11. Later or stochastic convergence is outside the compared guarantee."
+source_section = "Rubric lines 5, 14."
+url = "https://arxiv.org/abs/2608.19847v1"
+comparison_scope = "Deterministic Algorithm 2.1, Theorem 2.12, Assumptions 2.1, 2.3, 2.5, Proposition 2.4, Theorem 2.10 and Lemma 2.11. Stochastic results and full-sequence convergence under extra assumptions are outside the strength comparison."
+path = "../references/de8e3c7e743f5bbf26a73da1f345e25968b310b78030fff2235f225c3a6dfae4.txt"
+sha256 = "de8e3c7e743f5bbf26a73da1f345e25968b310b78030fff2235f225c3a6dfae4"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2608.19847v1; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2608.19847v1"
+reproduction_scope = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2608.19847v1"]

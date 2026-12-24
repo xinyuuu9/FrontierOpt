@@ -109,7 +109,7 @@
         " graded submissions and " + nonSubmissions + " zeros for non-submission. ";
       const [first, second, third] = rankedModels;
       if (third?.mean != null) {
-        get("overview-results").textContent = "Across the recorded results, " + first.model + " averaged " + first.mean.toFixed(2) +
+        get("overview-results").textContent = "In the 9 December 2026 results, " + first.model + " averaged " + first.mean.toFixed(2) +
           "/100 and " + second.model + " averaged " + second.mean.toFixed(2) + "/100. The next-highest mean was " +
           third.mean.toFixed(2) + "/100 for " + third.model + ". ";
       }
@@ -350,6 +350,7 @@
     }
     get("reader-body").replaceChildren(parts);
     const scoring = task.sections.find(s => s.kind === "scoring");
+    get("problem-md").href = "benchmark/" + task.id + "/problem.md";
     get("jump-scoring").href = taskURL(task.id, scoring.id);
     const visible = matchingTasks();
     const ordered = visible.some(t => t.id === task.id) ? visible : tasks;

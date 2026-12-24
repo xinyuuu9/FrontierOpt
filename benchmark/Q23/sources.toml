@@ -1,0 +1,33 @@
+task_id = "adaptive_stochastic_projected_gradients"
+spec_id = "Q23-whole-submission-v1-public-designated-v1"
+title = "Adaptive Stochastic Projected Gradients with Sampled Curvature"
+question = "Q23"
+rubric_version = "Q23-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "d6f82a49379beeb2553e39d91d037fbff850aa449304674615193d0c57641e0e"
+rubric_path = "rubric.md"
+rubric_sha256 = "38e85d5a9e75652b22a10cfe9ed7eca4e954f5283c719add1975d5f6ea1dd1f7"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "b54f80cdd825a1f0ce9d963f56fffdae6a86fae55b3f1682b426a807e6e38fae"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "05bf7c7df4cb2422c46fbe5f05eb4e6bb1355ef4c0c4367ad33a49b3d89324df"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "LAN_STOCHASTIC_V2"
+title = "Lan, Li and Xu, Projected gradient methods for nonconvex and stochastic optimization: new complexities and auto-conditioned stepsizes, arXiv:2412.14291v2"
+roles = ["reproduction", "strength"]
+source_anchor = "Only Algorithm 4, Theorem 4(a)–(b) and their stochastic analysis are designated. Evaluate substantive results for the two variants together; a substantive contribution on either can avoid pure reproduction."
+source_section = "Rubric lines 22, 24, 87, 89."
+url = "https://arxiv.org/abs/2412.14291v2"
+comparison_scope = "Algorithm 4, Theorem 4(a)–(b), and their stochastic analysis for the two specified feedback variants in arXiv:2412.14291v2."
+path = "../references/50fa8efe9c062b2db8941e8d1e38576da78201cb2c17b5dd512cb82a10f32af1.txt"
+sha256 = "50fa8efe9c062b2db8941e8d1e38576da78201cb2c17b5dd512cb82a10f32af1"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2412.14291v2; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2412.14291v2"
+reproduction_scope = "Algorithm 4, Theorem 4(a)–(b), and their stochastic analysis for the two specified feedback variants in arXiv:2412.14291v2."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2412.14291v2"]

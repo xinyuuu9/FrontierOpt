@@ -1,0 +1,33 @@
+task_id = "adaptive_multiplier_total_complexity"
+spec_id = "Q40-whole-submission-v1-public-designated-v1"
+title = "Deterministic End-to-End Complexity of Adaptive Augmented Lagrangian Methods"
+question = "Q40"
+rubric_version = "Q40-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "fb20369cdb7216711278c89bc417d771c587db70b839f4efccf7a2591b640d23"
+rubric_path = "rubric.md"
+rubric_sha256 = "ad0ff34a7250a380bea417b8642c9e564fcfa2754b8f7685b72a3a43832a6616"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "ff7a99a1ce862901a126a0afd66bf64f094b80894702827d585579967cb1519f"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "f866a4e6f6c94c3133a6972c495737c0b630467151ab8eccf8b9c3298821aca1"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "ALM"
+title = "Liu and O’Neill, An Adaptive Augmented Lagrangian Method for Deterministic and Stochastic Nonconvex Optimization, arXiv:2608.27676v1"
+roles = ["reproduction", "strength"]
+source_anchor = "Only the v1 paper. Deterministic Algorithm 1, Theorem 5.8, Lemmas 5.4–5.7 and §5.1 form the reference; the strength comparison uses the audited implementable proximal-gradient realization. A valid independent repair is eligible."
+source_section = "Rubric lines 7, 34, 36, 38, 40–43, 45, 47, 49–51, 53, 71, 73."
+url = "https://arxiv.org/abs/2608.27676v1"
+comparison_scope = "Deterministic Algorithm 1, Theorem 5.8, Lemmas 5.4–5.7 and §5.1, with the rubric's audited implementable proximal-gradient realization for strength."
+path = "../references/b4213a8ba7281468e04c4ab86154cc3b257c1421f603678827a8da44cdd3f8b5.txt"
+sha256 = "b4213a8ba7281468e04c4ab86154cc3b257c1421f603678827a8da44cdd3f8b5"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2608.27676v1; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2608.27676v1"
+reproduction_scope = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2608.27676v1"]

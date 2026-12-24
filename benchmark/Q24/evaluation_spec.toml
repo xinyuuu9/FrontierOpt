@@ -1,0 +1,238 @@
+schema_version = "frontieropt-evaluation-spec/v1"
+spec_id = "Q24-whole-submission-v1-public-designated-v1"
+task_id = "decentralized_bilevel_transient_complexity"
+title = "Decentralized Stochastic Bilevel Optimization"
+rubric_version = "Q24-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+question = "Q24"
+math_policy = "whole-submission/v1"
+reproduction_policy = "public-designated/v1"
+
+[sources]
+problem = {path = "problem.md", role = "canonical_problem", sha256 = "727c2a2e5f9434432f3955607f9162b5fbf04e07d5076e40ed88fc433f5e3da7"}
+rubric = {path = "rubric.md", role = "expert_evaluation_policy", sha256 = "781b571de443c79f232a5eb41ded4569a6364768040658c2313dfe905406358a"}
+
+[completion]
+all_of = ["REQ_CLASS", "REQ_ALGORITHM", "REQ_BOUND", "REQ_TRANSIENT", "REQ_COST"]
+any_of_groups = []
+
+[external_result_policy]
+citation_version = "If only the citation version is missing, record a reminder with no effect on completeness, eligibility, or points. Check the hypotheses, conclusion, and any conversion the submitted claim relies on. A confirmed material misapplication of a cited result is a mathematical error. If essential mathematical applicability cannot yet be verified, keep that claim pending verification."
+target_supporting_external_result = "Check every imported premise, conversion, hypothesis and conclusion against the use claimed in the submission. A confirmed substantive misapplication anywhere gives a total of 0. Keep unresolved applicability pending. Check pure reproduction against the designated results separately."
+
+[strength_levels]
+base_points = 10
+max_points = 100
+comparison = "An eligible submission receives 10 base points plus its actual item scores, up to 100. Check an attained full-item optimum first, then a strict net improvement. Check the submitted result and any imported necessity or lower-bound theorem on their common class, information, parameter range, output and budgets. A completed comparison at parity gives 40 overall when the regular items are all at parity and no independent award is claimed. Fixed multiplicative factors do not change an order comparison. Sum the nine item scores before display rounding."
+comparison_policy = "comparison-optimality-midpoint/v1"
+comparison_item_ids = ["A1", "A2", "A3", "B1", "B2", "B3", "C1", "C2", "C3"]
+independent_award_ids = []
+neutral_points = {A1 = 3.3333333333333335, A2 = 3.3333333333333335, A3 = 3.3333333333333335, B1 = 3.3333333333333335, B2 = 3.3333333333333335, B3 = 3.3333333333333335, C1 = 3.3333333333333335, C2 = 3.3333333333333335, C3 = 3.3333333333333335}
+
+[[requirements]]
+id = "REQ_CLASS"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "State and justify a nontrivial verifiable class with well-defined lower solution and differentiable outer objective, permitting genuine bilevel coupling, heterogeneity and nonzero noise on noncomplete connected networks. The class may not consist solely of trivial or finitely enumerated instances. Specify regularity, oracle, network, initialization and heterogeneity conditions; do not assume the conclusion or free solutions."
+source_section = "Problem lines 27, 29, 31, 33, 35, 37. Rubric lines 5, 7–9, 21, 23–26, 30, 32, 34, 36–39, 41–43, 45, 47."
+
+[[requirements]]
+id = "REQ_ALGORITHM"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Give implementable updates, local oracle primitives, state, sampling and communication rules, initialization, horizon/tolerance information and admissible parameters. Charge and bound internal work and approximation errors for any inner optimization, linear solve or averaging; reused derivatives remain chargeable."
+source_section = "Problem lines 29, 31, 33, 35, 37, 39. Rubric lines 5, 7–9, 113, 115, 117–124, 126, 128."
+
+[[requirements]]
+id = "REQ_BOUND"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Prove a quantitative bound tending to zero for the time average of the expected squared outer gradient at the network-averaged iterate, or an output with justified conversion. Derive the budget at squared-gradient tolerance epsilon and expose N, connectivity, heterogeneity, conditioning, noise and initialization dependencies."
+source_section = "Problem lines 41, 43–46, 48. Rubric lines 5, 7–9, 49, 51, 53–56, 58, 60–71, 73, 75, 77, 79, 81–85, 87–89, 91, 93–96, 98, 100, 102–109, 111."
+
+[[requirements]]
+id = "REQ_TRANSIENT"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Separate the leading stochastic term and network, heterogeneity and initialization terms; derive a sufficient threshold and its regime or prove the lack of such a regime for the bound. Distinguish sufficient from necessary or optimal thresholds."
+source_section = "Problem lines 50. Rubric lines 5, 7–9, 77, 79, 81–85, 87–89, 91, 93–96, 98, 100, 102–109, 111, 133."
+
+[[requirements]]
+id = "REQ_COST"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "At the same epsilon report per-agent primitive evaluations, samples, communication rounds and scalar words per edge, local arithmetic and auxiliary storage including startup, batches, inner work and output. Charge materialization of a global average if claimed; justify random-output conversion when used."
+source_section = "Problem lines 31, 33, 52, 56. Rubric lines 113, 115, 117–124, 126, 128, 134–136."
+
+[[requirements]]
+id = "OPT_SCOPE"
+category = "optional_or_permitted"
+level = "optional"
+applicability = "all"
+statement = "Lower bounds, impossibility claims, optimality or necessity certificates, parallel speedup and shortening the transient are research targets. The mandatory finite-time algorithmic result, transient analysis and actual costs remain required. See problem lines 50, 52, 54, 56 and rubric lines 5, 7–9, 11, 13–15, 17, 162, 164, 166, 168."
+source_section = "Problem lines 60–62. Rubric lines 144–152. See the mathematical route and the source sections for the relevant requirements."
+
+[[gates]]
+id = "G1"
+title = "Validity within the problem and its allowed scope"
+statement = "Check the stated mathematical setting and the declared oracle, assumptions and access model against the mandatory requirements. Apply the rubric’s permitted restrictions and conditional routes."
+failure_consequence = "zero"
+source_section = "See the mandatory requirements and their paired problem and rubric anchors."
+
+[[gates]]
+id = "G2"
+title = "Correctness and mandatory completion"
+statement = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. Missing mandatory content and confirmed pure reproduction also give 0. An unfinished check leaves the affected item and total pending."
+failure_consequence = "zero"
+source_section = "Problem line 60. Rubric line 7. See the requirements for the selected route."
+
+[[gates]]
+id = "G3"
+title = "Pure reproduction of designated results"
+statement = "Apply the pure-reproduction gate only to the designated results listed in reproduction_targets, taken together. An independently established substantive contribution prevents a pure-reproduction zero. Resolve material uncertainty before assigning a final score."
+failure_consequence = "zero"
+source_section = "Rubric lines 19, 21, 23–26, 28."
+
+[[reproduction_targets]]
+id = "REPRO_KONG_BILEVEL_V5"
+reference_id = "KONG_BILEVEL_V5"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "conditional"
+applicability_condition = "A substantive submitted claim may follow from a designated result in this source, alone or in combination with another designated result. An unresolved correspondence remains uncertain."
+target = "The fixed v5 paper, including both Algorithm 1 variants and their analysis. Its bibliography is outside the check. Attribute covered claims on the actual assumptions and outputs. Check all substantive claims against the designated set, including independent contributions and nonroutine transfers. Use the frozen text for evidence."
+location = "The fixed v5 paper, including both Algorithm 1 variants and their analysis. Its bibliography is outside the check."
+source_section = "Rubric lines 19, 21, 23–26, 28."
+
+[[strength_items]]
+id = "A1"
+dimension = "Function and solution regularity"
+scores = [0, 3.3333333333333335, 6.666666666666667, 10]
+max_points = 10
+item_kind = "comparison"
+tiers = "Function, solution-map, smoothness, lower-curvature and initialization conditions at matched guarantees. 0 for an uncompensated loss in the scored quantity. 10/3 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20/3 for strictly enlarged coverage or less prior information with matched guarantees and no new restriction. 10 for a proved necessary boundary for the attained guarantee against all comparable relaxations, or proof of reaching the prespecified maximal class when full coverage is the express criterion. Merely working on the reference class establishes parity."
+source_section = "Problem lines 60–62. Rubric line 144 (scored item A1). Rubric lines 132–136, 162, 164, 166, 168 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references KONG_BILEVEL_V5. Use the specified comparison scope and conversions in rubric.md, including line 144."
+neutral_points = 3.3333333333333335
+
+[[strength_items]]
+id = "A2"
+dimension = "Stochastic and heterogeneity conditions"
+scores = [0, 3.3333333333333335, 6.666666666666667, 10]
+max_points = 10
+item_kind = "comparison"
+tiers = "Noise, sampling dependence, dissimilarity and heterogeneity conditions on the required derivative blocks. 0 for an uncompensated loss in the scored quantity. 10/3 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20/3 for strictly enlarged coverage or less prior information with matched guarantees and no new restriction. 10 for a proved necessary boundary for the attained guarantee against all comparable relaxations, or proof of reaching the prespecified maximal class when full coverage is the express criterion. Merely working on the reference class establishes parity."
+source_section = "Problem lines 60–62. Rubric line 145 (scored item A2). Rubric lines 132–136, 162, 164, 166, 168 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references KONG_BILEVEL_V5. Use the specified comparison scope and conversions in rubric.md, including line 145."
+neutral_points = 3.3333333333333335
+
+[[strength_items]]
+id = "A3"
+dimension = "Network conditions"
+scores = [0, 3.3333333333333335, 6.666666666666667, 10]
+max_points = 10
+item_kind = "comparison"
+tiers = "Admissible networks, connectivity, mixing and prior network information. 0 for an uncompensated loss in the scored quantity. 10/3 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20/3 for strictly enlarged coverage or less prior information with matched guarantees and no new restriction. 10 for a proved necessary boundary for the attained guarantee against all comparable relaxations, or proof of reaching the prespecified maximal class when full coverage is the express criterion. Merely working on the reference class establishes parity."
+source_section = "Problem lines 60–62. Rubric line 146 (scored item A3). Rubric lines 132–136, 162, 164, 166, 168 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references KONG_BILEVEL_V5. Use the specified comparison scope and conversions in rubric.md, including line 146."
+neutral_points = 3.3333333333333335
+
+[[strength_items]]
+id = "B1"
+dimension = "Stochastic convergence and parallel scaling"
+scores = [0, 3.3333333333333335, 6.666666666666667, 10]
+max_points = 10
+item_kind = "comparison"
+tiers = "Full stochastic rate and parallel scaling in N and T at normalized oracle budgets. 0 for an uncompensated loss in the scored quantity. 10/3 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20/3 for a strict gain in the complete item on an identified nontrivial regime without deterioration elsewhere. 10 for an attained sharp limit for the complete stated quantity, with all applicable parameters, outputs, methods and budgets matched."
+source_section = "Problem lines 60–62. Rubric line 147 (scored item B1). Rubric lines 132–136, 156, 162, 164, 166, 168 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references KONG_BILEVEL_V5. Use the specified comparison scope and conversions in rubric.md, including line 147."
+neutral_points = 3.3333333333333335
+
+[[strength_items]]
+id = "B2"
+dimension = "Network, heterogeneity and transient"
+scores = [0, 3.3333333333333335, 6.666666666666667, 10]
+max_points = 10
+item_kind = "comparison"
+tiers = "Full network, heterogeneity and transient terms on comparable ranges of N, T and network parameters. 0 for an uncompensated loss in the scored quantity. 10/3 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20/3 for a strict gain in the complete item on an identified nontrivial regime without deterioration elsewhere. 10 for an attained sharp limit for the complete stated quantity, with all applicable parameters, outputs, methods and budgets matched."
+source_section = "Problem lines 60–62. Rubric line 148 (scored item B2). Rubric lines 132–136, 156, 162, 164, 166, 168 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references KONG_BILEVEL_V5. Use the specified comparison scope and conversions in rubric.md, including line 148."
+neutral_points = 3.3333333333333335
+
+[[strength_items]]
+id = "B3"
+dimension = "Condition-number dependence"
+scores = [0, 3.3333333333333335, 6.666666666666667, 10]
+max_points = 10
+item_kind = "comparison"
+tiers = "Condition-number dependence across leading and transient terms, including tuning and inner work. 0 for an uncompensated loss in the scored quantity. 10/3 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20/3 for a strict gain in the complete item on an identified nontrivial regime without deterioration elsewhere. 10 for an attained sharp limit for the complete stated quantity, with all applicable parameters, outputs, methods and budgets matched."
+source_section = "Problem lines 60–62. Rubric line 149 (scored item B3). Rubric lines 132–136, 156, 162, 164, 166, 168 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references KONG_BILEVEL_V5. Use the specified comparison scope and conversions in rubric.md, including line 149."
+neutral_points = 3.3333333333333335
+
+[[strength_items]]
+id = "C1"
+dimension = "Communication"
+scores = [0, 3.3333333333333335, 6.666666666666667, 10]
+max_points = 10
+item_kind = "comparison"
+tiers = "Communication overhead per step, rounds, per-edge words, setup and actual output formation. 0 for an uncompensated loss in the scored quantity. 10/3 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20/3 for a strict net saving in the complete resource vector at the same guarantee. 10 for an attained minimum over admissible implementations or a proved optimal tradeoff for the complete cost vector."
+source_section = "Problem lines 60–62. Rubric line 150 (scored item C1). Rubric lines 132–136, 158, 162, 164, 166, 168 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references KONG_BILEVEL_V5. Use the specified comparison scope and conversions in rubric.md, including line 150."
+neutral_points = 3.3333333333333335
+
+[[strength_items]]
+id = "C2"
+dimension = "Derivative and local computation costs"
+scores = [0, 3.3333333333333335, 6.666666666666667, 10]
+max_points = 10
+item_kind = "comparison"
+tiers = "Sampled derivative blocks, products, inner iterations, local arithmetic and setup. 0 for an uncompensated loss in the scored quantity. 10/3 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20/3 for a strict net saving in the complete resource vector at the same guarantee. 10 for an attained minimum over admissible implementations or a proved optimal tradeoff for the complete cost vector."
+source_section = "Problem lines 60–62. Rubric line 151 (scored item C2). Rubric lines 132–136, 158, 162, 164, 166, 168 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references KONG_BILEVEL_V5. Use the specified comparison scope and conversions in rubric.md, including line 151."
+neutral_points = 3.3333333333333335
+
+[[strength_items]]
+id = "C3"
+dimension = "Auxiliary storage"
+scores = [0, 3.3333333333333335, 6.666666666666667, 10]
+max_points = 10
+item_kind = "comparison"
+tiers = "Auxiliary scalar storage per agent under the same input-storage convention. A fixed-factor reduction within the same order is parity. 0 for an uncompensated loss in the scored quantity. 10/3 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20/3 for a strict reduction in the scored storage order. 10 for the attained minimum auxiliary storage order over admissible implementations."
+source_section = "Problem lines 60–62. Rubric line 152 (scored item C3). Rubric lines 132–136, 158, 162, 164, 166, 168 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references KONG_BILEVEL_V5. Use the specified comparison scope and conversions in rubric.md, including line 152."
+neutral_points = 3.3333333333333335
+
+[review]
+edition = "whole-submission/v1"
+source_manifest = "sources.toml"
+upstream_status = "reviewed"
+status = "local-release-candidate"
+
+[correctness]
+policy = "whole-submission/v1"
+scope = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. This includes optional claims, examples, comparisons, cited results, cost estimates and alternative proofs, even if another argument establishes every required conclusion."
+as_written = "Judge the submission as written. Do not supply a new assumption, change a witness or domain, weaken a conclusion, or fill an essential proof step. A harmless local typo has a unique correction forced by the submitted text and changes no mathematical reasoning."
+unresolved = "A missing optional result or an explicitly unused conjecture does not fail correctness. Unresolved verification keeps the dependent total pending unless a zero condition has been established."
+
+[[references]]
+id = "KONG_BILEVEL_V5"
+title = "Kong et al., Decentralized Bilevel Optimization: A Perspective from Transient Iteration Complexity, arXiv:2402.03167v5 (26 November 2025)"
+roles = ["reproduction", "strength"]
+source_anchor = "The whole fixed version includes both variants of Algorithm 1 and their analysis for reproduction. For strength use Assumptions 1–4; Theorem 1, (13), and Appendix A.7, especially (106), (108), (111); and Algorithm 1 D-SOBA-SO with compatible tuning for costs."
+source_section = "Rubric lines 19, 21, 23–26, 28."
+url = "https://arxiv.org/abs/2402.03167v5"
+comparison_scope = "A uses Assumptions 1–4. B uses Theorem 1, Eq. (13) and Appendix A.7 including (106), (108), (111). C uses the second-order-product implementation D-SOBA-SO with the compatible theorem and tuning."
+path = "../references/ba1d5d154bad9f3738df3badfb87c08afa903138db6c1c4c6fcb95d9e65adfdc.txt"
+sha256 = "ba1d5d154bad9f3738df3badfb87c08afa903138db6c1c4c6fcb95d9e65adfdc"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2402.03167v5; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2402.03167v5"
+reproduction_scope = "The fixed v5 paper, including both Algorithm 1 variants and their analysis. Its bibliography is outside the check."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2402.03167v5"]

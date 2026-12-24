@@ -1,0 +1,40 @@
+task_id = "decentralized_stochastic_pl_final_iterate"
+spec_id = "Q15-whole-submission-v1-public-designated-v1"
+title = "Final Local-Iterate Accuracy under the PL Condition"
+question = "Q15"
+rubric_version = "Q15-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "299bffe0fbeb3695b02adb767efe14d6f4e949af96b025286887262c29172c34"
+rubric_path = "rubric.md"
+rubric_sha256 = "f340d29bc783a5e4d8267975e2927c502ef23f2a522e7492703646d967f9ff7a"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "d8c874322517befc915aa8365b1853774492f3b8c70a7d406e0337affd5a5020"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "f1e91fe05d80d3e3d7948881918bfd40fa884ae2f11fcf73f1eeb3043f0ea475"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "SUDA_V2"
+title = "Sulaiman A. Alghunaim and Kun Yuan. A Unified and Refined Convergence Analysis for Non-Convex Decentralized Learning. arXiv:2110.09993v2"
+path = "../references/3efc1c97a0f73e3b89b0662dc6d17a8afbc1203822e88b0e23fc4c06aab8a693.txt"
+sha256 = "3efc1c97a0f73e3b89b0662dc6d17a8afbc1203822e88b0e23fc4c06aab8a693"
+roles = ["strength"]
+source_anchor = "A–C comparator: Theorem 2 (40) under (39). Read the PL assumption, Lemma 1, the initial disagreement estimate (67), and Appendix C.3 for the constants and finite-step bound. Corollary 3, (61) and Appendix A give context for the ED implementation and its costs. Use rubric §2 for the certified budget and same-implementation overhead."
+url = "https://arxiv.org/abs/2110.09993v2"
+tex_url = "https://arxiv.org/src/2110.09993v2"
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2110.09993v2"]
+
+[[references]]
+id = "SUDA_V2_EQ40"
+title = "Sulaiman A. Alghunaim and Kun Yuan. A Unified and Refined Convergence Analysis for Non-Convex Decentralized Learning. arXiv:2110.09993v2 — Theorem 2 (40) under (39), supporting definitions and proof"
+path = "../references/cad1a44e9060da38536a947b962c117dd352409a29d8c434aea39e30fba77409.txt"
+sha256 = "cad1a44e9060da38536a947b962c117dd352409a29d8c434aea39e30fba77409"
+roles = ["reproduction"]
+source_anchor = "Only Theorem 2, equation (40) under (39), is designated, including its direct or routine consequences. The excerpt includes the original assumptions, proof and referenced definitions. Use rubric §2 for the proof-supported normalization and the noise bound."
+url = "https://arxiv.org/abs/2110.09993v2"
+tex_url = "https://arxiv.org/src/2110.09993v2"
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2110.09993v2"]

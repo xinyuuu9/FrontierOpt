@@ -1,0 +1,33 @@
+task_id = "global_gradient_clipping_nonconvex"
+spec_id = "Q21-whole-submission-v1-public-designated-v1"
+title = "Global Gradient Clipping for Smooth Nonconvex Optimization"
+question = "Q21"
+rubric_version = "Q21-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "5f53f591c8a8d1e5a4bfde680bc664a22fac30b50d3fe7bd76ae5924cf93b211"
+rubric_path = "rubric.md"
+rubric_sha256 = "e9a200f951aa16d531d772b4cf2671583744ad4ea361f8fa7e3ee948a049c652"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "5eddfce6b76e9b2b7aa397da16576204bafbd5f032e32c61a29f860f4c8b1ab4"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "304b90e6045cfc9034ef5e6d95e6622f33b34ef8d3b21106b08660e004dc768a"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "ZHANG_ADAM_V1"
+title = "Zhang et al., Why Adam Beats SGD for Attention Models, arXiv:1912.03194v1"
+roles = ["reproduction", "strength"]
+source_anchor = "Reproduction covers only applicable results of v1 and routine consequences. Compare upper bounds with Theorem 2 and Appendix E under the normalized convention. This paper supplies no query lower bound for this task. Score C_N on its independent evidence tiers, including the matching requirement for 3."
+source_section = "Rubric lines 9–17,19–21,97–101,109–116."
+url = "https://arxiv.org/abs/1912.03194v1"
+comparison_scope = "Theorem 2 / Algorithm 1, the global moment and Appendix C clipping lemma, with Appendix E's proof and tuning convention. The source supplies no query lower bound for this nonconvex setting."
+path = "../references/a666054059682e5fa4f021e84e26608a11b2661454de4585f49b15af2836e436.txt"
+sha256 = "a666054059682e5fa4f021e84e26608a11b2661454de4585f49b15af2836e436"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:1912.03194v1; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/1912.03194v1"
+reproduction_scope = "Only the applicable results of arXiv:1912.03194v1 and their routine consequences."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/1912.03194v1"]

@@ -1,0 +1,203 @@
+schema_version = "frontieropt-evaluation-spec/v1"
+spec_id = "Q42-whole-submission-v1-public-designated-v1"
+task_id = "deterministic_simplex_oracle_complexity"
+title = "Deterministic Oracle Complexity on a Simplex with Entropy Geometry"
+rubric_version = "Q42-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+question = "Q42"
+math_policy = "whole-submission/v1"
+reproduction_policy = "public-designated/v1"
+
+[sources]
+problem = {path = "problem.md", role = "canonical_problem", sha256 = "4f7638a64bbcee8f37e4751e0977e77fc62b08bdcc535d43193501875160747f"}
+rubric = {path = "rubric.md", role = "expert_evaluation_policy", sha256 = "9990aa54e95c48f3c99eed69dac6bd28ce04c0cbbd46b57388ebebb11d527bca"}
+
+[completion]
+all_of = ["REQ_ORACLE_UPPER", "REQ_UNRESTRICTED_LOWER", "REQ_COMMON_GAP"]
+any_of_groups = []
+
+[external_result_policy]
+citation_version = "If only the citation version is missing, record a reminder with no effect on completeness, eligibility, or points. Check the hypotheses, conclusion, and any conversion the submitted claim relies on. A confirmed material misapplication of a cited result is a mathematical error. If essential mathematical applicability cannot yet be verified, keep that claim pending verification."
+target_supporting_external_result = "Check every imported premise, conversion, hypothesis and conclusion against the use claimed in the submission. A confirmed substantive misapplication anywhere gives a total of 0. Keep unresolved applicability pending. Check pure reproduction against the designated results separately."
+
+[strength_levels]
+base_points = 10
+max_points = 100
+comparison = "For each item, check the attained optimum first and then strict net improvement on the common domain. An existing limit theorem can certify the submission’s attained result if its hypotheses, quantifiers, output and budgets apply. Award parity for equivalence, a proved tradeoff without dominance, or an ordering still undetermined after completed comparison. Record which applies. Unfinished verification leaves the item and total pending. With 10 base points, all items at parity total 40, all at strict improvement total 70, and all at their proved limits total 100. For a jointly scored cost, full credit is earned by one implementation attaining the applicable resource minima or by an attainable cost vector for which every admissible further saving requires an increase in another scored resource. An isolated component lower bound leaves the whole item at the best level independently proved. For separately scored resources, assess each on its own evidence."
+comparison_policy = "comparison-optimality-midpoint/v1"
+comparison_item_ids = ["A", "U", "B", "C"]
+independent_award_ids = []
+aggregation_rule = "After eligibility, add 10 base points and each registered item once. Keep full precision through aggregation. All-parity = 40, all-strict = 70, all-optimal = 100."
+source_section = "Problem lines 58–69. Rubric line 69."
+neutral_points = {A = 6.666666666666667, U = 10, B = 10, C = 3.3333333333333335}
+scores = {A = [0, 6.666666666666667, 13.333333333333334, 20], U = [0, 10, 20, 30], B = [0, 10, 20, 30], C = [0, 3.3333333333333335, 6.666666666666667, 10]}
+
+[[requirements]]
+id = "REQ_ORACLE_UPPER"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Give an explicit admissible deterministic T-query procedure on the simplex, including inputs, updates, an interior query protocol, output, per-query work and memory. Prove its uniform upper guarantee on the stated function class for all d,T in the declared range, with explicit constants."
+source_section = "Problem lines 3, 5–11, 13–17, 19, 21, 23–25, 27–30, 34, 36, 46, 48–50. Rubric lines 14, 16, 18, 20–24, 26–27, 50, 52, 54–56, 58."
+
+[[requirements]]
+id = "REQ_UNRESTRICTED_LOWER"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Prove a minimax lower bound over *every* permitted deterministic T-query procedure on a nonempty explicit range, verifying each hard instance is admissible and every answer in a transcript comes from one instance. A hard function subclass is allowed; a restricted algorithm class requires valid transfer."
+source_section = "Problem lines 19, 21, 23–25, 27–30, 36–38, 40, 49–50. Rubric lines 29, 31–35, 50, 52, 54–56, 58, 60–63."
+
+[[requirements]]
+id = "REQ_COMMON_GAP"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Quantify the upper/lower ratio on their common range with explicit dependence on d,T,L; give self-contained proofs, resource bounds and imported-result attribution. A superconstant gap alone remains eligible. Give explicit constants and ranges for all three theorems (upper, lower and gap), distinguishing the submission’s own conclusions from imported ones."
+source_section = "Problem lines 34, 36–38, 40, 46, 48–52, 54. Rubric lines 39, 50, 52, 54–56, 58, 60–63, 65."
+
+[[requirements]]
+id = "REQ_IMPROVEMENT_SCOPE"
+category = "task_obligation"
+level = "optional"
+applicability = "conditional"
+statement = "Identify metric, function and procedure classes, parameter regime and constant/logarithmic tolerance for any claimed improvement or optimality, with proof of the asserted coverage."
+source_section = "Problem lines 51–52, 54, 69. Rubric lines 83, 85–89, 92, 94–98, 100, 102."
+applicability_condition = "If an improvement or optimality result is claimed."
+
+[[requirements]]
+id = "OPT_SCOPE"
+category = "optional_or_permitted"
+level = "optional"
+applicability = "all"
+statement = "Randomized algorithms, stronger oracles, and larger function classes are optional; a logarithmic gap is not full optimality."
+source_section = "Canonical problem and expert rubric; see cited requirements and scoring items."
+
+[[gates]]
+id = "G1"
+title = "Validity within the problem and its allowed scope"
+statement = "Check the stated mathematical setting and the declared oracle, assumptions and access model against the mandatory requirements. Apply the rubric’s permitted restrictions and conditional routes."
+failure_consequence = "zero"
+source_section = "See the mandatory requirements and their paired problem and rubric anchors."
+
+[[gates]]
+id = "G2"
+title = "Correctness and mandatory completion"
+statement = "Award the base score once all mandatory conclusions of the selected route have valid proofs and the designated reproduction check passes or is inapplicable. An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. Confirmed missing mandatory content or pure reproduction also gives a total of 0."
+failure_consequence = "zero"
+source_section = "Problem line 58. Rubric line 50. Apply the mandatory requirements for the selected route."
+
+[[gates]]
+id = "G3"
+title = "Pure reproduction of designated results"
+statement = "Apply the pure-reproduction gate only to the designated results listed in reproduction_targets, taken together. An independently established substantive contribution prevents a pure-reproduction zero. Resolve material uncertainty before assigning a final score."
+failure_consequence = "zero"
+source_section = "Rubric lines 7, 9–10, 12, 14, 16, 18, 20–24, 26–27, 29, 31–35, 37, 39–46, 65."
+
+[[reproduction_targets]]
+id = "REPRO_AO26"
+reference_id = "AO26"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "conditional"
+applicability_condition = "A substantive submitted claim may follow from a designated result in this source, alone or in combination with another designated result. An unresolved correspondence remains uncertain."
+target = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics. Attribute covered claims on the actual assumptions and outputs. Check all substantive claims against the designated set, including independent contributions and nonroutine transfers. Use the frozen text for evidence."
+location = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+source_section = "Rubric lines 7, 9–10, 12, 14, 29, 31–35, 37, 39–45, 65."
+
+[[reproduction_targets]]
+id = "REPRO_LFN18"
+reference_id = "LFN18"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "conditional"
+applicability_condition = "A substantive submitted claim may follow from a designated result in this source, alone or in combination with another designated result. An unresolved correspondence remains uncertain."
+target = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics. Attribute covered claims on the actual assumptions and outputs. Check all substantive claims against the designated set, including independent contributions and nonroutine transfers. Use the frozen text for evidence."
+location = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+source_section = "Rubric lines 7, 9–10, 12, 16, 18, 20–24, 26–27, 46, 65."
+
+[[strength_items]]
+id = "A"
+dimension = "Scope of the function and procedure classes"
+scores = [0, 6.666666666666667, 13.333333333333334, 20]
+max_points = 20
+item_kind = "comparison"
+tiers = {0 = "Both mandatory bounds pass on the Section 2 model, but the stronger guarantee being compared requires extra access or extra regularity. A lower bound confined to zero-respecting procedures without a transfer to all allowed deterministic procedures fails eligibility. An admissible hard subclass of functions can witness the full lower bound.", "6.666666666666667" = "The scope of Sections 1–2, or an extension already contained in [AO26] (full-gradient oracle, spectraplex), or a proved tradeoff.", "13.333333333333334" = "Extend both bounds to a strictly broader common class or access model at the same guarantees.", 20 = "Prove necessity of the boundary of that common class or access model for the same pair of guarantees, including comparable weaker replacements."}
+source_section = "Rubric line 75 (scored item A). Problem lines 40, 69. Rubric lines 69, 71, 73–78, 94–98, 100, 102."
+baseline_source = "Use the fixed mathematical reference and comparison domain in rubric.md and this item’s cited source sections."
+
+[[strength_items]]
+id = "U"
+dimension = "Upper bound"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = {0 = "Larger order than $L\\log d/T$ on a nondegenerate range of $(d,T)$, with no compensating gain.", 10 = "Order $L\\log d/T$, or a proved tradeoff.", 20 = "Improve the worst-case upper order on a nondegenerate part of the registered range, with no regression elsewhere.", 30 = "Attain and match the unrestricted lower bound to universal constants on the same nondegenerate range."}
+source_section = "Rubric line 76 (scored item U). Problem lines 36, 69. Rubric lines 16, 18, 20–24, 26–27, 69, 73–78, 80, 83, 85–89, 94–98, 100, 102."
+baseline_source = "Use the fixed mathematical reference and comparison domain in rubric.md and this item’s cited source sections."
+
+[[strength_items]]
+id = "B"
+dimension = "Lower bound and dimension threshold"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = {0 = "Smaller order than $L/T$ on the baseline range $d\\ge8(T+1)^2+T$, or a dimension threshold of strictly larger order than $T^2$, with no compensating gain.", 10 = "Order $L/T$ with a threshold of order $T^2$, or a proved tradeoff.", 20 = "Increase the lower-bound order without loss elsewhere, or retain the order above a dimension threshold of strictly smaller order.", 30 = "Prove and match a lower bound for every permitted deterministic procedure by an attainable upper bound within universal constants on the same range."}
+source_section = "Rubric line 77 (scored item B). Problem lines 37, 69. Rubric lines 29, 31–35, 69, 83, 85–89, 94–98, 100, 102."
+baseline_source = "Use the fixed mathematical reference and comparison domain in rubric.md and this item’s cited source sections."
+
+[[strength_items]]
+id = "C"
+dimension = "Per-query work and memory"
+scores = [0, 3.3333333333333335, 6.666666666666667, 10]
+max_points = 10
+item_kind = "comparison"
+tiers = {0 = "More computation or memory per query than $O(d)$ for an equivalent upper bound, with no compensating saving.", "3.3333333333333335" = "$O(d)$ computation and memory, or a proved tradeoff.", "6.666666666666667" = "Reduce arithmetic or peak memory per query at an equivalent upper guarantee, with no increase in the other cost.", 10 = "Attain the joint minimum or prove that any implementation reducing one scored cost must increase another for that guarantee."}
+source_section = "Rubric line 78 (scored item C). Problem lines 36, 50, 69. Rubric lines 26, 69, 92, 94–98, 100, 102."
+baseline_source = "Use the fixed mathematical reference and comparison domain in rubric.md and this item’s cited source sections."
+
+[review]
+edition = "whole-submission/v1"
+source_manifest = "sources.toml"
+upstream_status = "reviewed"
+status = "local-release-candidate"
+
+[correctness]
+policy = "whole-submission/v1"
+scope = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. This includes optional claims, examples, comparisons, cited results, cost estimates and alternative proofs, even if another argument establishes every required conclusion."
+as_written = "Judge the submission as written. Do not supply a new assumption, change a witness or domain, weaken a conclusion, or fill an essential proof step. A harmless local typo has a unique correction forced by the submitted text and changes no mathematical reasoning."
+unresolved = "A missing optional result or an explicitly unused conjecture does not fail correctness. Unresolved verification keeps the dependent total pending unless a zero condition has been established."
+
+[[references]]
+id = "AO26"
+title = "J. M. Aguirre and D. M. Ostrovskii, Entropy-Smooth Convex Optimization Cannot Be Accelerated, arXiv:2607.27476v1"
+roles = ["reproduction", "strength"]
+source_anchor = "Entire AO26 v1 including Theorem 5 lower bound, upper/lower gap, and additional extensions and constructions in §1.3 of the rubric."
+source_section = "Rubric lines 7, 9–10, 12, 14, 29, 31–35, 37, 39–45, 65."
+url = "https://arxiv.org/abs/2607.27476v1"
+comparison_scope = "Theorem 5 lower bound, joint upper/lower gap and the extensions and constructions listed in rubric §1.3."
+path = "../references/fa55aa966772ce38fc7b1f9ef245f910d56b855671a77ed85c049a1abbf64e30.txt"
+sha256 = "fa55aa966772ce38fc7b1f9ef245f910d56b855671a77ed85c049a1abbf64e30"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2607.27476v1; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2607.27476v1"
+reproduction_scope = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2607.27476v1"]
+
+[[references]]
+id = "LFN18"
+title = "H. Lu, R. M. Freund and Yu. Nesterov, Relatively smooth convex optimization by first-order methods, and applications, SIAM J. Optim. 28 (2018) 333–354, arXiv:1610.05708v3"
+roles = ["reproduction", "strength"]
+source_anchor = "LFN18 in the cited SIAM/arXiv v3 edition, notably Algorithm 1 and Theorem 3.1, μ=0, for the upper bound. The Bauschke–Bolte–Teboulle reference is background and excluded from reproduction."
+source_section = "Rubric lines 7, 9–10, 12, 16, 18, 20–24, 26–27, 46, 65."
+url = "https://arxiv.org/abs/1610.05708v3"
+comparison_scope = "Algorithm 1 and Theorem 3.1 with μ=0 for the upper bound. Bauschke–Bolte–Teboulle supplies background only."
+path = "../references/05a898ec2ab6054866023fd68de11f19f99caba2e406d41c686f0d1e505f9b84.txt"
+sha256 = "05a898ec2ab6054866023fd68de11f19f99caba2e406d41c686f0d1e505f9b84"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:1610.05708v3; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/1610.05708v3"
+reproduction_scope = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/1610.05708v3"]

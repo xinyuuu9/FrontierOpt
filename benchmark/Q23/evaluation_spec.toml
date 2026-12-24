@@ -1,0 +1,164 @@
+schema_version = "frontieropt-evaluation-spec/v1"
+spec_id = "Q23-whole-submission-v1-public-designated-v1"
+task_id = "adaptive_stochastic_projected_gradients"
+title = "Adaptive Stochastic Projected Gradients with Sampled Curvature"
+rubric_version = "Q23-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+question = "Q23"
+math_policy = "whole-submission/v1"
+reproduction_policy = "public-designated/v1"
+
+[sources]
+problem = {path = "problem.md", role = "canonical_problem", sha256 = "d6f82a49379beeb2553e39d91d037fbff850aa449304674615193d0c57641e0e"}
+rubric = {path = "rubric.md", role = "expert_evaluation_policy", sha256 = "38e85d5a9e75652b22a10cfe9ed7eca4e954f5283c719add1975d5f6ea1dd1f7"}
+
+[completion]
+all_of = ["REQ_BOTH_RUNS", "REQ_TRUE_MAPPING", "REQ_DEPENDENCE", "REQ_COUNTS"]
+any_of_groups = []
+
+[external_result_policy]
+citation_version = "If only the citation version is missing, record a reminder with no effect on completeness, eligibility, or points. Check the hypotheses, conclusion, and any conversion the submitted claim relies on. A confirmed material misapplication of a cited result is a mathematical error. If essential mathematical applicability cannot yet be verified, keep that claim pending verification."
+target_supporting_external_result = "Check every imported premise, conversion, hypothesis and conclusion against the use claimed in the submission. A confirmed substantive misapplication anywhere gives a total of 0. Keep unresolved applicability pending. Check pure reproduction against the designated results separately."
+
+[strength_levels]
+base_points = 10
+max_points = 100
+comparison = "An eligible submission receives 10 base points plus its actual item scores, up to 100. Check an attained full-item optimum first, then a strict net improvement. Check the submitted result and any imported necessity or lower-bound theorem on their common class, information, parameter range, output and budgets. A completed comparison at parity gives 40 overall when the regular items are all at parity and no independent award is claimed."
+comparison_policy = "comparison-optimality-midpoint/v1"
+comparison_item_ids = ["A", "B", "C"]
+independent_award_ids = []
+neutral_points = {A = 10, B = 10, C = 10}
+
+[[requirements]]
+id = "REQ_BOTH_RUNS"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Analyze both prescribed stochastic curvature feedback estimators, each in its own run. Design a causal scale rule using the selected feedback with every allowed initial scale, the required floor and zero-step convention, without supplying global curvature constants to that rule, line search or backtracking. Specify the projected updates and choose both positive integer batch sizes using the history available before the step; both batches have fresh independent samples and the curvature batch is independent of the gradient batch and history."
+source_section = "Problem lines 34, 36–51, 53, 57–61, 71. Rubric lines 5–9, 11, 13–16, 18, 87."
+
+[[requirements]]
+id = "REQ_TRUE_MAPPING"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "For every epsilon>0, feasible start and supplied 0<a0<=H prove, separately for both estimators, that a finite horizon and implementable output rule give expected squared norm of the true projected mapping at x_R with scale gamma_(R+1) at most epsilon squared. Include the sample and output randomness and explain approximate constrained stationarity. A common proof may establish both guarantees."
+source_section = "Problem lines 55, 57–61, 63. Rubric lines 5–9, 11, 13–16, 18."
+
+[[requirements]]
+id = "REQ_DEPENDENCE"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "State horizon and tuning information, dependence on geometry, curvature, initialization and noise, the convex case l=0 and whether the initial gap is needed. Distinguish arbitrary positive curvature batch sizes from strengthened results needing specific schedules."
+source_section = "Problem lines 61, 63, 65. Rubric lines 13–16, 18."
+
+[[requirements]]
+id = "REQ_COUNTS"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "For each run count iterations, fresh samples, stochastic function and gradient evaluations and projections at certified accuracy, including both batches, initialization, output and any checks. Count separate evaluations at different points even on a reused sample."
+source_section = "Problem lines 65. Rubric lines 16, 69, 71–77, 79–83."
+
+[[requirements]]
+id = "OPT_SCOPE"
+category = "optional_or_permitted"
+level = "optional"
+applicability = "all"
+statement = "A common proof may cover both required runs. A slower valid guarantee for both can qualify; sharpening the rate, a particular reference batch policy, an optimality certificate or an objection to a stronger claim is optional. See problem lines 57–61, 63, 65, 69, 71 and rubric lines 13–16, 18, 89, 91–95, 97, 99, 101, 103."
+source_section = "Problem lines 69–71. Rubric lines 93–95. See the mathematical route and the source sections for the relevant requirements."
+
+[[gates]]
+id = "G1"
+title = "Validity within the problem and its allowed scope"
+statement = "Check the stated mathematical setting and the declared oracle, assumptions and access model against the mandatory requirements. Apply the rubric’s permitted restrictions and conditional routes."
+failure_consequence = "zero"
+source_section = "See the mandatory requirements and their paired problem and rubric anchors."
+
+[[gates]]
+id = "G2"
+title = "Correctness and mandatory completion"
+statement = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. Missing mandatory content and confirmed pure reproduction also give 0. An unfinished check leaves the affected item and total pending."
+failure_consequence = "zero"
+source_section = "Problem line 69. Rubric line 87. See the requirements for the selected route."
+
+[[gates]]
+id = "G3"
+title = "Pure reproduction of designated results"
+statement = "Apply the pure-reproduction gate only to the designated results listed in reproduction_targets, taken together. An independently established substantive contribution prevents a pure-reproduction zero. Resolve material uncertainty before assigning a final score."
+failure_consequence = "zero"
+source_section = "Rubric lines 22, 24, 87, 89."
+
+[[reproduction_targets]]
+id = "REPRO_LAN_STOCHASTIC_V2"
+reference_id = "LAN_STOCHASTIC_V2"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "conditional"
+applicability_condition = "A substantive submitted claim may follow from a designated result in this source, alone or in combination with another designated result. An unresolved correspondence remains uncertain."
+target = "Algorithm 4, Theorem 4(a)–(b), and their stochastic analysis for the two specified feedback variants in arXiv:2412.14291v2. Attribute covered claims on the actual assumptions and outputs. Check all substantive claims against the designated set, including independent contributions and nonroutine transfers. Use the frozen text for evidence."
+location = "Algorithm 4, Theorem 4(a)–(b), and their stochastic analysis for the two specified feedback variants in arXiv:2412.14291v2."
+source_section = "Rubric lines 22, 24, 87, 89."
+
+[[strength_items]]
+id = "A"
+dimension = "Assumptions"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = "Oracle and tuning information for each feedback variant. Any low-underestimation probability bound or batch schedule used to strengthen II must be justified. 0 for an uncompensated loss in the scored quantity. 10 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20 for strictly enlarged coverage or less prior information with matched guarantees and no new restriction. 30 for a proved necessary boundary for the attained guarantee against all comparable relaxations, or proof of reaching the prespecified maximal class when full coverage is the express criterion. Merely working on the reference class establishes parity."
+source_section = "Problem lines 69–71. Rubric line 93 (scored item A). Rubric lines 89, 97, 99, 101, 103 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references LAN_STOCHASTIC_V2. Use the specified comparison scope and conversions in rubric.md, including line 93."
+neutral_points = 10
+
+[[strength_items]]
+id = "B"
+dimension = "Bound"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = "Both true projected-gradient guarantees at the actual sample-implementable outputs, with the correct mapping scales, squared target, initial scales and curvature range. A gain for one variant can count if the other is no worse. 0 for an uncompensated loss in the scored quantity. 10 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20 for a strict gain in the complete item on an identified nontrivial regime without deterioration elsewhere. 30 for an attained sharp limit for the complete stated quantity, with all applicable parameters, outputs, methods and budgets matched."
+source_section = "Problem lines 69–71. Rubric line 94 (scored item B). Rubric lines 89, 97, 99, 101, 103 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references LAN_STOCHASTIC_V2. Use the specified comparison scope and conversions in rubric.md, including line 94."
+neutral_points = 10
+
+[[strength_items]]
+id = "C"
+dimension = "Algorithmic cost"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = "The resources of each compatible run, counting fresh samples, function evaluations, gradient evaluations and projections through its certified output. Distinct point evaluations of a shared sample are charged separately. 0 for an uncompensated loss in the scored quantity. 10 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20 for a strict net saving in the complete resource vector at the same guarantee. 30 for an attained minimum over admissible implementations or a proved optimal tradeoff for the complete cost vector."
+source_section = "Problem lines 69–71. Rubric line 95 (scored item C). Rubric lines 89, 97, 99, 101, 103 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references LAN_STOCHASTIC_V2. Use the specified comparison scope and conversions in rubric.md, including line 95."
+neutral_points = 10
+
+[review]
+edition = "whole-submission/v1"
+source_manifest = "sources.toml"
+upstream_status = "reviewed"
+status = "local-release-candidate"
+
+[correctness]
+policy = "whole-submission/v1"
+scope = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. This includes optional claims, examples, comparisons, cited results, cost estimates and alternative proofs, even if another argument establishes every required conclusion."
+as_written = "Judge the submission as written. Do not supply a new assumption, change a witness or domain, weaken a conclusion, or fill an essential proof step. A harmless local typo has a unique correction forced by the submitted text and changes no mathematical reasoning."
+unresolved = "A missing optional result or an explicitly unused conjecture does not fail correctness. Unresolved verification keeps the dependent total pending unless a zero condition has been established."
+
+[[references]]
+id = "LAN_STOCHASTIC_V2"
+title = "Lan, Li and Xu, Projected gradient methods for nonconvex and stochastic optimization: new complexities and auto-conditioned stepsizes, arXiv:2412.14291v2"
+roles = ["reproduction", "strength"]
+source_anchor = "Only Algorithm 4, Theorem 4(a)–(b) and their stochastic analysis are designated. Evaluate substantive results for the two variants together; a substantive contribution on either can avoid pure reproduction."
+source_section = "Rubric lines 22, 24, 87, 89."
+url = "https://arxiv.org/abs/2412.14291v2"
+comparison_scope = "Algorithm 4, Theorem 4(a)–(b), and their stochastic analysis for the two specified feedback variants in arXiv:2412.14291v2."
+path = "../references/50fa8efe9c062b2db8941e8d1e38576da78201cb2c17b5dd512cb82a10f32af1.txt"
+sha256 = "50fa8efe9c062b2db8941e8d1e38576da78201cb2c17b5dd512cb82a10f32af1"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2412.14291v2; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2412.14291v2"
+reproduction_scope = "Algorithm 4, Theorem 4(a)–(b), and their stochastic analysis for the two specified feedback variants in arXiv:2412.14291v2."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2412.14291v2"]

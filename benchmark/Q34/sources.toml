@@ -1,0 +1,33 @@
+task_id = "bilevel_residual_stationarity_transfer"
+spec_id = "Q34-whole-submission-v1-public-designated-v1"
+title = "Certifying the Outer Gradient from Primal and Dual Residuals"
+question = "Q34"
+rubric_version = "Q34-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "ed87008eaf488ef1ea424e427d674500891191a8f46762524000097532d9cbe2"
+rubric_path = "rubric.md"
+rubric_sha256 = "578ddef7e7d7b8b135d63292082166c566072e3fd0cf943c28e357de3ff3ca77"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "d7c95eeb2cd37a0b16092deec9a926d5f7e3b6a88089d716598fc37cdaf990d5"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "6500a0cfc1950b2b24d089a17c6ac33c0982b233a4dbbb4a104dc824b5d84b79"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "SGHA"
+title = "Zhihao Gu, Qilong Wu and Junchi Yang, SGHA: A Single-Loop Fully First-Order Algorithm for Nonconvex-Strongly-Convex Bilevel Optimization, arXiv:2608.23211v1"
+roles = ["reproduction", "strength"]
+source_anchor = "Only the supplied v1 manuscript, exact archived PDF. Theorem 2, Appendix A.2, Assumption 1, Definition 1 and §3.2 fix the static residual-transfer comparator; omit unused assumptions on f as in R19."
+source_section = "Rubric lines 7, 9–11, 13, 15–17, 19, 21."
+url = "https://arxiv.org/abs/2608.23211v1"
+comparison_scope = "Static stationarity transfer: Theorem 2 and Appendix A.2 under the applicable assumptions, Definition 1 and §3.2. Compare transfer coefficients, assumptions and validity range."
+path = "../references/05399babf0977e3e8cad26d626affe274859203747965e73c99ad90f1bb32a69.txt"
+sha256 = "05399babf0977e3e8cad26d626affe274859203747965e73c99ad90f1bb32a69"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2608.23211v1; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2608.23211v1"
+reproduction_scope = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2608.23211v1"]

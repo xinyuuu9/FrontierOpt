@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+/results/2026-12-09/** -text
+/results.json -text

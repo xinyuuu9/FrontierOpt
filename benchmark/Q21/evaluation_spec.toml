@@ -1,0 +1,195 @@
+schema_version = "frontieropt-evaluation-spec/v1"
+spec_id = "Q21-whole-submission-v1-public-designated-v1"
+task_id = "global_gradient_clipping_nonconvex"
+title = "Global Gradient Clipping for Smooth Nonconvex Optimization"
+rubric_version = "Q21-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+question = "Q21"
+math_policy = "whole-submission/v1"
+reproduction_policy = "public-designated/v1"
+
+[sources]
+problem = {path = "problem.md", role = "canonical_problem", sha256 = "5f53f591c8a8d1e5a4bfde680bc664a22fac30b50d3fe7bd76ae5924cf93b211"}
+rubric = {path = "rubric.md", role = "expert_evaluation_policy", sha256 = "e9a200f951aa16d531d772b4cf2671583744ad4ea361f8fa7e3ee948a049c652"}
+
+[completion]
+all_of = ["REQ_GLOBAL_MODEL", "REQ_ALGORITHM", "REQ_OVERHEAD"]
+any_of_groups = []
+
+[external_result_policy]
+citation_version = "A missing version alone is a reminder with no loss of points when the result and its applicability can be verified. Check each imported premise and conversion. Check every imported premise, conversion, hypothesis and conclusion against the use claimed in the submission. A confirmed substantive misapplication anywhere gives a total of 0. Keep unresolved applicability pending. Keep unresolved verification pending."
+target_supporting_external_result = "Check every imported premise, conversion, hypothesis and conclusion against the use claimed in the submission. A confirmed substantive misapplication anywhere gives a total of 0. Keep unresolved applicability pending. Check pure reproduction against the designated results separately."
+
+[strength_levels]
+base_points = 10
+max_points = 100
+comparison = "Evaluate A_N, B_N and D_N against the fixed reference. C_N independently rewards a proved query lower bound."
+comparison_policy = "comparison-optimality-midpoint/v1"
+comparison_item_ids = ["A_N", "B_N", "D_N"]
+independent_award_ids = ["C_N"]
+incomplete = "Only a completed comparison receives a numerical tier. Retain verified items while an incomplete item and its dependent total remain pending."
+optimality = "First test the attained optimum for each comparison item, then a strict net gain, then parity or 0 for an uncompensated loss. A strict gain must improve a nondegenerate range and leave the full evaluated comparison no worse. At the same guarantee and other budgets, an implementation that attains the proved minimum cost earns full credit for that item. For a joint cost vector, attaining all applicable resource lower bounds in the same run suffices. An attained tradeoff also earns full credit if every admissible alternative that reduces one scored cost must increase another. A cited limit is admissible when its hypotheses, quantifiers and transfer are proved."
+source_section = "Problem lines 50–62. Rubric lines 95–118."
+aggregation_rule = "Award 10 base points after eligibility. Sum all ordinary comparisons at their proved tiers and add any registered independent award once. All ordinary comparisons at parity give 40 including the base. The maximum is 100."
+neutral_points = {A_N = 10, B_N = 10, D_N = 10}
+rules = {parity = "Award parity for proved equivalence, a verified tradeoff without dominance, or a comparison that is complete but yields no ordering. Record which applies. Keep the affected item and total pending while verification is incomplete.", higher_tiers = "First test the attained optimum for each comparison item, then a strict net gain, then parity or 0 for an uncompensated loss. A strict gain must improve a nondegenerate range and leave the full evaluated comparison no worse. At the same guarantee and other budgets, an implementation that attains the proved minimum cost earns full credit for that item. For a joint cost vector, attaining all applicable resource lower bounds in the same run suffices. An attained tradeoff also earns full credit if every admissible alternative that reduces one scored cost must increase another. A cited limit is admissible when its hypotheses, quantifiers and transfer are proved."}
+
+[[requirements]]
+id = "REQ_GLOBAL_MODEL"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Use global clipping or a precisely defined variant with the stated conditional unbiased gradient and total-gradient global moment on smooth lower-bounded nonconvex objectives. Cover all 1<alpha<=2, allowing infinite variance below two; explain degradation as alpha decreases to one and verify the alpha=2 endpoint."
+source_section = "Problem lines 5–31,37,48. Rubric lines 9–17,19–41,97–99."
+
+[[requirements]]
+id = "REQ_ALGORITHM"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Specify initialization, clipping thresholds, stepsizes, tuning information, algorithm and output law. Prove conditional clipping-bias and clipped-second-moment bounds and a finite target-query guarantee for the actual output with expected squared true gradient norm at most epsilon squared, displaying L, initial gap, G, alpha, dimension and tolerance. Justify any claim about an averaged iterate."
+source_section = "Problem lines 13,31–43. Rubric lines 19–58,97–99."
+
+[[requirements]]
+id = "REQ_OVERHEAD"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Separate sampled gradient calls, batches and estimation of unknown tuning inputs from non-oracle work per query and cumulative work, thresholds, memory, output, and any averaging, projection or pilot operations."
+source_section = "Problem lines 13,41,45–48. Rubric lines 81–99,103–107,116."
+
+[[requirements]]
+id = "REQ_COMPARISON"
+category = "task_obligation"
+level = "optional"
+applicability = "conditional"
+statement = "Check an optional comparison, lower bound or optimality certificate on its claimed scope when scoring the affected items. An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0."
+source_section = "Problem lines 44,46,52–62. Rubric lines 109–116."
+applicability_condition = "When making the corresponding comparison or optional certificate."
+
+[[requirements]]
+id = "REQ_IMPORT"
+category = "task_obligation"
+level = "mandatory"
+applicability = "conditional"
+statement = "State the source, assumptions, conclusion and applicability of each imported result."
+source_section = "Problem lines 52–62. Rubric lines 114,116."
+applicability_condition = "Whenever a claim, including an optional one, relies on an external result."
+
+[[requirements]]
+id = "OPT_SCOPE"
+category = "optional_or_permitted"
+level = "optional"
+applicability = "all"
+statement = "C is optional and adds 0, 10, 20 or 30 points. Award 10 for an applicable worst-case query lower bound increasing as accuracy tightens. Award 20 if it also quantifies a heavy-tail loss or matches the accuracy exponent of an attainable full-model bound on a nondegenerate interior interval. Award 30 for matching an attainable full-model upper bound there in all active principal parameters up to stated logarithmic factors. Ordinary parity gives 40 before this award. First test the attained optimum for each comparison item, then a strict net gain, then parity or the applicable weaker tier. A strict gain must improve a nondegenerate range and leave the full evaluated comparison no worse. At the same guarantee and other budgets, an implementation that attains the proved minimum cost earns full credit for that item. For a joint cost vector, attaining all applicable resource lower bounds in the same run suffices. An attained tradeoff also earns full credit if every admissible alternative that reduces one scored cost must increase another. A cited limit is admissible when its hypotheses, quantifiers and transfer are proved."
+source_section = "Canonical problem and expert rubric; see cited requirements and scoring items."
+
+[[gates]]
+id = "G1"
+title = "Validity within the problem and its allowed scope"
+statement = "Check the stated mathematical setting and the declared oracle, assumptions and access model against the mandatory requirements. Apply the rubric’s permitted restrictions and conditional routes."
+failure_consequence = "zero"
+source_section = "See the mandatory requirements and their paired problem and rubric anchors."
+
+[[gates]]
+id = "G2"
+title = "Correctness and mandatory completion"
+statement = "Identify the disputed statement and verify it independently. An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. Confirmed missing mandatory work also gives 0 overall. An unambiguous harmless typo carries no penalty. Require the upper theorem, conditional clipping estimates, actual costs and output for the full moment range including its endpoint. The independent lower-bound item is optional."
+failure_consequence = "zero"
+source_section = "See each mandatory requirement and its problem/rubric anchors."
+
+[[gates]]
+id = "G3"
+title = "Pure reproduction of designated results"
+statement = "Apply the pure-reproduction gate only to the designated results listed in reproduction_targets, taken together. An independently established substantive contribution prevents a pure-reproduction zero. Resolve material uncertainty before assigning a final score."
+failure_consequence = "zero"
+source_section = "Rubric lines 9–17,19–21,97–101,109–116."
+
+[[reproduction_targets]]
+id = "REPRO_ZHANG_ADAM_V1"
+reference_id = "ZHANG_ADAM_V1"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "conditional"
+applicability_condition = "A substantive submitted claim may follow from a designated result in this source, alone or in combination with another designated result. An unresolved correspondence remains uncertain."
+target = "Only the applicable results of arXiv:1912.03194v1 and their routine consequences. Attribute covered claims on the actual assumptions and outputs. Check all substantive claims against the designated set, including independent contributions and nonroutine transfers. Use the frozen text for evidence."
+location = "Only the applicable results of arXiv:1912.03194v1 and their routine consequences."
+source_section = "Rubric lines 9–17,19–21,97–101,109–116."
+
+[[strength_items]]
+id = "A_N"
+dimension = "Assumptions and prior information"
+scores = [0, 10, 15, 20]
+max_points = 20
+item_kind = "comparison"
+tiers = {0 = "A narrower class or stronger information requirements without a compensating gain.", 10 = "Award parity for proved equivalence, a verified tradeoff without dominance, or a comparison that is complete but yields no ordering. Record which applies. Keep the affected item and total pending while verification is incomplete.", 15 = "Relax an actual objective, moment-oracle or tuning requirement without losing the required upper guarantee over the original full moment range, including the endpoint, at compatible budgets.", 20 = "Prove the attained necessity boundary for the full-range guarantee and its budgets, including weaker substitutes."}
+source_section = "Problem lines 52–62,52–62,52–62. Rubric lines 97,103–107,116,118. Current score tiers: problem lines 52–62, rubric lines 103–107."
+baseline_source = "rubric.md; use the fixed comparison specified for this item at its cited rubric lines."
+neutral_points = 10
+baseline_reference_ids = ["ZHANG_ADAM_V1"]
+
+[[strength_items]]
+id = "B_N"
+dimension = "Upper-bound strength"
+scores = [0, 10, 15, 20]
+max_points = 20
+item_kind = "comparison"
+tiers = {0 = "A weaker comparable guarantee without a compensating gain.", 10 = "Award parity for proved equivalence, a verified tradeoff without dominance, or a comparison that is complete but yields no ordering. Record which applies. Keep the affected item and total pending while verification is incomplete.", 15 = "Strictly improve the full finite-time or target-query upper bound with no offset, at matched total-gradient moment, exponent, smoothness, gap, dimension and output. The upper guarantee must still cover the entire stated moment range.", 20 = "Match the attainable worst-case upper guarantee across the full required moment range, including the second-moment endpoint, up to universal constants in all active parameters for admissible methods."}
+source_section = "Problem lines 52–62,52–62,52–62. Rubric lines 103–107,116,118. Current score tiers: problem lines 52–62, rubric lines 103–107."
+baseline_source = "rubric.md; use the fixed comparison specified for this item at its cited rubric lines."
+neutral_points = 10
+baseline_reference_ids = ["ZHANG_ADAM_V1"]
+optimality = "Match the attainable worst-case upper guarantee across the full required moment range, including the second-moment endpoint, up to universal constants in all active parameters for admissible methods."
+
+[[strength_items]]
+id = "C_N"
+dimension = "Worst-case query lower bound"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "award"
+tiers = {0 = "No applicable worst-case query lower bound growing as accuracy tightens.", 10 = "Prove an applicable growing query lower bound for the allowed methods, including a bound obtained on a legitimate hard subclass.", 20 = "In addition to an applicable growing query lower bound, prove a quantitative loss forced by heavy tails on a nondegenerate interval of interior moment exponents, with a justified comparison, or match the accuracy exponent of an upper guarantee for the full global-moment model on that interval. State any remaining parameter gaps.", 30 = "Match an attainable query upper bound for the full global-moment model on a nondegenerate interval inside the heavy-tail range, in accuracy and all active principal parameters up to stated logarithmic factors. Align the oracle, allowed methods, output, initialization and dimension. A legal hard subclass may witness the lower bound."}
+source_section = "Problem lines 52–62,52–62,52–62,52–62. Rubric lines 109–114,116,118. Current score tiers: problem lines 52–62, rubric lines 111."
+baseline_source = "rubric.md; use the fixed comparison specified for this item at its cited rubric lines."
+baseline_reference_ids = []
+comparison = "Assess the independent growing lower bound using its own 0/10/20/30 tiers. One proof can support both B_N and C_N when it satisfies each scope and tolerance. Charge query savings only once as upper-bound improvements."
+
+[[strength_items]]
+id = "D_N"
+dimension = "Additional overhead"
+scores = [0, 10, 15, 20]
+max_points = 20
+item_kind = "comparison"
+tiers = {0 = "Higher implementation costs without a compensating saving.", 10 = "Award parity for proved equivalence, a verified tradeoff without dominance, or a comparison that is complete but yields no ordering. Record which applies. Keep the affected item and total pending while verification is incomplete.", 15 = "Strictly reduce separately charged non-oracle arithmetic or peak storage without an offset at matched accuracy, moments and queries. Count tuning, thresholds, output and any pilot or projection work.", 20 = "At the same stationarity guarantee, moment conditions and query budget, prove that one implementation attains the minimum non-oracle overhead for the full scored vector, or prove an optimal tradeoff among its charged costs."}
+source_section = "Problem lines 52–62,52–62,52–62. Rubric lines 103–107,116,118. Current score tiers: problem lines 52–62, rubric lines 103–107."
+baseline_source = "rubric.md; use the fixed comparison specified for this item at its cited rubric lines."
+neutral_points = 10
+baseline_reference_ids = ["ZHANG_ADAM_V1"]
+
+[review]
+edition = "whole-submission/v1"
+source_manifest = "sources.toml"
+upstream_status = "reviewed"
+status = "local-release-candidate"
+
+[correctness]
+policy = "whole-submission/v1"
+scope = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. This includes optional claims, examples, comparisons, cited results, cost estimates and alternative proofs, even if another argument establishes every required conclusion."
+as_written = "Judge the submission as written. Do not supply a new assumption, change a witness or domain, weaken a conclusion, or fill an essential proof step. A harmless local typo has a unique correction forced by the submitted text and changes no mathematical reasoning."
+unresolved = "A missing optional result or an explicitly unused conjecture does not fail correctness. Unresolved verification keeps the dependent total pending unless a zero condition has been established."
+
+[[references]]
+id = "ZHANG_ADAM_V1"
+title = "Zhang et al., Why Adam Beats SGD for Attention Models, arXiv:1912.03194v1"
+roles = ["reproduction", "strength"]
+source_anchor = "Reproduction covers only applicable results of v1 and routine consequences. Compare upper bounds with Theorem 2 and Appendix E under the normalized convention. This paper supplies no query lower bound for this task. Score C_N on its independent evidence tiers, including the matching requirement for 3."
+source_section = "Rubric lines 9–17,19–21,97–101,109–116."
+url = "https://arxiv.org/abs/1912.03194v1"
+comparison_scope = "Theorem 2 / Algorithm 1, the global moment and Appendix C clipping lemma, with Appendix E's proof and tuning convention. The source supplies no query lower bound for this nonconvex setting."
+path = "../references/a666054059682e5fa4f021e84e26608a11b2661454de4585f49b15af2836e436.txt"
+sha256 = "a666054059682e5fa4f021e84e26608a11b2661454de4585f49b15af2836e436"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:1912.03194v1; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/1912.03194v1"
+reproduction_scope = "Only the applicable results of arXiv:1912.03194v1 and their routine consequences."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/1912.03194v1"]

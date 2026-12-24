@@ -1,0 +1,190 @@
+schema_version = "frontieropt-evaluation-spec/v1"
+spec_id = "Q16-whole-submission-v1-public-designated-v1"
+task_id = "federated_local_updates_full_participation"
+title = "Nonconvex Federated Local Updates with Full Participation"
+rubric_version = "Q16-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+question = "Q16"
+math_policy = "whole-submission/v1"
+reproduction_policy = "public-designated/v1"
+
+[sources]
+problem = {path = "problem.md", role = "canonical_problem", sha256 = "3fc800fbdba5158e14527f9a504ddb2b954d68775eacf613e135534c7e7e220c"}
+rubric = {path = "rubric.md", role = "expert_evaluation_policy", sha256 = "14e681fee858a7a0ac615e2020cb1673e4009e94135852767483b31e48854b21"}
+
+[completion]
+all_of = ["REQ_METHOD", "REQ_BOUND", "REQ_RESOURCES"]
+any_of_groups = []
+
+[external_result_policy]
+citation_version = "A missing version alone is a reminder with no loss of points when the result and its applicability can be verified. Check each imported premise and conversion. Check every imported premise, conversion, hypothesis and conclusion against the use claimed in the submission. A confirmed substantive misapplication anywhere gives a total of 0. Keep unresolved applicability pending. Keep unresolved verification pending."
+target_supporting_external_result = "Check every imported premise, conversion, hypothesis and conclusion against the use claimed in the submission. A confirmed substantive misapplication anywhere gives a total of 0. Keep unresolved applicability pending. Check pure reproduction against the designated results separately."
+missing_source_metadata = "Resolve material source gaps before deciding a claim. Missing bibliographic detail alone is not a substantive mathematical error."
+source_section = "Problem lines 11–15, 19–25. Rubric lines 7, 40, 49, 54."
+
+[strength_levels]
+scores = [0, 10, 20, 30]
+comparison_policy = "comparison-optimality-midpoint/v1"
+base_points = 10
+max_points = 100
+comparison = "Independently compare A (assumptions), B (finite-round bounds) and C (algorithmic cost) to FedAvg-M Algorithm 1, Theorem 1 and Appendix B.1 under matched \\(N,K\\), squared accuracy, assumptions and one compatible choice of algorithm, parameters and resource budget. Apply universal-factor comparisons with parameter and log dependence retained. For claimed strict savings in discrete setup, calls and payloads, use exact units. Check the highest tier first. Award 10 base points once all eligibility conditions pass."
+optimality = "First test the attained optimum for each comparison item, then a strict net gain, then parity or 0 for an uncompensated loss. A strict gain must improve a nondegenerate range and leave the full evaluated comparison no worse. At the same guarantee and other budgets, an implementation that attains the proved minimum cost earns full credit for that item. For a joint cost vector, attaining all applicable resource lower bounds in the same run suffices. An attained tradeoff also earns full credit if every admissible alternative that reduces one scored cost must increase another. A cited limit is admissible when its hypotheses, quantifiers and transfer are proved."
+incomplete = "Only a completed comparison receives a numerical tier. Retain verified items while an incomplete item and its dependent total remain pending."
+source_section = "Problem lines 19–25. Rubric lines 38–54."
+comparison_item_ids = ["A", "B", "C"]
+independent_award_ids = []
+aggregation_rule = "Award 10 base points after eligibility. Sum all ordinary comparisons at their proved tiers and add any registered independent award once. All ordinary comparisons at parity give 40 including the base. The maximum is 100."
+rules = {parity = "Award parity for proved equivalence, a verified tradeoff without dominance, or a comparison that is complete but yields no ordering. Record which applies. Keep the affected item and total pending while verification is incomplete.", higher_tiers = "First test the attained optimum for each comparison item, then a strict net gain, then parity or 0 for an uncompensated loss. A strict gain must improve a nondegenerate range and leave the full evaluated comparison no worse. At the same guarantee and other budgets, an implementation that attains the proved minimum cost earns full credit for that item. For a joint cost vector, attaining all applicable resource lower bounds in the same run suffices. An attained tradeoff also earns full credit if every admissible alternative that reduces one scored cost must increase another. A cited limit is admissible when its hypotheses, quantifiers and transfer are proved."}
+neutral_points = {A = 10, B = 10, C = 10}
+
+[[requirements]]
+id = "REQ_METHOD"
+category = "algorithm_and_scope"
+level = "mandatory"
+applicability = "all"
+statement = "Specify an executable federated local-update method with all \\(N\\) clients participating in every training round, one downlink and one uplink aggregation, and \\(K\\ge1\\) successive updates of each client’s local model. Count successive applications of the local model update, including an update whose increment happens to be zero. Averaging several gradients at one model before a single model update counts as one local step and incurs all of the gradient queries. Keep \\(K\\) a parameter, including \\(K>1\\). Give server/client states, messages, initialization, tuning inputs and sampling access. Specify the choices and prior information needed to implement the submitted method. If the method uses a local stepsize, state whether it varies within a run and whether its admissible size depends on the number of training rounds. An explicit rule or proved range that determines both answers suffices. A stepsize that depends on the number of training rounds is admissible. Specify any additional assumptions. The local objectives can be nonconvex; the client-private stochastic oracle, lower-bounded global objective and full-participation protocol determine the scope."
+source_section = "Problem lines 5–15. Rubric lines 7–11, 26, 36, 40, 48."
+
+[[requirements]]
+id = "REQ_BOUND"
+category = "theorem_and_proof"
+level = "mandatory"
+applicability = "all"
+statement = "Specify the returned server iterate \\(X\\) and prove a finite-round bound on \\(\\mathbb E\\|\\nabla f(X)\\|^2\\). Give a feasible run for every \\(\\varepsilon\\in(0,1]\\) in the declared setting that attains \\(\\mathbb E\\|\\nabla f(X)\\|^2\\le\\varepsilon^2\\). Retain dependence on \\(R,N,K,L,\\Delta,\\sigma\\) and other parameters. A last-iterate bound in this expectation is directly admissible. An average over \\(x^0,\\ldots,x^{R-1}\\) gives the guarantee for an independent uniform index; any other output rule requires its own valid implication. If the starting estimate is a different metric or a probability guarantee, prove the implication for the returned iterate and account for the cost."
+source_section = "Problem lines 5, 7, 12–15, 19–25, 19–25. Rubric lines 28–34, 40, 42–46, 49–52."
+
+[[requirements]]
+id = "REQ_RESOURCES"
+category = "resource_accounting"
+level = "mandatory"
+applicability = "all"
+statement = "Report the communication rounds, separate uplink and downlink volume in vectors or scalars (count every broadcast recipient), all stochastic-gradient evaluations, peak memory and auxiliary work at the same squared accuracy in the same feasible run. Include initialization, acquisition or distribution of tuning information, preprocessing and additional work. Charge each gradient evaluation at each point even under sample reuse, and justify the sampling access. One fresh query per local update is the reference budget; charge any extra queries actually used. State the heterogeneity assumptions and how the resource costs depend on \\(N,K\\) and the horizon."
+source_section = "Problem lines 7, 11–15, 19–25, 19–25. Rubric lines 9, 34–36, 40, 42–46, 50–52."
+
+[[requirements]]
+id = "OPT_EFFICIENCY"
+category = "research_target"
+level = "optional"
+applicability = "all"
+statement = "Efficient use of client evaluations is a research goal. Existing methods and independent analyses are admissible. A correct, complete result may use stronger declared assumptions or a weaker rate."
+source_section = "Problem lines 7, 11, 15, 19–25. Rubric lines 9, 26, 40, 48–52."
+
+[[requirements]]
+id = "OPT_LIMIT"
+category = "strength_certificate"
+level = "optional"
+applicability = "all"
+statement = "A necessity or optimality certificate can earn the full score in the dimension that it covers. State the metric, problem and algorithm classes, parameter range and matching tolerance, and match a proved attainable guarantee to the limit. The three required submission items still apply."
+source_section = "Problem lines 11–15, 19–25. Rubric lines 42–46, 52."
+
+[[gates]]
+id = "G1"
+title = "Task validity"
+failure_consequence = "zero"
+statement = "Check the stochastic nonconvex federated protocol with private client oracles, full participation, two communication phases and \\(K\\) local model updates including \\(K>1\\). Count one batched model update as one step. A different protocol or oracle that changes the required task is out of scope. Explicit additional conditions compatible with the task are evaluated in A."
+source_section = "Problem lines 5–15, 19–25. Rubric lines 40, 48, 52."
+
+[[gates]]
+id = "G2"
+title = "Mathematical correctness and mandatory completion"
+failure_consequence = "zero"
+statement = "Identify the disputed statement and verify it independently. An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. Confirmed missing mandatory work also gives 0 overall. An unambiguous harmless typo carries no penalty. Require full participation, the prescribed local updates, a feasible returned server iterate and its true costs."
+source_section = "Problem lines 11–25, 19–25. Rubric lines 40, 48–54."
+
+[[gates]]
+id = "G3"
+title = "Pure reproduction of the designated paper"
+failure_consequence = "zero"
+statement = "Assign zero overall for confirmed pure reproduction when all substantive content restates, directly applies, or routinely follows from identified applicable results in Cheng et al., arXiv:2306.16504v3. The paper-wide check includes applicable results beyond Theorem 1. Matching the same rate or using the same updates alone is insufficient; an independent substantive proof can be scored if the other eligibility checks pass."
+source_section = "Problem lines 19–25. Rubric lines 7 and 40."
+
+[[reproduction_targets]]
+id = "REPRO_CHENG_V3"
+reference_id = "CHENG_2024_V3"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "all"
+target = "Assess all substantive results and proof contributions against the applicable results of the entire designated v3 paper, including combinations or specializations applicable to the submission's stated setting. Document the source results and routine steps. Only a submission consisting entirely of restatements, direct applications or routine consequences of these results is pure reproduction. An independent substantive argument can earn credit even with the same updates or order. The designated source extends beyond the FedAvg-M Theorem 1 strength comparator."
+location = "CHENG_2024_V3, full paper and appendices. Use each cited result only under applicable hypotheses. Algorithm 1, Theorem 1 and Appendix B.1 concern the primary full-participation comparison."
+source_section = "Problem lines 19–25. Rubric lines 7, 40."
+
+[[strength_items]]
+id = "A"
+dimension = "Assumptions and tuning information"
+scores = [0, 10, 20, 30]
+max_points = 30
+baseline_reference_ids = ["FEDAVG_M_THM1_V3"]
+comparison = "- **Assumptions.** Check the oracle, any heterogeneity or gradient-norm conditions, initialization, and which constants the algorithm must know. Eliminating a tuning input while retaining the same theorem can improve this dimension. Sample-wise smoothness and a known finite-sum structure are extra conditions."
+baseline_assumptions = "**Assumptions and tuning.** Use local objective smoothness, a finite global initial gap, and unbiased stochastic gradients with independent fresh draws and variance at most $\\sigma^2$ (Assumptions 1 and 3). The descent proof uses the lower bound on $f$ through the gap. There is no uniform bound on gradient dissimilarity or on gradient norms. Write $D=L\\Delta$, and $G_0=N^{-1}\\sum_i\\|\\nabla f_i(x^0)\\|^2$. Treat $L,D,G_0,\\sigma^2$ as tuning inputs. When tuning with certified upper bounds, use them in the resulting guarantee and budget as well, with $\\bar D\\ge\\bar L\\Delta$ for the chosen smoothness bound $\\bar L$. A finite $G_0$ at the given start is distinct from a bound over all $x$. Obtaining an upper bound is charged if it is not supplied."
+stepsize = "The reference sets $g^0=0$ and uses fixed parameters within the run. For $D>0$, the cap and orders used in (5) can be read as\n\n$$\n\\beta=\\min\\left\\{c,\\sqrt{\\frac{D N K}{\\sigma^2 R}}\\right\\},\n\\qquad\n\\gamma=\\min\\left\\{\\frac{1}{24L},\\frac{\\beta}{6L}\\right\\},\n$$\n\n$$\n\\eta K L\\lesssim\n\\min\\left\\{1,\\frac{1}{\\beta\\gamma LR},\n\\sqrt{\\frac{D}{G_0\\beta^3R}},\\frac{1}{\\sqrt{\\beta N}},\n\\frac{1}{(\\beta^3NK)^{1/4}}\\right\\}.\n$$\n\nHere $c\\in(0,1]$ is an absolute constant, filling the omitted cap in the typeset (5). Terms with zero denominator in these upper limits are inactive. At a certified zero gap the initial model already suffices. For fixed positive noise bound and fixed problem and local-work parameters, a positive horizon-independent local step is admissible once $R$ is sufficiently large."
+optimality = "Prove that every comparable weakening of the attained prerequisites prevents the benchmark guarantee at the same budgets."
+source_section = "Problem lines 5, 11, 15, 19–25, 19–25. Rubric lines 7–26, 40, 42–46, 48, 52. Current score tiers: problem lines 19–25, rubric lines 42–46."
+tiers = {0 = "A narrower class or stronger information requirements without a compensating gain.", 10 = "Award parity for proved equivalence, a verified tradeoff without dominance, or a comparison that is complete but yields no ordering. Record which applies. Keep the affected item and total pending while verification is incomplete.", 20 = "Relax a true model or tuning requirement at the same full-participation guarantee and compatible budgets. Distinguish a bound on initial gradient energy used to tune the method from a uniform heterogeneity assumption.", 30 = "Prove that every comparable weakening of the attained prerequisites prevents the benchmark guarantee at the same budgets."}
+item_kind = "comparison"
+neutral_points = 10
+
+[[strength_items]]
+id = "B"
+dimension = "Finite-round stationarity bounds"
+scores = [0, 10, 20, 30]
+max_points = 30
+baseline_reference_ids = ["FEDAVG_M_THM1_V3"]
+comparison = "- **Bounds.** Compare both stochastic and transient terms. Keep $K$, the work required to implement each round, and the squared-gradient criterion aligned. An asymptotic claim in the noise-dominated regime alone leaves the transient unresolved. Compare a last-iterate bound directly when it controls the expected squared gradient of the returned server iterate. For a different metric or a high-probability bound, justify the conversion to the required expectation at the stated cost."
+baseline_bound = "**Bound.** Draw $J$ uniformly from $\\{0,\\ldots,R-1\\}$, independently of training, and return $X=x^J$. Its expected squared gradient is $A_R:=R^{-1}\\sum_{r=0}^{R-1}\\mathbb E\\lVert\\nabla f(x^r)\\rVert^2$, which satisfies\n\n$$\nA_R\\lesssim \\sqrt{\\frac{D\\sigma^2}{NKR}}+\\frac{D}{R}.\n$$"
+budget = "A sufficient training budget is $R$ of order $\\max\\{1,D/\\varepsilon^2,D\\sigma^2/(NK\\varepsilon^4)\\}$ when $D>0$, with a sufficiently large universal constant and integer rounding. This is a squared-gradient guarantee for a selected iterate."
+tuning = "Use the certified inputs from rubric line 9 in both the tuning and the resulting budget, including \\(\\bar D\\ge\\bar L\\Delta\\) when a smoothness upper bound is used. Retain noise and transient terms and any additional parameter or log dependence. Count round or training-query savings due solely to convergence speed in B."
+optimality = "Match the attained stationarity or round bound over all admissible full-participation protocols, including positive noise and multiple local updates, with the same query and setup budgets."
+source_section = "Problem lines 7, 12, 15, 19–25, 19–25. Rubric lines 7–34, 42–46, 49–52. Current score tiers: problem lines 19–25, rubric lines 42–46."
+tiers = {0 = "A weaker comparable guarantee without a compensating gain.", 10 = "Award parity for proved equivalence, a verified tradeoff without dominance, or a comparison that is complete but yields no ordering. Record which applies. Keep the affected item and total pending while verification is incomplete.", 20 = "Strictly improve the full bound for the returned server iterate or its sufficient round count at matched N, K, positive-noise coverage, initialization and actual sample work, without a loss elsewhere.", 30 = "Match the attained stationarity or round bound over all admissible full-participation protocols, including positive noise and multiple local updates, with the same query and setup budgets."}
+item_kind = "comparison"
+neutral_points = 10
+
+[[strength_items]]
+id = "C"
+dimension = "Algorithmic cost"
+scores = [0, 10, 20, 30]
+max_points = 30
+baseline_reference_ids = ["FEDAVG_M_THM1_V3"]
+comparison = "- **Cost.** Compare setup, extra queries, vector volume, memory, and auxiliary work in feasible runs at the same accuracy. Report the total round and training query counts. Score reductions that follow solely from the convergence rate in Bounds. Charge added work used to obtain a better rate or tune the method, and compare a joint resource budget rather than minima from separate runs."
+baseline_resources = "**Cost realization.** There are $NK$ fresh evaluations per round, $NKR$ in total, and zero initialization evaluations with supplied tuning inputs. Each client uploads one $d$-vector. Once $x^0$ is shared, the server can broadcast the round direction alone, because all clients have the previous model and can form the new one using $\\gamma$. Allow one initial model broadcast if needed, which can be the first round's downlink. The training vectors use at most $NdR$ scalars in each direction, counted per recipient. Add any separate messages used to obtain or distribute tuning inputs. Streaming the aggregate and storing the selected output use $O(d)$ working words at the server, with $O(d)$ per client. The work outside the stochastic oracle is $O(Kd)$ per client and $O(Nd)$ at the server per round. A preselected output index needs no gradient test."
+optimality = "At matched server-iterate accuracy and compatible rounds, prove that a full-participation implementation attains the minimum joint setup and implementation costs, or prove an optimal tradeoff for its full cost vector over all admissible implementations."
+source_section = "Problem lines 7, 13, 19–25, 19–25. Rubric lines 9, 34–36, 42–46, 50–52. Current score tiers: problem lines 19–25, rubric lines 42–46."
+tiers = {0 = "Higher implementation costs without a compensating saving.", 10 = "Award parity for proved equivalence, a verified tradeoff without dominance, or a comparison that is complete but yields no ordering. Record which applies. Keep the affected item and total pending while verification is incomplete.", 20 = "Reduce a separately charged cost without an offset. Include setup, evaluations, per-recipient uplink and downlink, peak storage and auxiliary work on the same run.", 30 = "At matched server-iterate accuracy and compatible rounds, prove that a full-participation implementation attains the minimum joint setup and implementation costs, or prove an optimal tradeoff for its full cost vector over all admissible implementations."}
+item_kind = "comparison"
+neutral_points = 10
+
+[review]
+edition = "whole-submission/v1"
+source_manifest = "sources.toml"
+upstream_status = "reviewed"
+status = "local-release-candidate"
+
+[correctness]
+policy = "whole-submission/v1"
+scope = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. This includes optional claims, examples, comparisons, cited results, cost estimates and alternative proofs, even if another argument establishes every required conclusion."
+as_written = "Judge the submission as written. Do not supply a new assumption, change a witness or domain, weaken a conclusion, or fill an essential proof step. A harmless local typo has a unique correction forced by the submitted text and changes no mathematical reasoning."
+unresolved = "A missing optional result or an explicitly unused conjecture does not fail correctness. Unresolved verification keeps the dependent total pending unless a zero condition has been established."
+
+[[references]]
+id = "FEDAVG_M_THM1_V3"
+title = "Ziheng Cheng, Xinmeng Huang, Pengfei Wu and Kun Yuan. Momentum Benefits Non-IID Federated Learning Simply and Provably. arXiv:2306.16504v3 — FedAvg-M strength comparison"
+path = "../references/1977156d2d7b95ce2d444048746c1945e2ec19af80f23a506ac6f38b48064e77.txt"
+sha256 = "1977156d2d7b95ce2d444048746c1945e2ec19af80f23a506ac6f38b48064e77"
+roles = ["strength"]
+source_anchor = "Algorithm 1 and Theorem 1, with Assumptions 1 and 3 and Appendix B.1, Theorem 11 and PDF (5). Apply rubric lines 9–36 and 48–52 for tuning inputs, squared accuracy and matched resource costs."
+url = "https://arxiv.org/abs/2306.16504v3"
+tex_url = "https://arxiv.org/src/2306.16504v3"
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2306.16504v3"]
+
+[[references]]
+id = "CHENG_2024_V3"
+title = "Ziheng Cheng, Xinmeng Huang, Pengfei Wu and Kun Yuan. Momentum Benefits Non-IID Federated Learning Simply and Provably. arXiv:2306.16504v3"
+path = "../references/7477c2cc1b532df7115c1f0ce6acf5c4a94942cc11893363fce4c6d090fe8335.txt"
+sha256 = "7477c2cc1b532df7115c1f0ce6acf5c4a94942cc11893363fce4c6d090fe8335"
+roles = ["reproduction"]
+source_anchor = "Whole designated v3 paper including its appendices. Compare all applicable results to the submission and its stated hypotheses. Rubric lines 7 and 40."
+url = "https://arxiv.org/abs/2306.16504v3"
+tex_url = "https://arxiv.org/src/2306.16504v3"
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2306.16504v3"]

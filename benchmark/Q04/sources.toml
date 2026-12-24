@@ -1,0 +1,28 @@
+task_id = "fixed_penalty_augmented_lagrangian"
+spec_id = "Q04-whole-submission-v1-public-designated-v1"
+title = "Fixed-Penalty Augmented Lagrangian Methods"
+question = "Q04"
+rubric_version = "Q04-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+math_policy = "whole-submission/v1"
+problem_path = "problem.md"
+problem_sha256 = "e0c802c718a84ac147ab43e2bd8587ecf76e95ad9292ce215c000152a0db63e0"
+rubric_path = "rubric.md"
+rubric_sha256 = "3a92a1325481d2fb9d6c85baa6b0894288df0546f62eee5fe6b35625376aaabe"
+evaluation_spec_path = "evaluation_spec.toml"
+evaluation_spec_sha256 = "30d47b4afc849c33f7a60a54fecfafd666bf86101c67a8d0dc3a90dfd374d4a8"
+scoring_policy_path = "scoring_policy.toml"
+scoring_policy_sha256 = "f46ae6058b39c8ac257cb11df3c6f69cb1eaf00eed8f380fb3ad3acf81040fb9"
+reproduction_policy = "public-designated/v1"
+
+[[references]]
+id = "REF_FIXED_PENALTY_AUGMENTED_LAGRANGIAN_1"
+title = "A Fixed-Penalty Linearized Augmented Lagrangian Method with Classical Multiplier Updates"
+version = "arXiv:2608.19847v1"
+roles = ["reproduction", "strength"]
+source_section = "rubric.md §1"
+path = "../references/de8e3c7e743f5bbf26a73da1f345e25968b310b78030fff2235f225c3a6dfae4.txt"
+sha256 = "de8e3c7e743f5bbf26a73da1f345e25968b310b78030fff2235f225c3a6dfae4"
+url = "https://arxiv.org/abs/2608.19847v1"
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2608.19847v1"]

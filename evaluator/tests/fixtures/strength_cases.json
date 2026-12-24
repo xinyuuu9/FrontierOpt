@@ -1,0 +1,10 @@
+[
+  {"id":"equivalent", "scores":[0.5,0.5], "expected_status":"scored", "expected_zero":"not_eligible"},
+  {"id":"valid_but_weaker", "scores":[0,0], "expected_status":"scored", "expected_zero":"not_eligible"},
+  {"id":"improved_or_optimal", "scores":[1,1], "expected_status":"scored", "expected_zero":"not_eligible"},
+  {"id":"grading_disagreement", "scores":[0,0.5], "expected_status":"pending", "expected_zero":"not_eligible"},
+  {"id":"evidence_pending", "scores":[null,0.5], "expected_status":"pending", "expected_zero":"not_eligible"},
+  {"id":"trivial_task", "scores":[0.5,0.5], "validity":["fail","fail"], "expected_status":"not_run", "expected_zero":"eligible"},
+  {"id":"validity_disagreement", "scores":[0.5,0.5], "validity":["pass","fail"], "expected_status":"not_run", "expected_zero":"pending"},
+  {"id":"no_validity_clause", "scores":[0.5,0.5], "validity":["not_applicable","not_applicable"], "expected_status":"scored", "expected_zero":"not_eligible"}
+]

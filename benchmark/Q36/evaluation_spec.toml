@@ -1,0 +1,164 @@
+schema_version = "frontieropt-evaluation-spec/v1"
+spec_id = "Q36-whole-submission-v1-public-designated-v1"
+task_id = "matrix_learner_discounted_regret"
+title = "Discounted Regret of Spectral-Map Matrix Learners"
+rubric_version = "Q36-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+question = "Q36"
+math_policy = "whole-submission/v1"
+reproduction_policy = "public-designated/v1"
+
+[sources]
+problem = {path = "problem.md", role = "canonical_problem", sha256 = "e19edc64abae22fc09c4a098dbc8717a008f76ce15dfed767a5723179cbd072a"}
+rubric = {path = "rubric.md", role = "expert_evaluation_policy", sha256 = "b0c1af6c5240415cfd080f91b86c6332cb2287af77db25913520f2b871f3d108"}
+
+[completion]
+all_of = ["REQ_LEARNER", "REQ_PATHWISE", "REQ_EXPECTED", "REQ_COSTS"]
+any_of_groups = []
+
+[external_result_policy]
+citation_version = "If only the citation version is missing, record a reminder with no effect on completeness, eligibility, or points. Check the hypotheses, conclusion, and any conversion the submitted claim relies on. A confirmed material misapplication of a cited result is a mathematical error. If essential mathematical applicability cannot yet be verified, keep that claim pending verification."
+target_supporting_external_result = "Check every imported premise, conversion, hypothesis and conclusion against the use claimed in the submission. A confirmed substantive misapplication anywhere gives a total of 0. Keep unresolved applicability pending. Check pure reproduction against the designated results separately."
+
+[strength_levels]
+base_points = 10
+max_points = 100
+comparison = "An eligible submission receives 10 base points plus its actual item scores, up to 100. Check an attained full-item optimum first, then a strict net improvement. Check the submitted result and any imported necessity or lower-bound theorem on their common class, information, parameter range, output and budgets. A completed comparison at parity gives 40 overall when the regular items are all at parity and no independent award is claimed."
+comparison_policy = "comparison-optimality-midpoint/v1"
+comparison_item_ids = ["A", "B", "C"]
+independent_award_ids = []
+neutral_points = {A = 10, B = 10, C = 10}
+
+[[requirements]]
+id = "REQ_LEARNER"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Specify an executable, feasible and causal learner in the allowed spectral-map model. Verify its map properties, scale policy and the information available when its action is chosen."
+source_section = "Problem lines 3, 5–8, 10, 12–14, 16, 18–21, 23, 25, 27–29. Rubric lines 9, 41, 45."
+
+[[requirements]]
+id = "REQ_PATHWISE"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Prove a pathwise discounted-regret upper bound at every finite horizon for every feedback and admissible normalization sequence in the declared setting, with t, β, D, rank, map, scales and realized path dependence."
+source_section = "Problem lines 25, 27–29. Rubric lines 9, 11–14, 16, 18–25, 27, 45."
+
+[[requirements]]
+id = "REQ_EXPECTED"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "For constant normalization also prove a finite-horizon expected discounted-regret bound under the stated fresh conditional second-moment condition, declaring additional noise or independence requirements explicitly."
+source_section = "Problem lines 27–29. Rubric lines 29, 31–37, 39, 45."
+
+[[requirements]]
+id = "REQ_COSTS"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Report feedback, SVD or matrix multiplications, scalar-map evaluations, other arithmetic and peak storage, including initialization, action evaluation and scale selection under the chosen numerical model. Verify applicability of imported results."
+source_section = "Problem lines 29–30, 32. Rubric lines 41, 45, 47."
+
+[[requirements]]
+id = "OPT_SCOPE"
+category = "optional_or_permitted"
+level = "optional"
+applicability = "all"
+statement = "Changing the spectral implementation or adding a valid, nontrivial restriction is allowed; optimality is optional."
+source_section = "Problem lines 36–38. Rubric lines 53–55. See the mathematical route and the source sections for the relevant requirements."
+
+[[gates]]
+id = "G1"
+title = "Validity within the problem and its allowed scope"
+statement = "Check the stated mathematical setting and the declared oracle, assumptions and access model against the mandatory requirements. Apply the rubric’s permitted restrictions and conditional routes."
+failure_consequence = "zero"
+source_section = "See the mandatory requirements and their paired problem and rubric anchors."
+
+[[gates]]
+id = "G2"
+title = "Correctness and mandatory completion"
+statement = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. Missing mandatory content and confirmed pure reproduction also give 0. An unfinished check leaves the affected item and total pending."
+failure_consequence = "zero"
+source_section = "Problem line 36. Rubric line 45. See the requirements for the selected route."
+
+[[gates]]
+id = "G3"
+title = "Pure reproduction of designated results"
+statement = "Apply the pure-reproduction gate only to the designated results listed in reproduction_targets, taken together. An independently established substantive contribution prevents a pure-reproduction zero. Resolve material uncertainty before assigning a final score."
+failure_consequence = "zero"
+source_section = "Rubric lines 7, 16, 18–25, 27, 29, 31–37, 39, 45, 47."
+
+[[reproduction_targets]]
+id = "REPRO_MUON"
+reference_id = "MUON"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "conditional"
+applicability_condition = "A substantive submitted claim may follow from a designated result in this source, alone or in combination with another designated result. An unresolved correspondence remains uncertain."
+target = "Assumption 4.1 and Theorem 4.2 with Lemmas 4.3–4.7 and Eqs. (10), (12)–(15) in the designated v1. Attribute covered claims on the actual assumptions and outputs. Check all substantive claims against the designated set, including independent contributions and nonroutine transfers. Use the frozen text for evidence."
+location = "Assumption 4.1 and Theorem 4.2 with Lemmas 4.3–4.7 and Eqs. (10), (12)–(15) in the designated v1."
+source_section = "Rubric lines 7, 16, 18–25, 27, 29, 31–37, 39, 45, 47."
+
+[[strength_items]]
+id = "A"
+dimension = "Assumptions and information"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = "Map, feedback, causal normalization and prior-information requirements. The expected claim uses the stated conditional second-moment assumption. 0 for an uncompensated loss in the scored quantity. 10 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20 for strictly enlarged coverage or less prior information with matched guarantees and no new restriction. 30 for a proved necessary boundary for the attained guarantee against all comparable relaxations, or proof of reaching the prespecified maximal class when full coverage is the express criterion. Merely working on the reference class establishes parity."
+source_section = "Problem lines 36–38. Rubric line 53 (scored item A). Rubric lines 7, 9, 39, 45, 49, 57, 59, 61, 63 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references MUON. Use the specified comparison scope and conversions in rubric.md, including line 53."
+neutral_points = 10
+
+[[strength_items]]
+id = "B"
+dimension = "Paired pathwise and expected discounted regret"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = "Paired pathwise and expected discounted-regret guarantees, preserving the feedback path, normalization, horizon, dimensions, map and stochastic parameters. 0 for an uncompensated loss in the scored quantity. 10 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20 for a strict gain in the complete item on an identified nontrivial regime without deterioration elsewhere. 30 for an attained sharp limit for the complete stated quantity, with all applicable parameters, outputs, methods and budgets matched."
+source_section = "Problem lines 36–38. Rubric line 54 (scored item B). Rubric lines 9, 11–14, 16, 18–25, 27, 29, 31–37, 39, 49, 57, 59, 61, 63 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references MUON. Use the specified comparison scope and conversions in rubric.md, including line 54."
+neutral_points = 10
+
+[[strength_items]]
+id = "C"
+dimension = "Implementation work and storage"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = "Feedback, spectral decompositions or substitute matrix operations, scalar map evaluations, other arithmetic and peak storage. 0 for an uncompensated loss in the scored quantity. 10 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20 for a strict net saving in the complete resource vector at the same guarantee. 30 for an attained minimum over admissible implementations or a proved optimal tradeoff for the complete cost vector."
+source_section = "Problem lines 36–38. Rubric line 55 (scored item C). Rubric lines 41, 49, 57, 59, 61, 63 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references MUON. Use the specified comparison scope and conversions in rubric.md, including line 55."
+neutral_points = 10
+
+[review]
+edition = "whole-submission/v1"
+source_manifest = "sources.toml"
+upstream_status = "reviewed"
+status = "local-release-candidate"
+
+[correctness]
+policy = "whole-submission/v1"
+scope = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. This includes optional claims, examples, comparisons, cited results, cost estimates and alternative proofs, even if another argument establishes every required conclusion."
+as_written = "Judge the submission as written. Do not supply a new assumption, change a witness or domain, weaken a conclusion, or fill an essential proof step. A harmless local typo has a unique correction forced by the submitted text and changes no mathematical reasoning."
+unresolved = "A missing optional result or an explicitly unused conjecture does not fail correctness. Unresolved verification keeps the dependent total pending unless a zero condition has been established."
+
+[[references]]
+id = "MUON"
+title = "Li and Tsuchiya, Muon with Finite Newton–Schulz: The Smoothing Benefit in Nonsmooth Nonconvex Optimization, arXiv:2608.26288v1"
+roles = ["reproduction", "strength"]
+source_anchor = "Only arXiv:2608.26288v1, Assumption 4.1 and Theorem 4.2 with Lemmas 4.3–4.7 and Eqs. (10), (12)–(15). Compare pathwise R42.1 and expected R42.2; the conditional second moment suffices for the latter. Other Muon papers are background."
+source_section = "Rubric lines 7, 16, 18–25, 27, 29, 31–37, 39, 45, 47."
+url = "https://arxiv.org/abs/2608.26288v1"
+comparison_scope = "Theorem 4.2's pathwise and expected bounds with the conditional-moment clarification, R42.1 and R42.2, and actual resource comparison."
+path = "../references/872c5e53cca1368bf3e07e1030847d99a288a9ce99e0ab42276d133467c7bee1.txt"
+sha256 = "872c5e53cca1368bf3e07e1030847d99a288a9ce99e0ab42276d133467c7bee1"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2608.26288v1; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2608.26288v1"
+reproduction_scope = "Assumption 4.1 and Theorem 4.2 with Lemmas 4.3–4.7 and Eqs. (10), (12)–(15) in the designated v1."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2608.26288v1"]

@@ -1,0 +1,156 @@
+schema_version = "frontieropt-evaluation-spec/v1"
+spec_id = "Q39-whole-submission-v1-public-designated-v1"
+task_id = "adaptive_multiplier_outer_complexity"
+title = "Outer Complexity of Adaptive Augmented Lagrangian Methods"
+rubric_version = "Q39-100-whole-submission-v1-public-designated-v1"
+status = "frozen"
+question = "Q39"
+math_policy = "whole-submission/v1"
+reproduction_policy = "public-designated/v1"
+
+[sources]
+problem = {path = "problem.md", role = "canonical_problem", sha256 = "0e70e2ec1223224a3a6090a74ac0f2ead319f1456933eebbf7755efaf555f4c3"}
+rubric = {path = "rubric.md", role = "expert_evaluation_policy", sha256 = "ac0b8d2e737d98aa734a4ee096c72d34f72a65031f0e2523114b36163984c0e0"}
+
+[completion]
+all_of = ["REQ_ADAPTIVE_OUTER", "REQ_RETURNED_PAIR", "REQ_INVOCATIONS"]
+any_of_groups = []
+
+[external_result_policy]
+citation_version = "If only the citation version is missing, record a reminder with no effect on completeness, eligibility, or points. Check the hypotheses, conclusion, and any conversion the submitted claim relies on. A confirmed material misapplication of a cited result is a mathematical error. If essential mathematical applicability cannot yet be verified, keep that claim pending verification."
+target_supporting_external_result = "Check every imported premise, conversion, hypothesis and conclusion against the use claimed in the submission. A confirmed substantive misapplication anywhere gives a total of 0. Keep unresolved applicability pending. Check pure reproduction against the designated results separately."
+
+[strength_levels]
+base_points = 10
+max_points = 100
+comparison = "An eligible submission receives 10 base points plus its actual item scores, up to 100. Check an attained full-item optimum first, then a strict net improvement. Check the submitted result and any imported necessity or lower-bound theorem on their common class, information, parameter range, output and budgets. A completed comparison at parity gives 40 overall when the regular items are all at parity and no independent award is claimed."
+comparison_policy = "comparison-optimality-midpoint/v1"
+comparison_item_ids = ["A", "B", "C"]
+independent_award_ids = []
+neutral_points = {A = 10, B = 10, C = 10}
+
+[[requirements]]
+id = "REQ_ADAPTIVE_OUTER"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Specify an inexact augmented Lagrangian outer method on the stated nonlinear composite model, with nondecreasing penalty adapting to observed feasibility progress, full dual trial, any next-use safeguard, implementable penalty selection, inner tolerances and certificates, regularity, known constants, and which multiplier is tested."
+source_section = "Problem lines 5, 7–10, 12, 14–17, 19, 23. Rubric lines 7, 9, 11, 13–17, 19, 21, 60."
+
+[[requirements]]
+id = "REQ_RETURNED_PAIR"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "For each 0<ε≤1 prove explicit worst-case outer termination at an actual pair meeting the sum residual, uniformly over all admissible solver trajectories. Bound peak penalty/growth and inner accuracies through both early-termination and repeated-penalty-growth branches."
+source_section = "Problem lines 14–17, 19, 21, 23–25. Rubric lines 9, 11, 13–17, 19, 21, 23–28, 30–32, 34–43, 45, 47–50, 52, 60, 73."
+
+[[requirements]]
+id = "REQ_INVOCATIONS"
+category = "task_obligation"
+level = "mandatory"
+applicability = "all"
+statement = "Count every outer subproblem invocation, retries, terminal certification and additional work outside the certified solver (oracle use, multiplier safeguard and storage); the cost of implementing the inner solver itself is optional."
+source_section = "Problem lines 25, 27. Rubric lines 54, 56, 58, 60, 74."
+
+[[requirements]]
+id = "OPT_SCOPE"
+category = "optional_or_permitted"
+level = "optional"
+applicability = "all"
+statement = "End-to-end inner complexity, necessity and optimality are optional."
+source_section = "Problem lines 31–33. Rubric lines 66–68. See the mathematical route and the source sections for the relevant requirements."
+
+[[gates]]
+id = "G1"
+title = "Validity within the problem and its allowed scope"
+statement = "Check the stated mathematical setting and the declared oracle, assumptions and access model against the mandatory requirements. Apply the rubric’s permitted restrictions and conditional routes."
+failure_consequence = "zero"
+source_section = "See the mandatory requirements and their paired problem and rubric anchors."
+
+[[gates]]
+id = "G2"
+title = "Correctness and mandatory completion"
+statement = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. Missing mandatory content and confirmed pure reproduction also give 0. An unfinished check leaves the affected item and total pending."
+failure_consequence = "zero"
+source_section = "Problem line 31. Rubric line 60. See the requirements for the selected route."
+
+[[gates]]
+id = "G3"
+title = "Pure reproduction of designated results"
+statement = "Apply the pure-reproduction gate only to the designated results listed in reproduction_targets, taken together. An independently established substantive contribution prevents a pure-reproduction zero. Resolve material uncertainty before assigning a final score."
+failure_consequence = "zero"
+source_section = "Rubric lines 7, 60."
+
+[[reproduction_targets]]
+id = "REPRO_ALM"
+reference_id = "ALM"
+target_role = "reference_result"
+check_policy = "strict_substantive_match"
+applicability = "conditional"
+applicability_condition = "A substantive submitted claim may follow from a designated result in this source, alone or in combination with another designated result. An unresolved correspondence remains uncertain."
+target = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics. Attribute covered claims on the actual assumptions and outputs. Check all substantive claims against the designated set, including independent contributions and nonroutine transfers. Use the frozen text for evidence."
+location = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+source_section = "Rubric lines 7, 60."
+
+[[strength_items]]
+id = "A"
+dimension = "Regularity, initialization and information"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = "Regularity, initialization, known constants and the certified subproblem interface required for the conditional outer guarantee. 0 for an uncompensated loss in the scored quantity. 10 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20 for strictly enlarged coverage or less prior information with matched guarantees and no new restriction. 30 for a proved necessary boundary for the attained guarantee against all comparable relaxations, or proof of reaching the prespecified maximal class when full coverage is the express criterion. Merely working on the reference class establishes parity."
+source_section = "Problem lines 31–33. Rubric line 66 (scored item A). Rubric lines 9, 11, 13–17, 19, 62, 70, 72, 76, 78 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references ALM. Use the specified comparison scope and conversions in rubric.md, including line 66."
+neutral_points = 10
+
+[[strength_items]]
+id = "B"
+dimension = "Outer iterations, peak penalty, inner tolerances"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = "Worst-case outer invocations including retries and termination, peak penalty and requested inner tolerances for the actual returned pair. 0 for an uncompensated loss in the scored quantity. 10 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20 for a strict gain in the complete item on an identified nontrivial regime without deterioration elsewhere. 30 for an attained sharp limit for the complete stated quantity, with all applicable parameters, outputs, methods and budgets matched."
+source_section = "Problem lines 31–33. Rubric line 67 (scored item B). Rubric lines 19, 21, 23–28, 30–32, 34–43, 45, 47–50, 52, 62, 70, 73, 76, 78 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references ALM. Use the specified comparison scope and conversions in rubric.md, including line 67."
+neutral_points = 10
+
+[[strength_items]]
+id = "C"
+dimension = "Outer overhead independent of iteration count"
+scores = [0, 10, 20, 30]
+max_points = 30
+item_kind = "comparison"
+tiers = "Independent verification, constraint calls, multiplier safeguards, arithmetic and storage outside the certified solver. 0 for an uncompensated loss in the scored quantity. 10 for equivalence, a proved tradeoff or an ordering that remains undetermined after completed review. 20 for a strict net saving in the complete resource vector at the same guarantee. 30 for an attained minimum over admissible implementations or a proved optimal tradeoff for the complete cost vector."
+source_section = "Problem lines 31–33. Rubric line 68 (scored item C). Rubric lines 54, 56, 62, 70, 74, 76, 78 (comparison and task-specific conditions)."
+baseline_source = "Registered strength references ALM. Use the specified comparison scope and conversions in rubric.md, including line 68."
+neutral_points = 10
+
+[review]
+edition = "whole-submission/v1"
+source_manifest = "sources.toml"
+upstream_status = "reviewed"
+status = "local-release-candidate"
+
+[correctness]
+policy = "whole-submission/v1"
+scope = "An independently confirmed substantive mathematical error or essential proof gap anywhere in the submission gives a total of 0. This includes optional claims, examples, comparisons, cited results, cost estimates and alternative proofs, even if another argument establishes every required conclusion."
+as_written = "Judge the submission as written. Do not supply a new assumption, change a witness or domain, weaken a conclusion, or fill an essential proof step. A harmless local typo has a unique correction forced by the submitted text and changes no mathematical reasoning."
+unresolved = "A missing optional result or an explicitly unused conjecture does not fail correctness. Unresolved verification keeps the dependent total pending unless a zero condition has been established."
+
+[[references]]
+id = "ALM"
+title = "Liu and O’Neill, An Adaptive Augmented Lagrangian Method for Deterministic and Stochastic Nonconvex Optimization, arXiv:2608.27676v1"
+roles = ["reproduction", "strength"]
+source_anchor = "Only arXiv:2608.27676v1. The outer comparison uses Algorithm 1, residual (4), Lemmas 5.1–5.2, and Theorem 5.3 under its outer contract. Cost of any particular inner realization is separate."
+source_section = "Rubric lines 7, 60."
+url = "https://arxiv.org/abs/2608.27676v1"
+comparison_scope = "Outer-oracle Algorithm 1, residual (4), Lemmas 5.1–5.2 and Theorem 5.3. The complexity of a particular inner solver is a separate result."
+path = "../references/b4213a8ba7281468e04c4ab86154cc3b257c1421f603678827a8da44cdd3f8b5.txt"
+sha256 = "b4213a8ba7281468e04c4ab86154cc3b257c1421f603678827a8da44cdd3f8b5"
+source_kind = "original_arxiv_tex"
+edition = "arXiv:2608.27676v1; author source at its compilation entry point, with included text."
+tex_url = "https://arxiv.org/src/2608.27676v1"
+reproduction_scope = "The full text of this fixed edition. A finding must identify the results covering the submission's substantive mathematics."
+public_at_freeze = true
+public_sources = ["https://arxiv.org/abs/2608.27676v1"]
